@@ -1,23 +1,21 @@
 %global commit_firmware_long  83977fe3b6ef54c1d29c83b0a778d330f523441f
-%global commit_firmware_short  %(c=%{commit_firmware_long}; echo ${c:0:7})
-#wget https://github.com/raspberrypi/firmware/tarball/%{commit_firmware_long}
-%global commit_linux_long  5d63a4595d32a8505590d5fea5c4ec1ca79fd49d
-%global commit_linux_short  %(c=%{commit_linux_long}; echo ${c:0:7})
-#wget https://github.com/raspberrypi/linux/tarball/%{commit_linux_long}
+#%global commit_firmware_short  %(c=%{commit_firmware_long}; echo ${c:0:7})
+%global commit_linux_long  877656cd145497db7c09a7de06ea85db98bd72a3
+#%global commit_linux_short  %(c=%{commit_linux_long}; echo ${c:0:7})
 
 %define Arch arm
 %define local_version v7
 %define extra_version 1
 
 Name:           raspberrypi2
-Version:        4.14.104
+Version:        4.14.106
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
 License:        GPLv2
 URL:            https://github.com/raspberrypi/linux
-Source0:        https://github.com/raspberrypi/linux/tarball/%{commit_linux_long}
-Source1:        https://github.com/raspberrypi/firmware/tarball/%{commit_firmware_long}
+Source0:        https://github.com/raspberrypi/linux/archive/%{commit_linux_long}.tar.gz
+Source1:        https://github.com/raspberrypi/firmware/archive/%{commit_firmware_long}.tar.gz
 BuildRequires: kmod, patch, bash, sh-utils, tar
 BuildRequires: bzip2, xz, findutils, gzip, m4, perl, perl-Carp, make, diffutils, gawk
 BuildRequires: gcc, binutils, redhat-rpm-config, hmaccalc
@@ -34,8 +32,8 @@ Patch3:         patch-4.14.100-101.xz
 Patch4:         patch-4.14.101-102.xz
 Patch5:         patch-4.14.102-103.xz
 Patch6:         patch-4.14.103-104.xz
-
-Patch100:       raspberrypi-upstream.patch
+Patch7:         patch-4.14.104-105.xz
+Patch8:         patch-4.14.105-106.xz
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -86,7 +84,7 @@ including the kernel bootloader.
 
 
 %prep
-%setup -q -n raspberrypi-linux-%{commit_linux_short}
+%setup -q -n linux-%{commit_linux_long}
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
@@ -94,15 +92,16 @@ including the kernel bootloader.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
+%patch8 -p1
 
-%patch100 -p1
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm2709_defconfig
 
 %build
 export KERNEL=kernel7
 make bcm2709_defconfig
-make -j4 zImage modules dtbs
+make %{?_smp_mflags} zImage modules dtbs
 
 %install
 # kernel
@@ -154,11 +153,11 @@ ln -T -s build %{buildroot}/lib/modules/%{version}-%{release}/source --force
 # firmware
 #   precompiled GPU firmware and bootloader
 pushd %{buildroot}
-tar -xf %{_sourcedir}/%{commit_firmware_long} \
-    raspberrypi-firmware-%{commit_firmware_short}/boot/start* \
-    raspberrypi-firmware-%{commit_firmware_short}/boot/fixup* \
-    raspberrypi-firmware-%{commit_firmware_short}/boot/LICENCE.broadcom \
-    raspberrypi-firmware-%{commit_firmware_short}/boot/bootcode.bin \
+tar -xf %{_sourcedir}/%{commit_firmware_long}.tar.gz \
+    firmware-%{commit_firmware_long}/boot/start* \
+    firmware-%{commit_firmware_long}/boot/fixup* \
+    firmware-%{commit_firmware_long}/boot/LICENCE.broadcom \
+    firmware-%{commit_firmware_long}/boot/bootcode.bin \
     --strip-components=1
 popd
 
@@ -205,7 +204,11 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
-* Sun Mar  2 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.104-v1.el7
+* Wed Mar 13 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.106-v1.el7
+- Rebase to LTS 4.14.106
+- Change download link from github
+
+* Sat Mar  2 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.104-v1.el7
 - Rebase to LTS 4.14.104
 - Fix postun script (https://lists.centos.org/pipermail/arm-dev/2019-March/003748.html)
 
