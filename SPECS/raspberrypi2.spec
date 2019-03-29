@@ -8,7 +8,7 @@
 %define extra_version 1
 
 Name:           raspberrypi2
-Version:        4.14.106
+Version:        4.14.109
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
@@ -26,14 +26,19 @@ BuildRequires: pciutils-devel gettext ncurses-devel
 
 # Compile with SELinux but disable per default
 Patch0:         bcm2709_selinux_config.patch
-Patch1:         patch-4.14.98-99.xz
-Patch2:         patch-4.14.99-100.xz
-Patch3:         patch-4.14.100-101.xz
-Patch4:         patch-4.14.101-102.xz
-Patch5:         patch-4.14.102-103.xz
-Patch6:         patch-4.14.103-104.xz
-Patch7:         patch-4.14.104-105.xz
-Patch8:         patch-4.14.105-106.xz
+Patch1099:      patch-4.14.98-99.xz
+Patch1100:      patch-4.14.99-100.xz
+Patch1101:      patch-4.14.100-101.xz
+Patch1102:      patch-4.14.101-102.xz
+Patch1103:      patch-4.14.102-103.xz
+Patch1104:      patch-4.14.103-104.xz
+Patch1105:      patch-4.14.104-105.xz
+Patch1106:      patch-4.14.105-106.xz
+Patch1107:      patch-4.14.106-107.xz
+Patch1108:      patch-4.14.107-108.xz
+Patch1109:      patch-4.14.108-109.xz
+Patch9900:      0001-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
+Patch9999:      0001-Reintroduce-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -86,14 +91,22 @@ including the kernel bootloader.
 %prep
 %setup -q -n linux-%{commit_linux_long}
 %patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
-%patch8 -p1
+
+%patch1099 -p1
+%patch1100 -p1
+%patch1101 -p1
+%patch1102 -p1
+%patch1103 -p1
+%patch1104 -p1
+%patch1105 -p1
+%patch1106 -p1
+%patch1107 -p1
+
+%patch9900 -p1 -R
+%patch1108 -p1
+%patch9999 -p1
+
+%patch1109 -p1
 
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm2709_defconfig
@@ -204,6 +217,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Fri Mar 29 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.109-v7.1.el7
+- Rebase to LTS 4.14.109
+
 * Wed Mar 13 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.106-v1.el7
 - Rebase to LTS 4.14.106
 - Change download link from github
