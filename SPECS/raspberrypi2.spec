@@ -8,7 +8,7 @@
 %define extra_version 1
 
 Name:           raspberrypi2
-Version:        4.14.111
+Version:        4.14.115
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
@@ -39,6 +39,10 @@ Patch1108:      patch-4.14.107-108.xz
 Patch1109:      patch-4.14.108-109.xz
 Patch1110:      patch-4.14.109-110.xz
 Patch1111:      patch-4.14.110-111.xz
+Patch1112:      patch-4.14.111-112.xz
+Patch1113:      patch-4.14.112-113.xz
+Patch1114:      patch-4.14.113-114.xz
+Patch1115:      patch-4.14.114-115.xz
 Patch9900:      0001-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
 Patch9999:      0001-Reintroduce-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
 
@@ -111,6 +115,10 @@ including the kernel bootloader.
 %patch1109 -p1
 %patch1110 -p1
 %patch1111 -p1
+%patch1112 -p1
+%patch1113 -p1
+%patch1114 -p1
+%patch1115 -p1
 
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm2709_defconfig
@@ -221,6 +229,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Fri May  3 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.115-v7.1.el7
+- Rebase to LTS 4.14.115
+
 * Sat Apr 13 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.111-v7.1.el7
 - Rebase to LTS 4.14.111
 
