@@ -1,0 +1,25 @@
+From af269603624539c0374089add8b76d53e57ffdb8 Mon Sep 17 00:00:00 2001
+From: Pablo Greco <pablo@fliagreco.com.ar>
+Date: Sat, 4 May 2019 12:06:24 +0000
+Subject: [PATCH] Fix FTBFS, use new define name
+
+---
+ drivers/mmc/host/bcm2835-mmc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mmc/host/bcm2835-mmc.c b/drivers/mmc/host/bcm2835-mmc.c
+index 98a2d80..6b9cb30 100644
+--- a/drivers/mmc/host/bcm2835-mmc.c
++++ b/drivers/mmc/host/bcm2835-mmc.c
+@@ -251,7 +251,7 @@ static void bcm2835_mmc_dumpregs(struct bcm2835_host *host)
+ 		bcm2835_mmc_readl(host, SDHCI_INT_ENABLE),
+ 		bcm2835_mmc_readl(host, SDHCI_SIGNAL_ENABLE));
+ 	pr_debug(DRIVER_NAME ": AC12 err: 0x%08x | Slot int: 0x%08x\n",
+-		bcm2835_mmc_readw(host, SDHCI_ACMD12_ERR),
++		bcm2835_mmc_readw(host, SDHCI_AUTO_CMD_STATUS),
+ 		bcm2835_mmc_readw(host, SDHCI_SLOT_INT_STATUS));
+ 	pr_debug(DRIVER_NAME ": Caps:     0x%08x | Caps_1:   0x%08x\n",
+ 		bcm2835_mmc_readl(host, SDHCI_CAPABILITIES),
+-- 
+1.8.3.1
+

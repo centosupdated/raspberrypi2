@@ -44,7 +44,8 @@ Patch1113:      patch-4.14.112-113.xz
 Patch1114:      patch-4.14.113-114.xz
 Patch1115:      patch-4.14.114-115.xz
 Patch9900:      0001-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
-Patch9999:      0001-Reintroduce-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
+Patch9901:      0001-Reintroduce-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
+Patch9902:      0001-Fix-FTBFS-use-new-define-name.patch
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -110,7 +111,7 @@ including the kernel bootloader.
 
 %patch9900 -p1 -R
 %patch1108 -p1
-%patch9999 -p1
+%patch9901 -p1
 
 %patch1109 -p1
 %patch1110 -p1
@@ -118,6 +119,9 @@ including the kernel bootloader.
 %patch1112 -p1
 %patch1113 -p1
 %patch1114 -p1
+
+%patch9902 -p1
+
 %patch1115 -p1
 
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
