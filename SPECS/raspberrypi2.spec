@@ -1,6 +1,6 @@
 %global commit_firmware_long  83977fe3b6ef54c1d29c83b0a778d330f523441f
 #%global commit_firmware_short  %(c=%{commit_firmware_long}; echo ${c:0:7})
-%global commit_linux_long  877656cd145497db7c09a7de06ea85db98bd72a3
+%global commit_linux_long  caa653325d58e5062907ec378269e77e6018f2ee
 #%global commit_linux_short  %(c=%{commit_linux_long}; echo ${c:0:7})
 
 %define Arch arm
@@ -8,7 +8,7 @@
 %define extra_version 1
 
 Name:           raspberrypi2
-Version:        4.14.119
+Version:        4.14.126
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
@@ -26,30 +26,18 @@ BuildRequires: pciutils-devel gettext ncurses-devel
 
 # Compile with SELinux but disable per default
 Patch0:         bcm2709_selinux_config.patch
-Patch1099:      patch-4.14.98-99.xz
-Patch1100:      patch-4.14.99-100.xz
-Patch1101:      patch-4.14.100-101.xz
-Patch1102:      patch-4.14.101-102.xz
-Patch1103:      patch-4.14.102-103.xz
-Patch1104:      patch-4.14.103-104.xz
-Patch1105:      patch-4.14.104-105.xz
-Patch1106:      patch-4.14.105-106.xz
-Patch1107:      patch-4.14.106-107.xz
-Patch1108:      patch-4.14.107-108.xz
-Patch1109:      patch-4.14.108-109.xz
-Patch1110:      patch-4.14.109-110.xz
-Patch1111:      patch-4.14.110-111.xz
-Patch1112:      patch-4.14.111-112.xz
-Patch1113:      patch-4.14.112-113.xz
-Patch1114:      patch-4.14.113-114.xz
 Patch1115:      patch-4.14.114-115.xz
 Patch1116:      patch-4.14.115-116.xz
 Patch1117:      patch-4.14.116-117.xz
 Patch1118:      patch-4.14.117-118.xz
 Patch1119:      patch-4.14.118-119.xz
-Patch9900:      0001-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
-Patch9901:      0001-Reintroduce-80d7fcc321f01c7a69de38a20de726fe8e1149ee.patch
-Patch9902:      0001-Fix-FTBFS-use-new-define-name.patch
+Patch1120:      patch-4.14.119-120.xz
+Patch1121:      patch-4.14.120-121.xz
+Patch1122:      patch-4.14.121-122.xz
+Patch1123:      patch-4.14.122-123.xz
+Patch1124:      patch-4.14.123-124.xz
+Patch1125:      patch-4.14.124-125.xz
+Patch1126:      patch-4.14.125-126.xz
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -103,34 +91,18 @@ including the kernel bootloader.
 %setup -q -n linux-%{commit_linux_long}
 %patch0 -p1
 
-%patch1099 -p1
-%patch1100 -p1
-%patch1101 -p1
-%patch1102 -p1
-%patch1103 -p1
-%patch1104 -p1
-%patch1105 -p1
-%patch1106 -p1
-%patch1107 -p1
-
-%patch9900 -p1 -R
-%patch1108 -p1
-%patch9901 -p1
-
-%patch1109 -p1
-%patch1110 -p1
-%patch1111 -p1
-%patch1112 -p1
-%patch1113 -p1
-%patch1114 -p1
-
-%patch9902 -p1
-
 %patch1115 -p1
 %patch1116 -p1
 %patch1117 -p1
 %patch1118 -p1
 %patch1119 -p1
+%patch1120 -p1
+%patch1121 -p1
+%patch1122 -p1
+%patch1123 -p1
+%patch1124 -p1
+%patch1125 -p1
+%patch1126 -p1
 
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm2709_defconfig
@@ -241,6 +213,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat Jun 15 2019 Pablo Greco <pgreco@centosproject.org> - 4.14.126-v7.1.el7
+- Rebase to LTS 4.14.126
+
 * Thu May 16 2019 Pablo Greco <pablo@fliagreco.com.ar> - 4.14.119-v7.1.el7
 - Rebase to LTS 4.14.119
 
