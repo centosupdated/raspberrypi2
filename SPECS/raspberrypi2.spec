@@ -8,7 +8,7 @@
 %define extra_version 1
 
 Name:           raspberrypi2
-Version:        4.14.126
+Version:        4.14.127
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
@@ -38,6 +38,7 @@ Patch1123:      patch-4.14.122-123.xz
 Patch1124:      patch-4.14.123-124.xz
 Patch1125:      patch-4.14.124-125.xz
 Patch1126:      patch-4.14.125-126.xz
+Patch1127:      patch-4.14.126-127.xz
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -103,6 +104,7 @@ including the kernel bootloader.
 %patch1124 -p1
 %patch1125 -p1
 %patch1126 -p1
+%patch1127 -p1
 
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm2709_defconfig
@@ -213,6 +215,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Mon Jun 17 2019 Pablo Greco <pgreco@centosproject.org> - 4.14.127-v7.1.el7
+- Rebase to LTS 4.14.127
+
 * Sat Jun 15 2019 Pablo Greco <pgreco@centosproject.org> - 4.14.126-v7.1.el7
 - Rebase to LTS 4.14.126
 
