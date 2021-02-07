@@ -1,5 +1,5 @@
 %global commit_firmware_long d016a6eb01c8c7326a89cb42809fed2a21525de5
-%global commit_linux_long 6da087d0c70c256aeeaa230dd52094d709aef61b
+%global commit_linux_long b1f47573c1fc640d360349f767568ff3a84e778d
 
 ExclusiveArch: aarch64 armv7hl
 
@@ -31,8 +31,8 @@ ExclusiveArch: aarch64 armv7hl
 %endif
 %define extra_version 1
 
-%define kversion 5.4
-%define kfullversion %{kversion}.84
+%define kversion 5.10
+%define kfullversion %{kversion}.2
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -44,7 +44,7 @@ URL:            https://github.com/raspberrypi/linux
 Source0:        https://www.kernel.org/pub/linux/kernel/v5.x/linux-%{kversion}.tar.xz
 Source1:        https://github.com/raspberrypi/firmware/archive/%{commit_firmware_long}.tar.gz
 Source2:        https://cdn.kernel.org/pub/linux/kernel/v5.x/patch-%{kfullversion}.xz
-Source3:        rpi-5.4.x.patch
+Source3:        rpi-5.10.x.patch
 
 BuildRequires: kmod, patch, bash, sh-utils, tar
 BuildRequires: bzip2, xz, findutils, gzip, m4, perl, perl-Carp, make, diffutils, gawk
@@ -64,9 +64,6 @@ BuildRequires:  devtoolset-8-make
 # Compile with SELinux but disable per default
 Patch100:       bcm2709_selinux_config.patch
 Patch101:       bcm2711_selinux_config.patch
-
-#Wireguard
-Patch800: wireguard.patch
 
 %description
 Specific kernel and bootcode for Raspberry Pi
@@ -141,8 +138,6 @@ git am %{SOURCE3}
 git am %{PATCH100}
 git am %{PATCH101}
 
-git am %{PATCH800}
-
 perl -p -i -e "s/^EXTRAVERSION.*/EXTRAVERSION = -%{release}/" Makefile
 perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/configs/bcm%{bcmmodel}_defconfig
 
@@ -153,10 +148,8 @@ perl -p -i -e "s/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION=/" arch/%{Arch}/con
 # -n prevents creating ~backup files
 # -i specifies the interpreter for the shebang
 pathfix.py -pni "%{__python3} %{py3_shbang_opts}" scripts/
-pathfix.py -pni "%{__python3} %{py3_shbang_opts}" scripts/diffconfig
-pathfix.py -pni "%{__python3} %{py3_shbang_opts}" scripts/bloat-o-meter
-pathfix.py -pni "%{__python3} %{py3_shbang_opts}" scripts/show_delta
-pathfix.py -pni "%{__python3} %{py3_shbang_opts}" tools/ tools/perf/scripts/python/*.py tools/kvm/kvm_stat/kvm_stat
+pathfix.py -pni "%{__python3} %{py3_shbang_opts}" scripts/diffconfig scripts/bloat-o-meter scripts/show_delta scripts/jobserver-exec
+pathfix.py -pni "%{__python3} %{py3_shbang_opts}" tools/ tools/perf/scripts/python/*.py tools/kvm/kvm_stat/kvm_stat scripts/clang-tools/*.py
 %endif
 
 # This Prevents scripts/setlocalversion from mucking with our version numbers.
@@ -178,7 +171,7 @@ source scl_source enable devtoolset-8 || :
 # kernel
 mkdir -p %{buildroot}/boot/overlays/
 mkdir -p %{buildroot}/usr/share/%{name}-kernel/%{version}-%{release}/boot/overlays
-cp -p -v COPYING %{buildroot}/boot/COPYING.linux-5.4
+cp -p -v COPYING %{buildroot}/boot/COPYING.linux-%{kversion}
 %ifarch aarch64
 cp -p -v arch/%{Arch}/boot/dts/broadcom/*.dtb %{buildroot}/usr/share/%{name}-kernel/%{version}-%{release}/boot
 %else
@@ -249,7 +242,7 @@ popd
 /boot/overlays/
 /usr/share/%{name}-kernel/%{version}-%{release}/boot/overlays/*
 %attr(0755,root,root) /boot/kernel-%{version}-%{release}.img
-%doc /boot/COPYING.linux-5.4
+%doc /boot/COPYING.linux-%{kversion}
 
 
 %posttrans kernel%{?ksuffix}
@@ -284,6 +277,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Fri Dec 25 2020 Pablo Greco <pgreco@centosproject.org> - 5.10.2
+- Update to version v5.10.2
+
 * Sun Dec 20 2020 Pablo Greco <pgreco@centosproject.org> - 5.4.84
 - Update to version v5.4.84
 
