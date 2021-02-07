@@ -12,7 +12,7 @@ diff --git a/arch/arm/configs/bcm2711_defconfig b/arch/arm/configs/bcm2711_defco
 index 113e10d..646daec 100644
 --- a/arch/arm/configs/bcm2711_defconfig
 +++ b/arch/arm/configs/bcm2711_defconfig
-@@ -1476,8 +1476,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1481,8 +1481,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
@@ -20,8 +20,8 @@ index 113e10d..646daec 100644
 -CONFIG_LSM=""
  CONFIG_CRYPTO_USER=m
  CONFIG_CRYPTO_CHACHA20POLY1305=m
- CONFIG_CRYPTO_XCBC=m
-@@ -1510,3 +1508,35 @@ CONFIG_IRQSOFF_TRACER=y
+ CONFIG_CRYPTO_ADIANTUM=m
+@@ -1516,3 +1514,35 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
@@ -61,7 +61,7 @@ diff --git a/arch/arm64/configs/bcm2711_defconfig b/arch/arm64/configs/bcm2711_d
 index 325ff25..ffaec50 100644
 --- a/arch/arm64/configs/bcm2711_defconfig
 +++ b/arch/arm64/configs/bcm2711_defconfig
-@@ -1477,8 +1477,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1483,8 +1483,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
@@ -69,8 +69,8 @@ index 325ff25..ffaec50 100644
 -CONFIG_LSM=""
  CONFIG_CRYPTO_USER=m
  CONFIG_CRYPTO_CHACHA20POLY1305=m
- CONFIG_CRYPTO_XCBC=m
-@@ -1510,3 +1508,35 @@ CONFIG_IRQSOFF_TRACER=y
+ CONFIG_CRYPTO_ADIANTUM=m
+@@ -1517,3 +1515,35 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
