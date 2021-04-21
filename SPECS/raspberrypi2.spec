@@ -1,5 +1,5 @@
-%global commit_firmware_long 0591568b29a724de406aa737fc8e13f68c423f3f
-%global commit_linux_long 61e5a224f7ae0752fc28aea296436f2a0992ba9a
+%global commit_firmware_long 8c7c52466505df5d420a5cb9131ec29205bcecf8
+%global commit_linux_long 93349cdffc3fbb446c7c1fc7354215a5b8e30b97
 
 ExclusiveArch: aarch64 armv7hl
 
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.4
-%define kfullversion %{kversion}.105
+%define kfullversion %{kversion}.111
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -135,6 +135,7 @@ git config gc.auto 0
 git add .
 git commit -a -q -m "baseline"
 xzcat %{SOURCE2} | patch -p1 -F1 -s
+git add .
 git commit -a -q -m "%{kfullversion}"
 git am %{SOURCE3}
 
@@ -284,6 +285,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sun Apr 11 2021 Pablo Greco <pgreco@centosproject.org> - 5.4.111
+- Update to version v5.4.111
+
 * Sat Mar 13 2021 Pablo Greco <pgreco@centosproject.org> - 5.4.105
 - Update to version v5.4.105
 
