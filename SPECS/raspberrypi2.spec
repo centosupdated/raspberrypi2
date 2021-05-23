@@ -286,7 +286,7 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 
 %changelog
 * Sat May 22 2021 Pablo Greco <pgreco@centosproject.org> - 5.4.120
-- Update to version v5.4.115
+- Update to version v5.4.120
 
 * Sat May  1 2021 Pablo Greco <pgreco@centosproject.org> - 5.4.115
 - Update to version v5.4.115
