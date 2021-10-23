@@ -1,5 +1,5 @@
-%global commit_firmware_long 25e2b597ebfb2495eab4816a276758dcc6ea21f1
-%global commit_linux_long 2dd846fe1a7266153e129b55c01b6ac59119d395
+%global commit_firmware_long d2ab264b688a223e23029ffbba86820c8c6cb329
+%global commit_linux_long f814bfc5f4d3005eb266a1556be8b7b8770629bd
 
 ExclusiveArch: aarch64 armv7hl
 
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.10
-%define kfullversion %{kversion}.60
+%define kfullversion %{kversion}.74
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -292,6 +292,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat Oct 23 2021 Pablo Greco <pgreco@centosproject.org> - 5.10.74
+- Update to version v5.10.74
+
 * Sat Aug 21 2021 Pablo Greco <pgreco@centosproject.org> - 5.10.60
 - Update to version v5.10.60
 - Support booting from initramfs (markvnl)
