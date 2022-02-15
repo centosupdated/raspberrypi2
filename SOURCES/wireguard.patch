@@ -1,7 +1,7 @@
-From 75d54071af8d52bc0311c6967f8fa3bf5b0e8c3b Mon Sep 17 00:00:00 2001
+From 271dee10f7205d807f6362f7626043152d9e4737 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:07 +0100
-Subject: [PATCH 001/136] crypto: lib - tidy up lib/crypto Kconfig and Makefile
+Subject: [PATCH 001/146] crypto: lib - tidy up lib/crypto Kconfig and Makefile
 
 commit 746b2e024c67aa605ac12d135cd7085a49cf9dc4 upstream.
 
@@ -19,7 +19,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  create mode 100644 lib/crypto/Kconfig
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index b2cc0ad3792a..7d19b46a7ef7 100644
+index ce60ec30e78d..8de1ec5cc6d3 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -878,9 +878,6 @@ config CRYPTO_SHA1_PPC_SPE
@@ -121,10 +121,10 @@ index cbe0b6a6450d..63de4cb3fcf8 100644
 2.18.4
 
 
-From 0e5ee125f101c20f919ac3e799d2565962d234b4 Mon Sep 17 00:00:00 2001
+From 2da959b425a132ab7a5a68918413e46ddad0c8b6 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:08 +0100
-Subject: [PATCH 002/136] crypto: chacha - move existing library code into
+Subject: [PATCH 002/146] crypto: chacha - move existing library code into
  lib/crypto
 
 commit 5fb8ef25803ef33e2eb60b626435828b937bed75 upstream.
@@ -205,7 +205,7 @@ index 388f95a4ec24..bc62daa8dafd 100644
  #include <crypto/internal/skcipher.h>
  #include <linux/kernel.h>
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 7d19b46a7ef7..f29bf10c0462 100644
+index 8de1ec5cc6d3..34a74bdc2d65 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -1393,6 +1393,7 @@ config CRYPTO_SALSA20
@@ -648,10 +648,10 @@ index 000000000000..dabc3accae05
 2.18.4
 
 
-From 7a8fe5c4d8971c2112d47a67a5dceb6253bbffb5 Mon Sep 17 00:00:00 2001
+From 2d8a18e5bed95140a53519553bb77d752fef15d1 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:09 +0100
-Subject: [PATCH 003/136] crypto: x86/chacha - depend on generic chacha library
+Subject: [PATCH 003/146] crypto: x86/chacha - depend on generic chacha library
  instead of crypto driver
 
 commit 28e8d89b1ce8d2e7badfb5f69971dd635acb8863 upstream.
@@ -833,7 +833,7 @@ index bc62daa8dafd..0aabb382edce 100644
  		.decrypt		= xchacha_simd,
  	},
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index f29bf10c0462..564a3f7b40b8 100644
+index 34a74bdc2d65..ef7b0110ee75 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -1417,7 +1417,7 @@ config CRYPTO_CHACHA20_X86_64
@@ -849,10 +849,10 @@ index f29bf10c0462..564a3f7b40b8 100644
 2.18.4
 
 
-From 358725d259489e02c81ea405816bb74cbc19998e Mon Sep 17 00:00:00 2001
+From 3612f658c8f86c5d866244d183a8d2d2d14df391 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:10 +0100
-Subject: [PATCH 004/136] crypto: x86/chacha - expose SIMD ChaCha routine as
+Subject: [PATCH 004/146] crypto: x86/chacha - expose SIMD ChaCha routine as
  library function
 
 commit 84e03fa39fbe95a5567d43bff458c6d3b3a23ad1 upstream.
@@ -1033,7 +1033,7 @@ index 0aabb382edce..b391e13a9e41 100644
  }
  
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 564a3f7b40b8..649dc564f242 100644
+index ef7b0110ee75..1c470ea34e47 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -1418,6 +1418,7 @@ config CRYPTO_CHACHA20_X86_64
@@ -1065,10 +1065,10 @@ index 5c662f8fecac..2676f4fbd4c1 100644
 2.18.4
 
 
-From 00f8c3d6c0176dc6574306be4aa2ae5231eb09b8 Mon Sep 17 00:00:00 2001
+From db199e89a3aac3ce4d5390a535d771db5ccc6e8b Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:11 +0100
-Subject: [PATCH 005/136] crypto: arm64/chacha - depend on generic chacha
+Subject: [PATCH 005/146] crypto: arm64/chacha - depend on generic chacha
  library instead of crypto driver
 
 commit c77da4867cbb7841177275dbb250f5c09679fae4 upstream.
@@ -1202,10 +1202,10 @@ index d4cc61bfe79d..cae2cb92eca8 100644
 2.18.4
 
 
-From b145ffbf0f12b8d7934789338a6277fbed0819d7 Mon Sep 17 00:00:00 2001
+From 016777142db751598beb49f92d82aa3735ea7e20 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:12 +0100
-Subject: [PATCH 006/136] crypto: arm64/chacha - expose arm64 ChaCha routine as
+Subject: [PATCH 006/146] crypto: arm64/chacha - expose arm64 ChaCha routine as
  library function
 
 commit b3aad5bad26a01a4bd8c49a5c5f52aec665f3b7c upstream.
@@ -1348,10 +1348,10 @@ index cae2cb92eca8..46cd4297761c 100644
 2.18.4
 
 
-From 42086025ba5cd3021787ab0791208bfb498e3e28 Mon Sep 17 00:00:00 2001
+From 378345389d8a237a8ed0a442b365dc9bec045137 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:13 +0100
-Subject: [PATCH 007/136] crypto: arm/chacha - import Eric Biggers's scalar
+Subject: [PATCH 007/146] crypto: arm/chacha - import Eric Biggers's scalar
  accelerated ChaCha code
 
 commit 29621d099f9c642b22a69dc8e7e20c108473a392 upstream.
@@ -1835,10 +1835,10 @@ index 000000000000..2140319b64a0
 2.18.4
 
 
-From d0de1d68d87e2e4028987a393a422360f18f5689 Mon Sep 17 00:00:00 2001
+From ebe29d1099ecce67b29520f1b6346a46cd11f92e Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:14 +0100
-Subject: [PATCH 008/136] crypto: arm/chacha - remove dependency on generic
+Subject: [PATCH 008/146] crypto: arm/chacha - remove dependency on generic
  ChaCha driver
 
 commit b36d8c09e710c71f6a9690b6586fea2d1c9e1e27 upstream.
@@ -2544,10 +2544,10 @@ index 46cd4297761c..b08029d7bde6 100644
 2.18.4
 
 
-From 641c33a0ec70b172906773ca74b46c558962176a Mon Sep 17 00:00:00 2001
+From de5ec5e37bcd089bb1b93dfed9305fd78dd64571 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:15 +0100
-Subject: [PATCH 009/136] crypto: arm/chacha - expose ARM ChaCha routine as
+Subject: [PATCH 009/146] crypto: arm/chacha - expose ARM ChaCha routine as
  library function
 
 commit a44a3430d71bad4ee56788a59fff099b291ea54c upstream.
@@ -2660,10 +2660,10 @@ index eb40efb3eb34..3f0c057aa050 100644
 2.18.4
 
 
-From 58ce01c8cca9babf57592aead6b8186c56023ed0 Mon Sep 17 00:00:00 2001
+From f685eb625f286c4695dea150de5a1a863a54f2ce Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:16 +0100
-Subject: [PATCH 010/136] crypto: mips/chacha - import 32r2 ChaCha code from
+Subject: [PATCH 010/146] crypto: mips/chacha - import 32r2 ChaCha code from
  Zinc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -3119,10 +3119,10 @@ index 000000000000..a81e02db95e7
 2.18.4
 
 
-From 73b06cf471799965b4d2d1802f904ae857f14c8f Mon Sep 17 00:00:00 2001
+From b9f3108290c761a9004a0312d18334af5305c806 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:17 +0100
-Subject: [PATCH 011/136] crypto: mips/chacha - wire up accelerated 32r2 code
+Subject: [PATCH 011/146] crypto: mips/chacha - wire up accelerated 32r2 code
  from Zinc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -3157,7 +3157,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  create mode 100644 arch/mips/crypto/chacha-glue.c
 
 diff --git a/arch/mips/Makefile b/arch/mips/Makefile
-index 5403a91ce098..573409c85c81 100644
+index 9ff2c70763a0..a0726f972dbe 100644
 --- a/arch/mips/Makefile
 +++ b/arch/mips/Makefile
 @@ -334,7 +334,7 @@ libs-$(CONFIG_MIPS_FP_SUPPORT) += arch/mips/math-emu/
@@ -3674,7 +3674,7 @@ index 000000000000..779e399c9bef
 +MODULE_ALIAS_CRYPTO("xchacha12");
 +MODULE_ALIAS_CRYPTO("xchacha12-mips");
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 649dc564f242..6b5e14cee475 100644
+index 1c470ea34e47..9650afc2107c 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -1423,6 +1423,12 @@ config CRYPTO_CHACHA20_X86_64
@@ -3694,10 +3694,10 @@ index 649dc564f242..6b5e14cee475 100644
 2.18.4
 
 
-From d736ed9008a72b87080b3d59e9961bfacfb75b9c Mon Sep 17 00:00:00 2001
+From a79bdd09b996b65af19c189182a93145b93c26f0 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:18 +0100
-Subject: [PATCH 012/136] crypto: chacha - unexport chacha_generic routines
+Subject: [PATCH 012/146] crypto: chacha - unexport chacha_generic routines
 
 commit 22cf705360707ced15f9fe5423938f313c7df536 upstream.
 
@@ -3817,10 +3817,10 @@ index c0e40b245431..aa5d4a16aac5 100644
 2.18.4
 
 
-From 67dd9303782501c9e4d3db998cae5c73e4b4f46d Mon Sep 17 00:00:00 2001
+From 4fd7287d2206d479f961ecbef70eaf33a70465ad Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:19 +0100
-Subject: [PATCH 013/136] crypto: poly1305 - move core routines into a separate
+Subject: [PATCH 013/146] crypto: poly1305 - move core routines into a separate
  library
 
 commit 48ea8c6ebc96bc0990e12ee1c43d0832c23576bb upstream.
@@ -3867,7 +3867,7 @@ index 4a1c05dce950..6ccf8eb26324 100644
  #include <linux/kernel.h>
  #include <linux/module.h>
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 6b5e14cee475..b70b9d7c6e2f 100644
+index 9650afc2107c..8f37ec568d28 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -446,7 +446,7 @@ config CRYPTO_KEYWRAP
@@ -4493,10 +4493,10 @@ index 000000000000..f019a57dbc1b
 2.18.4
 
 
-From 34fbff68c082373199c1d993d3f961967ec44de6 Mon Sep 17 00:00:00 2001
+From ffaeede0cdc54f0270938d0b26789baca425e6bc Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:20 +0100
-Subject: [PATCH 014/136] crypto: x86/poly1305 - unify Poly1305 state struct
+Subject: [PATCH 014/146] crypto: x86/poly1305 - unify Poly1305 state struct
  with generic code
 
 commit ad8f5b88383ea685f2b8df2a12ee3e08089a1287 upstream.
@@ -4756,10 +4756,10 @@ index f5a4319c2a1f..36b5886cb50c 100644
 2.18.4
 
 
-From 51762f00afa0e1dcd1bfafcccc1b879553b2179a Mon Sep 17 00:00:00 2001
+From 1aeed083225545807d3a06ff9f75c5c76fab4b99 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:21 +0100
-Subject: [PATCH 015/136] crypto: poly1305 - expose init/update/final library
+Subject: [PATCH 015/146] crypto: poly1305 - expose init/update/final library
  interface
 
 commit a1d93064094cc5e24d64e35cf093e7191d0c9344 upstream.
@@ -4993,10 +4993,10 @@ index f019a57dbc1b..32ec293c65ae 100644
 2.18.4
 
 
-From 59a55184a06e5dac7f979005680947159319aac9 Mon Sep 17 00:00:00 2001
+From 24833e4c6dd085c2aa95fec23e599166de131f1e Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:22 +0100
-Subject: [PATCH 016/136] crypto: x86/poly1305 - depend on generic library not
+Subject: [PATCH 016/146] crypto: x86/poly1305 - depend on generic library not
  generic shash
 
 commit 1b2c6a5120489d41c8ea3b8dacd0b4586289b158 upstream.
@@ -5128,7 +5128,7 @@ index b43b93c95e79..a5b3a054604c 100644
  }
  
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index b70b9d7c6e2f..6178aa627141 100644
+index 8f37ec568d28..96bba4227de9 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -697,7 +697,7 @@ config CRYPTO_POLY1305
@@ -5222,10 +5222,10 @@ index 04fa269e5534..479b0cab2a1a 100644
 2.18.4
 
 
-From 4d53a086f968db0d078a7b85b7836c92a8d0d363 Mon Sep 17 00:00:00 2001
+From eef09a0ac7d1288ccc29a1322a78f0f70f225e70 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:23 +0100
-Subject: [PATCH 017/136] crypto: x86/poly1305 - expose existing driver as
+Subject: [PATCH 017/146] crypto: x86/poly1305 - expose existing driver as
  poly1305 library
 
 commit f0e89bcfbb894e5844cd1bbf6b3cf7c63cb0f5ac upstream.
@@ -5369,7 +5369,7 @@ index a5b3a054604c..370cd88068ec 100644
  	return crypto_register_shash(&alg);
  }
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 6178aa627141..15cfb02c3e49 100644
+index 96bba4227de9..aa1d3478275e 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -698,6 +698,7 @@ config CRYPTO_POLY1305_X86_64
@@ -5396,10 +5396,10 @@ index a731ea36bd5c..181754615f73 100644
 2.18.4
 
 
-From 04ab4a4fc8aabb2020d9a25573b1ce59020b27d9 Mon Sep 17 00:00:00 2001
+From a15ff1794e9868659f640d67b9928b765a97b839 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:24 +0100
-Subject: [PATCH 018/136] crypto: arm64/poly1305 - incorporate
+Subject: [PATCH 018/146] crypto: arm64/poly1305 - incorporate
  OpenSSL/CRYPTOGAMS NEON implementation
 
 commit f569ca16475155013525686d0f73bc379c67e635 upstream.
@@ -7498,10 +7498,10 @@ index 181754615f73..9923445e8225 100644
 2.18.4
 
 
-From 2b92f0e0ea387cdd480f0010950fe15b6853487b Mon Sep 17 00:00:00 2001
+From 5df9cc7dc50cfcf9176628c999be54e1abbc325d Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:25 +0100
-Subject: [PATCH 019/136] crypto: arm/poly1305 - incorporate OpenSSL/CRYPTOGAMS
+Subject: [PATCH 019/146] crypto: arm/poly1305 - incorporate OpenSSL/CRYPTOGAMS
  NEON implementation
 
 commit a6b803b3ddc793d6db0c16f12fc12d30d20fa9cc upstream.
@@ -10293,10 +10293,10 @@ index 9923445e8225..9bd15b227e78 100644
 2.18.4
 
 
-From ab6d75b7170d9f6313763fe35ce0b4f0f6de2f6f Mon Sep 17 00:00:00 2001
+From dc6c731b838b0a32764f1fa4a1203bb712f3da1a Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:26 +0100
-Subject: [PATCH 020/136] crypto: mips/poly1305 - incorporate
+Subject: [PATCH 020/146] crypto: mips/poly1305 - incorporate
  OpenSSL/CRYPTOGAMS optimized implementation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -11841,7 +11841,7 @@ index 000000000000..b05bab884ed2
 +print $code;
 +close STDOUT;
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 15cfb02c3e49..0be5b4092f18 100644
+index aa1d3478275e..cd1497e64d9d 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -707,6 +707,11 @@ config CRYPTO_POLY1305_X86_64
@@ -11872,10 +11872,10 @@ index 9bd15b227e78..d15ec5382986 100644
 2.18.4
 
 
-From 41fb0b7f3abed1c3c2d215a0ab52f655a1ed4cb2 Mon Sep 17 00:00:00 2001
+From b2ab6e55c7da449a21e2265dfbab6c5014928b35 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:28 +0100
-Subject: [PATCH 021/136] crypto: blake2s - generic C library implementation
+Subject: [PATCH 021/146] crypto: blake2s - generic C library implementation
  and selftest
 
 commit 66d7fb94e4ffe5acc589e0b2b4710aecc1f07a28 upstream.
@@ -12992,10 +12992,10 @@ index 000000000000..41025a30c524
 2.18.4
 
 
-From 9c06460ef5ecf8c57a9ffb63e36bb44af6932f1f Mon Sep 17 00:00:00 2001
+From 56954e6ccb5c67035be1c9279dcf4f3d2767f50a Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:29 +0100
-Subject: [PATCH 022/136] crypto: testmgr - add test cases for Blake2s
+Subject: [PATCH 022/146] crypto: testmgr - add test cases for Blake2s
 
 commit 17e1df67023a5c9ccaeb5de8bf5b88f63127ecf7 upstream.
 
@@ -13322,10 +13322,10 @@ index ef7d21f39d4a..102fcad54966 100644
 2.18.4
 
 
-From 4063d15401bb3ea2bf12bbb6c81bb8a7fc9efa56 Mon Sep 17 00:00:00 2001
+From 0befa584fc73951270f52b5d4814ed97ea73b2a2 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:30 +0100
-Subject: [PATCH 023/136] crypto: blake2s - implement generic shash driver
+Subject: [PATCH 023/146] crypto: blake2s - implement generic shash driver
 
 commit 7f9b0880925f1f9d7d59504ea0892d2ae9cfc233 upstream.
 
@@ -13343,7 +13343,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  create mode 100644 crypto/blake2s_generic.c
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 0be5b4092f18..81c8a4059afc 100644
+index cd1497e64d9d..e60c08264820 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -639,6 +639,24 @@ config CRYPTO_XXHASH
@@ -13580,10 +13580,10 @@ index 941693effc7d..74ff77032e52 100644
 2.18.4
 
 
-From 6ad1e8c32be48a8e29495a5f7c258b74f0cc22ae Mon Sep 17 00:00:00 2001
+From 52e01d695f727f32057320233fe89c56e94f326c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:31 +0100
-Subject: [PATCH 024/136] crypto: blake2s - x86_64 SIMD implementation
+Subject: [PATCH 024/146] crypto: blake2s - x86_64 SIMD implementation
 
 commit ed0356eda153f6a95649e11feb7b07083caf9e20 upstream.
 
@@ -14131,7 +14131,7 @@ index 000000000000..4a37ba7cdbe5
 +MODULE_ALIAS_CRYPTO("blake2s-256-x86");
 +MODULE_LICENSE("GPL v2");
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 81c8a4059afc..8fd3954bf64c 100644
+index e60c08264820..73427ae80857 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -657,6 +657,12 @@ config CRYPTO_BLAKE2S
@@ -14151,10 +14151,10 @@ index 81c8a4059afc..8fd3954bf64c 100644
 2.18.4
 
 
-From c8ec1e4a1b5fa1af10dab96bf845d97d548ff41a Mon Sep 17 00:00:00 2001
+From 45e840c5915b2e891eb2de2b0dba969a5b6e4754 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:32 +0100
-Subject: [PATCH 025/136] crypto: curve25519 - generic C library
+Subject: [PATCH 025/146] crypto: curve25519 - generic C library
  implementations
 
 commit 0ed42a6f431e930b2e8fae21955406e09fe75d70 upstream.
@@ -16021,10 +16021,10 @@ index 000000000000..0106bebe6900
 2.18.4
 
 
-From 35b00b1c818ac77729880181ed8d15e4dbceca5b Mon Sep 17 00:00:00 2001
+From 845a3e260be38877faa8ba32bbaa37c738cdf48c Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:33 +0100
-Subject: [PATCH 026/136] crypto: curve25519 - add kpp selftest
+Subject: [PATCH 026/146] crypto: curve25519 - add kpp selftest
 
 commit f613457a7af085728297bef71233c37faf3c01b1 upstream.
 
@@ -17297,10 +17297,10 @@ index 102fcad54966..5d132ae996b4 100644
 2.18.4
 
 
-From 28a93dedab1b33eb0176004fe112f2eea64774d6 Mon Sep 17 00:00:00 2001
+From 32b45fd6963e15408bb8c486c7e9aa50bb2c2602 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:34 +0100
-Subject: [PATCH 027/136] crypto: curve25519 - implement generic KPP driver
+Subject: [PATCH 027/146] crypto: curve25519 - implement generic KPP driver
 
 commit ee772cb641135739c1530647391d5a04c39db192 upstream.
 
@@ -17317,7 +17317,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  create mode 100644 crypto/curve25519-generic.c
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 8fd3954bf64c..a3fc859830c1 100644
+index 73427ae80857..e96b33e83061 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -264,6 +264,11 @@ config CRYPTO_ECRDSA
@@ -17444,10 +17444,10 @@ index 000000000000..bd88fd571393
 2.18.4
 
 
-From b435fba94428d4679f8914e284b783025b8b40a3 Mon Sep 17 00:00:00 2001
+From f7f0065825c1870dbf47739e4120e8a478823ee1 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:35 +0100
-Subject: [PATCH 028/136] crypto: lib/curve25519 - work around Clang stack
+Subject: [PATCH 028/146] crypto: lib/curve25519 - work around Clang stack
  spilling issue
 
 commit 660bb8e1f833ea63185fe80fde847e3e42f18e3b upstream.
@@ -17525,10 +17525,10 @@ index 1c455207341d..2fde0ec33dbd 100644
 2.18.4
 
 
-From 9f178ea3fba122365823b822681f3df2f2ba8d92 Mon Sep 17 00:00:00 2001
+From 009505e1455e4ecbb8f21726fe223afdc1595b14 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:36 +0100
-Subject: [PATCH 029/136] crypto: curve25519 - x86_64 library and KPP
+Subject: [PATCH 029/146] crypto: curve25519 - x86_64 library and KPP
  implementations
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20053,7 +20053,7 @@ index 000000000000..a52a3fb15727
 +MODULE_ALIAS_CRYPTO("curve25519-x86");
 +MODULE_LICENSE("GPL v2");
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index a3fc859830c1..b8b738bcc312 100644
+index e96b33e83061..22b8a3517037 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -269,6 +269,12 @@ config CRYPTO_CURVE25519
@@ -20073,10 +20073,10 @@ index a3fc859830c1..b8b738bcc312 100644
 2.18.4
 
 
-From f6b9e19475338a685f2b022ac22e5d7e23d0c24e Mon Sep 17 00:00:00 2001
+From 0d8c039251886cc6baa974ad248e6724be64aba8 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:37 +0100
-Subject: [PATCH 030/136] crypto: arm/curve25519 - import Bernstein and
+Subject: [PATCH 030/146] crypto: arm/curve25519 - import Bernstein and
  Schwabe's Curve25519 ARM implementation
 
 commit f0fb006b604f98e2309a30f34ef455ac734f7c1c upstream.
@@ -22215,10 +22215,10 @@ index 000000000000..f33b85fef382
 2.18.4
 
 
-From eba2380a09a026c9f5c8b72ac16dc9d16ac3a27a Mon Sep 17 00:00:00 2001
+From 76569fd21007e8efdf7e2abbc5f224efa0a518bf Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 8 Nov 2019 13:22:38 +0100
-Subject: [PATCH 031/136] crypto: arm/curve25519 - wire up NEON implementation
+Subject: [PATCH 031/146] crypto: arm/curve25519 - wire up NEON implementation
 
 commit d8f1308a025fc7e00414194ed742d5f05a21e13c upstream.
 
@@ -23286,10 +23286,10 @@ index 000000000000..2e9e12d2f642
 2.18.4
 
 
-From 897e0c1c4e78b4f273879c4c407c74c31d5c5740 Mon Sep 17 00:00:00 2001
+From 5e14603e78b62d7f806b3f1d363b288a1a9297ad Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:39 +0100
-Subject: [PATCH 032/136] crypto: chacha20poly1305 - import construction and
+Subject: [PATCH 032/146] crypto: chacha20poly1305 - import construction and
  selftest from Zinc
 
 commit ed20078b7e3331e82828be357147af6a3282e4ce upstream.
@@ -30980,10 +30980,10 @@ index 000000000000..c12ddbe9eb92
 2.18.4
 
 
-From b1293a358ed3cfddff192f3f6da3891ac63139c2 Mon Sep 17 00:00:00 2001
+From 742fdd73b41f922f73bc62c80529fcde532d54fe Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 8 Nov 2019 13:22:40 +0100
-Subject: [PATCH 033/136] crypto: lib/chacha20poly1305 - reimplement
+Subject: [PATCH 033/146] crypto: lib/chacha20poly1305 - reimplement
  crypt_from_sg() routine
 
 commit d95312a3ccc0cd544d374be2fc45aeaa803e5fd9 upstream.
@@ -31285,10 +31285,10 @@ index c12ddbe9eb92..821e5cc9b14e 100644
 2.18.4
 
 
-From 0d9d5b1eb0220174b687d9de396dfe76dd2b9dea Mon Sep 17 00:00:00 2001
+From a0ebd377f18896ea96d1582779cd8470442ee52c Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 17 Nov 2019 23:21:29 -0800
-Subject: [PATCH 034/136] crypto: chacha_generic - remove unnecessary setkey()
+Subject: [PATCH 034/146] crypto: chacha_generic - remove unnecessary setkey()
  functions
 
 commit 2043323a799a660bc84bbee404cf7a2617ec6157 upstream.
@@ -31359,10 +31359,10 @@ index c1b147318393..8beea79ab117 100644
 2.18.4
 
 
-From 5f725a68e005edbed83a17b312ddbc84bcbcf062 Mon Sep 17 00:00:00 2001
+From 302a308f701836dbab03e85350949451f09b2cd0 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 17 Nov 2019 23:21:58 -0800
-Subject: [PATCH 035/136] crypto: x86/chacha - only unregister algorithms if
+Subject: [PATCH 035/146] crypto: x86/chacha - only unregister algorithms if
  registered
 
 commit b62755aed3a3f5ca9edd2718339ccea3b6bbbe57 upstream.
@@ -31397,10 +31397,10 @@ index b391e13a9e41..a94e30b6f941 100644
 2.18.4
 
 
-From 374b178e7d77993f8a9b0447291f60aa93e97834 Mon Sep 17 00:00:00 2001
+From dec1d274471d946c3e6f19f00312629f2f19e512 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 17 Nov 2019 23:22:16 -0800
-Subject: [PATCH 036/136] crypto: lib/chacha20poly1305 - use chacha20_crypt()
+Subject: [PATCH 036/146] crypto: lib/chacha20poly1305 - use chacha20_crypt()
 
 commit 413808b71e6204b0cc1eeaa77960f7c3cd381d33 upstream.
 
@@ -31486,10 +31486,10 @@ index 821e5cc9b14e..6d83cafebc69 100644
 2.18.4
 
 
-From cef2be10de684005f44f8679e1a0cd06fdb22ad5 Mon Sep 17 00:00:00 2001
+From 300ad7f2fa05c33b05f31847c1e44c8864438f2a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 25 Nov 2019 11:31:12 +0100
-Subject: [PATCH 037/136] crypto: arch - conditionalize crypto api in arch glue
+Subject: [PATCH 037/146] crypto: arch - conditionalize crypto api in arch glue
  for lib code
 
 commit 8394bfec51e0e565556101bcc4e2fe7551104cd8 upstream.
@@ -31787,10 +31787,10 @@ index 370cd88068ec..0cc4537e6617 100644
 2.18.4
 
 
-From 8f3bae6d7c9b58f00d466e38abafeb33266df7d3 Mon Sep 17 00:00:00 2001
+From 8b2c8ed5af1a2d895c659ce0060a6eef821fdbfd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Valdis=20Kl=C4=93tnieks?= <valdis.kletnieks@vt.edu>
 Date: Thu, 5 Dec 2019 20:58:36 -0500
-Subject: [PATCH 038/136] crypto: chacha - fix warning message in header file
+Subject: [PATCH 038/146] crypto: chacha - fix warning message in header file
 
 commit 579d705cd64e44f3fcda1a6cfd5f37468a5ddf63 upstream.
 
@@ -31828,10 +31828,10 @@ index aa5d4a16aac5..b085dc1ac151 100644
 2.18.4
 
 
-From de6d8781806f35bdcbf63248de17aba7443d34ad Mon Sep 17 00:00:00 2001
+From 93d629ec7c2a5f227a9633444439bdd9e411d9ec Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 11 Dec 2019 10:26:39 +0100
-Subject: [PATCH 039/136] crypto: arm/curve25519 - add arch-specific key
+Subject: [PATCH 039/146] crypto: arm/curve25519 - add arch-specific key
  generation function
 
 commit 84faa307249b341f6ad8de3e1869d77a65e26669 upstream.
@@ -31872,10 +31872,10 @@ index f3f42cf3b893..776ae07e0469 100644
 2.18.4
 
 
-From e32bae5906ca36556f3cbfcb56f4c61f9ab44db2 Mon Sep 17 00:00:00 2001
+From e065d5486028f24d4fe4e948be57039744cdfa3d Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 16 Dec 2019 19:53:26 +0100
-Subject: [PATCH 040/136] crypto: lib/curve25519 - re-add selftests
+Subject: [PATCH 040/146] crypto: lib/curve25519 - re-add selftests
 
 commit aa127963f1cab2b93c74c9b128a84610203fb674 upstream.
 
@@ -33270,10 +33270,10 @@ index 0106bebe6900..c03ccdb99434 100644
 2.18.4
 
 
-From ec6eb31d919a6c1e463cb3e57cc86f1f20f6b65f Mon Sep 17 00:00:00 2001
+From 7c1bd803f60dcc55312b4c98998573353060fbfc Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 5 Jan 2020 22:40:46 -0500
-Subject: [PATCH 041/136] crypto: poly1305 - add new 32 and 64-bit generic
+Subject: [PATCH 041/146] crypto: poly1305 - add new 32 and 64-bit generic
  versions
 
 commit 1c08a104360f3e18f4ee6346c21cc3923efb952e upstream.
@@ -34465,10 +34465,10 @@ index 32ec293c65ae..9d2d14df0fee 100644
 2.18.4
 
 
-From d6f8e40064d76f91d9b58c1eea6cef20ea00aeb3 Mon Sep 17 00:00:00 2001
+From 5d6e3bbd0bfd66937ea4b0ae1a785561ebe05464 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 5 Jan 2020 22:40:47 -0500
-Subject: [PATCH 042/136] crypto: x86/poly1305 - import unmodified cryptogams
+Subject: [PATCH 042/146] crypto: x86/poly1305 - import unmodified cryptogams
  implementation
 
 commit 0896ca2a0cb6127e8a129f1f2a680d49b6b0f65c upstream.
@@ -38655,10 +38655,10 @@ index 000000000000..342ad7f18aa7
 2.18.4
 
 
-From b5ebeba7108c61cbc7335a283815fea105a57ed4 Mon Sep 17 00:00:00 2001
+From e71eafc8d5f3178e67a030dda5074771852b892d Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 5 Jan 2020 22:40:48 -0500
-Subject: [PATCH 043/136] crypto: x86/poly1305 - wire up faster implementations
+Subject: [PATCH 043/146] crypto: x86/poly1305 - wire up faster implementations
  for kernel
 
 commit d7d7b853566254648df59f7ea27ea05952a6cfa8 upstream.
@@ -41592,10 +41592,10 @@ index 0b2c4fce26d9..14c032de276e 100644
 2.18.4
 
 
-From 438c35263b83e55d101f57e319fa43c729be8308 Mon Sep 17 00:00:00 2001
+From 91d5c09a05eb22f079dbf7565fabb5f8bf64dc27 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 5 Jan 2020 22:40:49 -0500
-Subject: [PATCH 044/136] crypto: {arm,arm64,mips}/poly1305 - remove redundant
+Subject: [PATCH 044/146] crypto: {arm,arm64,mips}/poly1305 - remove redundant
  non-reduction from emit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41773,10 +41773,10 @@ index b37d29cf5d0a..fc881b46d911 100644
 2.18.4
 
 
-From e4230151fbeda65f56599dbab05578e504f08f87 Mon Sep 17 00:00:00 2001
+From e9d319102e757412e29b8f08bb94a2869b208b62 Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Wed, 8 Jan 2020 12:37:35 +0800
-Subject: [PATCH 045/136] crypto: curve25519 - Fix selftest build error
+Subject: [PATCH 045/146] crypto: curve25519 - Fix selftest build error
 
 commit a8bdf2c42ee4d1ee42af1f3601f85de94e70a421 upstream.
 
@@ -41886,10 +41886,10 @@ index c03ccdb99434..288a62cd29b2 100644
 2.18.4
 
 
-From c49e19cf767c220f42c90a6b231879989d4a8cad Mon Sep 17 00:00:00 2001
+From ea6599b1eed73a11ad4023899fccec508fb18000 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 16 Jan 2020 18:23:55 +0100
-Subject: [PATCH 046/136] crypto: x86/poly1305 - fix .gitignore typo
+Subject: [PATCH 046/146] crypto: x86/poly1305 - fix .gitignore typo
 
 commit 1f6868995326cc82102049e349d8dbd116bdb656 upstream.
 
@@ -41915,10 +41915,10 @@ index c406ea6571fa..30be0400a439 100644
 2.18.4
 
 
-From 99af7077efc84b680d4178c2c24e83b4e0c8bb30 Mon Sep 17 00:00:00 2001
+From b2947dd4cdd69c592c9a860689f4bb0dc5617b6e Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 16 Jan 2020 21:26:34 +0100
-Subject: [PATCH 047/136] crypto: chacha20poly1305 - add back missing test
+Subject: [PATCH 047/146] crypto: chacha20poly1305 - add back missing test
  vectors and test chunking
 
 commit 72c7943792c9e7788ddd182337bcf8f650cf56f5 upstream.
@@ -43779,10 +43779,10 @@ index 465de46dbdef..c391a91364e9 100644
 2.18.4
 
 
-From df101c07d481b8d6e705e139d90922abe6a81e0a Mon Sep 17 00:00:00 2001
+From 989619212ada13f3e10b190254b8ed6b9a4b4489 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 17 Jan 2020 11:42:22 +0100
-Subject: [PATCH 048/136] crypto: x86/poly1305 - emit does base conversion
+Subject: [PATCH 048/146] crypto: x86/poly1305 - emit does base conversion
  itself
 
 commit f9e7fe32a792726186301423ff63a465d63386e1 upstream.
@@ -43822,10 +43822,10 @@ index 657363588e0c..79bb58737d52 100644
 2.18.4
 
 
-From 57078828969c1c4eb85e3556ff2a34fed7f3ab44 Mon Sep 17 00:00:00 2001
+From 57717131cfa1dff14c12c0b8b3eb5b2b875ff17b Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 17 Jan 2020 17:43:18 +0100
-Subject: [PATCH 049/136] crypto: arm/chacha - fix build failured when kernel
+Subject: [PATCH 049/146] crypto: arm/chacha - fix build failured when kernel
  mode NEON is disabled
 
 commit 0bc81767c5bd9d005fae1099fb39eb3688370cb1 upstream.
@@ -43886,10 +43886,10 @@ index 7bdf8823066d..893692ed12b7 100644
 2.18.4
 
 
-From 60c7d29b470190659564cd6cfdc250b3451dd14a Mon Sep 17 00:00:00 2001
+From 0a886d997f788d61d5d7fdc14a003aecc410594f Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 17 Jan 2020 12:01:36 +0100
-Subject: [PATCH 050/136] crypto: Kconfig - allow tests to be disabled when
+Subject: [PATCH 050/146] crypto: Kconfig - allow tests to be disabled when
  manager is disabled
 
 commit 2343d1529aff8b552589f622c23932035ed7a05d upstream.
@@ -43907,7 +43907,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  1 file changed, 4 deletions(-)
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index b8b738bcc312..8fcf630471dc 100644
+index 22b8a3517037..626032b9f085 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -136,8 +136,6 @@ config CRYPTO_USER
@@ -43932,10 +43932,10 @@ index b8b738bcc312..8fcf630471dc 100644
 2.18.4
 
 
-From 80c812366a6a2c08b4c27f9638b5d3993bf21018 Mon Sep 17 00:00:00 2001
+From 46247d442a64973fa271280913a7d23d4d103ad2 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 6 Feb 2020 12:42:01 +0100
-Subject: [PATCH 051/136] crypto: chacha20poly1305 - prevent integer overflow
+Subject: [PATCH 051/146] crypto: chacha20poly1305 - prevent integer overflow
  on large input
 
 commit c9cc0517bba9f0213f1e55172feceb99e5512daf upstream.
@@ -43978,10 +43978,10 @@ index 6d83cafebc69..ad0699ce702f 100644
 2.18.4
 
 
-From c3b14bfe269c257a5ab85e68c18ae045d546b0a8 Mon Sep 17 00:00:00 2001
+From 1f25170ac28f01e9bc9351d124b28e7d5dea18b8 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 1 Mar 2020 22:52:35 +0800
-Subject: [PATCH 052/136] crypto: x86/curve25519 - support assemblers with no
+Subject: [PATCH 052/146] crypto: x86/curve25519 - support assemblers with no
  adx support
 
 commit 1579f1bc3b753d17a44de3457d5c6f4a5b14c752 upstream.
@@ -44072,10 +44072,10 @@ index 4e6dc840b159..9ecb3c1f0f15 100644
 2.18.4
 
 
-From e13e3c3ec88aba81d0345aefbb73384f878c875b Mon Sep 17 00:00:00 2001
+From a0cbd63e7d722cfa429bc25e22bbd112b163bbbe Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 18 Mar 2020 20:27:32 -0600
-Subject: [PATCH 053/136] crypto: arm64/chacha - correctly walk through blocks
+Subject: [PATCH 053/146] crypto: arm64/chacha - correctly walk through blocks
 
 commit c8cfcb78c65877313cda7bcbace624d3dbd1f3b3 upstream.
 
@@ -44148,10 +44148,10 @@ index c391a91364e9..fa43deda2660 100644
 2.18.4
 
 
-From 258f0cfa5ffac15a664efac74b140c3623bd5328 Mon Sep 17 00:00:00 2001
+From bee23d398a9934de3f84968bb2cb30c90cf870db Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 20 Jan 2020 18:18:15 +0100
-Subject: [PATCH 054/136] crypto: x86/curve25519 - replace with formally
+Subject: [PATCH 054/146] crypto: x86/curve25519 - replace with formally
  verified implementation
 
 commit 07b586fe06625b0b610dc3d3a969c51913d143d4 upstream.
@@ -47905,10 +47905,10 @@ index eec7d2d24239..e4e58b8e9afe 100644
 2.18.4
 
 
-From b76ce7a2751d568a158aa499da4670b90d39dc09 Mon Sep 17 00:00:00 2001
+From 762726b4ef3a99d8af8fe5ff96e9c1a990033835 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 1 Mar 2020 16:06:56 +0800
-Subject: [PATCH 055/136] crypto: x86/curve25519 - leave r12 as spare register
+Subject: [PATCH 055/146] crypto: x86/curve25519 - leave r12 as spare register
 
 commit dc7fc3a53ae158263196b1892b672aedf67796c5 upstream.
 
@@ -48287,10 +48287,10 @@ index e4e58b8e9afe..8a17621f7d3a 100644
 2.18.4
 
 
-From 57abdb89fa8f58ffd6d8e37fb18b6b50df734cf0 Mon Sep 17 00:00:00 2001
+From 111a1658d82d6b3c20b679e7f970009facdaca9c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 19 Mar 2020 11:56:17 -0600
-Subject: [PATCH 056/136] crypto: arm[64]/poly1305 - add artifact to .gitignore
+Subject: [PATCH 056/146] crypto: arm[64]/poly1305 - add artifact to .gitignore
  files
 
 commit 6e4e00d8b68ca7eb30d08afb740033e0d36abe55 upstream.
@@ -48331,10 +48331,10 @@ index 879df8781ed5..e403b1343328 100644
 2.18.4
 
 
-From 3aeee662d8a0f11b9d002f20d2d77ac05a538f1e Mon Sep 17 00:00:00 2001
+From c0f39d7fa312e884e94e6c62f019caf0ab001100 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 23 Apr 2020 15:54:04 -0600
-Subject: [PATCH 057/136] crypto: arch/lib - limit simd usage to 4k chunks
+Subject: [PATCH 057/146] crypto: arch/lib - limit simd usage to 4k chunks
 
 commit 706024a52c614b478b63f7728d202532ce6591a9 upstream.
 
@@ -48592,10 +48592,10 @@ index 79bb58737d52..61b2bc8b6986 100644
 2.18.4
 
 
-From a01aaa5f35b0d84ad3d932520978c95634686be7 Mon Sep 17 00:00:00 2001
+From 5b87cb7162f0352de670edcc68b01a9a68234e2c Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Wed, 8 Jul 2020 12:41:13 +1000
-Subject: [PATCH 058/136] crypto: lib/chacha20poly1305 - Add missing function
+Subject: [PATCH 058/146] crypto: lib/chacha20poly1305 - Add missing function
  declaration
 
 commit 06cc2afbbdf9a9e8df3e2f8db724997dd6e1b4ac upstream.
@@ -48638,10 +48638,10 @@ index ad0699ce702f..431e04280332 100644
 2.18.4
 
 
-From 7e3ec91239b03156752b5639bea90968f61b28aa Mon Sep 17 00:00:00 2001
+From e932245ffd6f3900bbb7d47237a014cc3a935e5b Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Wed, 8 Jul 2020 12:11:18 +0300
-Subject: [PATCH 059/136] crypto: x86/chacha-sse3 - use unaligned loads for
+Subject: [PATCH 059/146] crypto: x86/chacha-sse3 - use unaligned loads for
  state array
 
 commit e79a31715193686e92dadb4caedfbb1f5de3659c upstream.
@@ -48796,10 +48796,10 @@ index 2676f4fbd4c1..3a1c72fdb7cf 100644
 2.18.4
 
 
-From ca2abf52d144d6a5cc88c68112d61613b8e8de22 Mon Sep 17 00:00:00 2001
+From ce24a24c00238030cd98499f18ebeb5bdb6278c3 Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 23 Jul 2020 17:50:48 +1000
-Subject: [PATCH 060/136] crypto: x86/curve25519 - Remove unused carry
+Subject: [PATCH 060/146] crypto: x86/curve25519 - Remove unused carry
  variables
 
 commit 054a5540fb8f7268e2c79e9deab4242db15c8cba upstream.
@@ -48849,10 +48849,10 @@ index 8a17621f7d3a..8acbb6584a37 100644
 2.18.4
 
 
-From 2e8431088a07702bd566f1d0cbb899efeb0d2552 Mon Sep 17 00:00:00 2001
+From 4407f634a72bbd4ca8b80fe2d021a72c6c9f2982 Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
 Date: Mon, 24 Aug 2020 11:09:53 -0300
-Subject: [PATCH 061/136] crypto: arm/curve25519 - include
+Subject: [PATCH 061/146] crypto: arm/curve25519 - include
  <linux/scatterlist.h>
 
 commit 6779d0e6b0fe193ab3010ea201782ca6f75a3862 upstream.
@@ -48892,10 +48892,10 @@ index 776ae07e0469..31eb75b6002f 100644
 2.18.4
 
 
-From 69e901d0fcb45af1d92d8a3ca39a720154196f4b Mon Sep 17 00:00:00 2001
+From 4335b37ce242cc685366985940914b6956f8191e Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Tue, 25 Aug 2020 11:23:00 +1000
-Subject: [PATCH 062/136] crypto: arm/poly1305 - Add prototype for
+Subject: [PATCH 062/146] crypto: arm/poly1305 - Add prototype for
  poly1305_blocks_neon
 
 commit 51982ea02aef972132eb35c583d3e4c5b83166e5 upstream.
@@ -48932,10 +48932,10 @@ index 13cfef4ae22e..3023c1acfa19 100644
 2.18.4
 
 
-From 92d38f1f337fd8d09425a0b4176496d927d4b395 Mon Sep 17 00:00:00 2001
+From 11af7797dc74c07a0127aa47e271fd014de0784a Mon Sep 17 00:00:00 2001
 From: Uros Bizjak <ubizjak@gmail.com>
 Date: Thu, 27 Aug 2020 19:30:58 +0200
-Subject: [PATCH 063/136] crypto: curve25519-x86_64 - Use XORL r32,32
+Subject: [PATCH 063/146] crypto: curve25519-x86_64 - Use XORL r32,32
 
 commit db719539fd3889836900bf912755aa30a5985e9a upstream.
 
@@ -49199,10 +49199,10 @@ index 8acbb6584a37..a9edb6f8a0ba 100644
 2.18.4
 
 
-From f46d22d7c388ff33f2940397eaf6a878a8cbe0ee Mon Sep 17 00:00:00 2001
+From 6fd5855667696fd5b5a771516d5e2ce998b43ae2 Mon Sep 17 00:00:00 2001
 From: Uros Bizjak <ubizjak@gmail.com>
 Date: Thu, 27 Aug 2020 19:38:31 +0200
-Subject: [PATCH 064/136] crypto: poly1305-x86_64 - Use XORL r32,32
+Subject: [PATCH 064/146] crypto: poly1305-x86_64 - Use XORL r32,32
 
 commit 7dfd1e01b3dfc13431b1b25720cf2692a7e111ef upstream.
 
@@ -49264,10 +49264,10 @@ index 80061bea6b16..5b593990501d 100644
 2.18.4
 
 
-From d8abff921fd760a71316fe399b6a6f4b7833611b Mon Sep 17 00:00:00 2001
+From ec2951c3d1061d4077715c7a730322461d7c3690 Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 24 Sep 2020 13:29:04 +1000
-Subject: [PATCH 065/136] crypto: x86/poly1305 - Remove assignments with no
+Subject: [PATCH 065/146] crypto: x86/poly1305 - Remove assignments with no
  effect
 
 commit 4a0c1de64bf9d9027a6f19adfba89fc27893db23 upstream.
@@ -49300,10 +49300,10 @@ index 61b2bc8b6986..7de5046fe583 100644
 2.18.4
 
 
-From 9c7c9135f3e8bd857516c4893d46f31dc1ff3082 Mon Sep 17 00:00:00 2001
+From 478913a6fef82357061b745bbc2ce29429fadd66 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Fri, 23 Oct 2020 15:27:48 -0700
-Subject: [PATCH 066/136] crypto: x86/poly1305 - add back a needed assignment
+Subject: [PATCH 066/146] crypto: x86/poly1305 - add back a needed assignment
 
 commit c3a98c3ad5c0dc60a1ac66bf91147a3f39cac96b upstream.
 
@@ -49339,10 +49339,10 @@ index 7de5046fe583..b69e362730d0 100644
 2.18.4
 
 
-From b39fbb80f33d1d07e4f7cd7905394862a6c86ce4 Mon Sep 17 00:00:00 2001
+From 77732a7818d751b17ce13bd90fe2d66a9aa544a9 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 2 Nov 2020 14:48:15 +0100
-Subject: [PATCH 067/136] crypto: Kconfig - CRYPTO_MANAGER_EXTRA_TESTS requires
+Subject: [PATCH 067/146] crypto: Kconfig - CRYPTO_MANAGER_EXTRA_TESTS requires
  the manager
 
 commit 6569e3097f1c4a490bdf2b23d326855e04942dfd upstream.
@@ -49362,7 +49362,7 @@ Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 8fcf630471dc..fd5a8724ed38 100644
+index 626032b9f085..eaf21eaca136 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -145,7 +145,7 @@ config CRYPTO_MANAGER_DISABLE_TESTS
@@ -49378,10 +49378,10 @@ index 8fcf630471dc..fd5a8724ed38 100644
 2.18.4
 
 
-From 79c120b902174537f6e7da141f7e2faf0c8b8ff1 Mon Sep 17 00:00:00 2001
+From 67e8123454dbd84215be567aaac5314b667dd4b9 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Tue, 3 Nov 2020 17:28:09 +0100
-Subject: [PATCH 068/136] crypto: arm/chacha-neon - optimize for non-block size
+Subject: [PATCH 068/146] crypto: arm/chacha-neon - optimize for non-block size
  multiples
 
 commit 86cd97ec4b943af35562a74688bc4e909b32c3d1 upstream.
@@ -49658,10 +49658,10 @@ index eb22926d4912..13d12f672656 100644
 2.18.4
 
 
-From 2407dea54784346cec179122403d05ccfc819893 Mon Sep 17 00:00:00 2001
+From 661f1a82453039185fe9393ca3cf3a6dbce007db Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Fri, 6 Nov 2020 17:39:38 +0100
-Subject: [PATCH 069/136] crypto: arm64/chacha - simplify tail block handling
+Subject: [PATCH 069/146] crypto: arm64/chacha - simplify tail block handling
 
 commit c4fc6328d6c67690a7e6e03f43a5a976a13120ef upstream.
 
@@ -49988,10 +49988,10 @@ index 706c4e10e9e2..50d9dd173be7 100644
 2.18.4
 
 
-From d11db8e60e637dc6ff95859d852daa220b93db41 Mon Sep 17 00:00:00 2001
+From 844ccf12c635ace01ee135779fd58f71621333d1 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 15 Jan 2021 20:30:12 +0100
-Subject: [PATCH 070/136] crypto: lib/chacha20poly1305 - define empty module
+Subject: [PATCH 070/146] crypto: lib/chacha20poly1305 - define empty module
  exit function
 
 commit ac88c322d0f2917d41d13553c69e9d7f043c8b6f upstream.
@@ -50031,10 +50031,10 @@ index 431e04280332..1fec56e5dd51 100644
 2.18.4
 
 
-From 499f4409e307b13119d51e28d47a8aaa14bd42e1 Mon Sep 17 00:00:00 2001
+From 52dc0dbf0f09f3cd607e5b003b611b8227a31b9e Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ardb@kernel.org>
 Date: Sun, 13 Dec 2020 15:39:29 +0100
-Subject: [PATCH 071/136] crypto: arm/chacha-neon - add missing counter
+Subject: [PATCH 071/146] crypto: arm/chacha-neon - add missing counter
  increment
 
 commit fd16931a2f518a32753920ff20895e5cf04c8ff1 upstream.
@@ -50076,10 +50076,10 @@ index f603184dc0f5..a408f4bcfd62 100644
 2.18.4
 
 
-From adfcc539223a845e6afec223d1edc4c873d04ccf Mon Sep 17 00:00:00 2001
+From 2a565d93e2a11b7d92679e8b2c65f34a7a1d186b Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 9 Dec 2019 00:27:34 +0100
-Subject: [PATCH 072/136] net: WireGuard secure network tunnel
+Subject: [PATCH 072/146] net: WireGuard secure network tunnel
 
 commit e7096c131e5161fa3b8e52a650d7719d2857adfd upstream.
 
@@ -58256,10 +58256,10 @@ index 000000000000..e7310d9390f7
 2.18.4
 
 
-From e249cd168b764bd093ab4a2cbc1ccf9b9deca258 Mon Sep 17 00:00:00 2001
+From 816cade9874413664aaa1ac0b66b97336b40dda2 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 15 Dec 2019 22:08:00 +0100
-Subject: [PATCH 073/136] wireguard: selftests: import harness makefile for
+Subject: [PATCH 073/146] wireguard: selftests: import harness makefile for
  test suite
 
 commit 65d88d04114bca7d85faebd5fed61069cb2b632c upstream.
@@ -59393,10 +59393,10 @@ index 000000000000..9cca30206014
 2.18.4
 
 
-From 17d9b6c15c6431a190ce8ea57e045a73221436fe Mon Sep 17 00:00:00 2001
+From 1e2e29be06d62c973c729b60895a300176a81d50 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Sun, 15 Dec 2019 22:08:01 +0100
-Subject: [PATCH 074/136] wireguard: Kconfig: select parent dependency for
+Subject: [PATCH 074/146] wireguard: Kconfig: select parent dependency for
  crypto
 
 commit d7c68a38bb4f9b7c1a2e4a772872c752ee5c44a6 upstream.
@@ -59430,10 +59430,10 @@ index 16ad145e22c9..57f1ba924f4e 100644
 2.18.4
 
 
-From ae65fd0bda9a1dc48fb89b3a7475df8c38db1359 Mon Sep 17 00:00:00 2001
+From 38179aa1712a539a1576dda5a0df921360006b60 Mon Sep 17 00:00:00 2001
 From: Josh Soref <jsoref@gmail.com>
 Date: Sun, 15 Dec 2019 22:08:02 +0100
-Subject: [PATCH 075/136] wireguard: global: fix spelling mistakes in comments
+Subject: [PATCH 075/146] wireguard: global: fix spelling mistakes in comments
 
 commit a2ec8b5706944d228181c8b91d815f41d6dd8e7b upstream.
 
@@ -59504,10 +59504,10 @@ index dd8a47c4ad11..ae88be14c947 100644
 2.18.4
 
 
-From 7b6f30934af29427228c13e7dd9152346d764f81 Mon Sep 17 00:00:00 2001
+From 3da5248ad704c7dd3e4a6249bf490415501bea1f Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Sun, 15 Dec 2019 22:08:03 +0100
-Subject: [PATCH 076/136] wireguard: main: remove unused include
+Subject: [PATCH 076/146] wireguard: main: remove unused include
  <linux/version.h>
 
 commit 43967b6ff91e53bcce5ae08c16a0588a475b53a1 upstream.
@@ -59539,10 +59539,10 @@ index 10c0a40f6a9e..7a7d5f1a80fc 100644
 2.18.4
 
 
-From 72f9551cd2de64dc6cdaf1864e817cd39a51e59b Mon Sep 17 00:00:00 2001
+From fbec014627111f4163d1eb9f90693ac7206b7c5f Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Sun, 15 Dec 2019 22:08:04 +0100
-Subject: [PATCH 077/136] wireguard: allowedips: use kfree_rcu() instead of
+Subject: [PATCH 077/146] wireguard: allowedips: use kfree_rcu() instead of
  call_rcu()
 
 commit d89ee7d5c73af15c1c6f12b016cdf469742b5726 upstream.
@@ -59587,10 +59587,10 @@ index 72667d5399c3..121d9ea0f135 100644
 2.18.4
 
 
-From db1d4b120e92259e4baadd3da6cafa862e94034a Mon Sep 17 00:00:00 2001
+From 5bc9001421cfab1f6ec96276255e7fc7c2063ff0 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 2 Jan 2020 17:47:49 +0100
-Subject: [PATCH 078/136] wireguard: selftests: remove ancient kernel
+Subject: [PATCH 078/146] wireguard: selftests: remove ancient kernel
  compatibility code
 
 commit 9a69a4c8802adf642bc4a13d471b5a86b44ed434 upstream.
@@ -59974,10 +59974,10 @@ index 9cca30206014..af9323a0b6e0 100644
 2.18.4
 
 
-From e3cc0937ae0f4ea5c26ad75e133066f03ab9efc6 Mon Sep 17 00:00:00 2001
+From c6bd3435fb2bcdfabf18fc93c9d5659f512c19b0 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 2 Jan 2020 17:47:50 +0100
-Subject: [PATCH 079/136] wireguard: queueing: do not account for pfmemalloc
+Subject: [PATCH 079/146] wireguard: queueing: do not account for pfmemalloc
  when clearing skb header
 
 commit 04d2ea92a18417619182cbb79063f154892b0150 upstream.
@@ -60019,10 +60019,10 @@ index 58fdd630b246..e62c714a548e 100644
 2.18.4
 
 
-From 0594a2e052681bedc0acac297e88c5548ff103f3 Mon Sep 17 00:00:00 2001
+From 99947c7c1c24de5ad7600121c47d2ca4dc1cdc3d Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 2 Jan 2020 17:47:51 +0100
-Subject: [PATCH 080/136] wireguard: socket: mark skbs as not on list when
+Subject: [PATCH 080/146] wireguard: socket: mark skbs as not on list when
  receiving via gro
 
 commit 736775d06bac60d7a353e405398b48b2bd8b1e54 upstream.
@@ -60059,10 +60059,10 @@ index c46256d0d81c..262f3b5c819d 100644
 2.18.4
 
 
-From 0c7cada57b0220309010bc2ece35a4805fe0ce0e Mon Sep 17 00:00:00 2001
+From b357591c0be11dfe4f53c02a4cefa16f6e6d0a76 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 4 Feb 2020 22:17:25 +0100
-Subject: [PATCH 081/136] wireguard: allowedips: fix use-after-free in
+Subject: [PATCH 081/146] wireguard: allowedips: fix use-after-free in
  root_remove_peer_lists
 
 commit 9981159fc3b677b357f84e069a11de5a5ec8a2a8 upstream.
@@ -60229,10 +60229,10 @@ index 121d9ea0f135..3725e9cd85f4 100644
 2.18.4
 
 
-From 58f4241d2b8b7698cd2f8070fe418770df67c58a Mon Sep 17 00:00:00 2001
+From 6d35cfaafb885b297538516632b847519d69c4b8 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 4 Feb 2020 22:17:26 +0100
-Subject: [PATCH 082/136] wireguard: noise: reject peers with low order public
+Subject: [PATCH 082/146] wireguard: noise: reject peers with low order public
  keys
 
 commit ec31c2676a10e064878927b243fada8c2fb0c03c upstream.
@@ -60471,10 +60471,10 @@ index d71c8db68a8c..919d9d866446 100644
 2.18.4
 
 
-From b0efd3690dc962d405cc5dc8701bd9a373e86fe8 Mon Sep 17 00:00:00 2001
+From 7ed62dd8adb7dcb0c4e8baed1798bc7891393e5e Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 4 Feb 2020 22:17:27 +0100
-Subject: [PATCH 083/136] wireguard: selftests: ensure non-addition of peers
+Subject: [PATCH 083/146] wireguard: selftests: ensure non-addition of peers
  with failed precomputation
 
 commit f9398acba6a4ae9cb98bfe4d56414d376eff8d57 upstream.
@@ -60511,10 +60511,10 @@ index d5c85c7494f2..b03647d1bbf6 100755
 2.18.4
 
 
-From da56bb5d5732ba8cb7e2fb087da4b9458b57c3b4 Mon Sep 17 00:00:00 2001
+From 71672637ea1ee8fedb2f728091e7c4bc589c55fb Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 4 Feb 2020 22:17:29 +0100
-Subject: [PATCH 084/136] wireguard: selftests: tie socket waiting to target
+Subject: [PATCH 084/146] wireguard: selftests: tie socket waiting to target
  pid
 
 commit 88f404a9b1d75388225b1c67b6dd327cb2182777 upstream.
@@ -60595,10 +60595,10 @@ index b03647d1bbf6..f5ab1cda8bb5 100755
 2.18.4
 
 
-From 7bf1be02525077aae598fa3d9e8e13fd4c66c9ca Mon Sep 17 00:00:00 2001
+From 595b0831e6ecb7b0b02d9937e624155965c72096 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 11 Feb 2020 20:47:08 +0100
-Subject: [PATCH 085/136] wireguard: device: use icmp_ndo_send helper
+Subject: [PATCH 085/146] wireguard: device: use icmp_ndo_send helper
 
 commit a12d7f3cbdc72c7625881c8dc2660fc2c979fdf2 upstream.
 
@@ -60667,10 +60667,10 @@ index f5ab1cda8bb5..138d46b3f330 100755
 2.18.4
 
 
-From 69f72508025d1d9938c496202360ec458b1ae49d Mon Sep 17 00:00:00 2001
+From f6d3a204774c8d10d5dc11501547b03aecc1accb Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 14 Feb 2020 23:57:20 +0100
-Subject: [PATCH 086/136] wireguard: selftests: reduce complexity and fix make
+Subject: [PATCH 086/146] wireguard: selftests: reduce complexity and fix make
  races
 
 commit 04ddf1208f03e1dbc39a4619c40eba640051b950 upstream.
@@ -60777,10 +60777,10 @@ index f10aa3590adc..28d477683e8a 100644
 2.18.4
 
 
-From 4c2c47eefa94118bebf8f6389c76dabe3b6715f7 Mon Sep 17 00:00:00 2001
+From ad261f9a4067e69f74557aa8dbf72d68ff80c53b Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 14 Feb 2020 23:57:21 +0100
-Subject: [PATCH 087/136] wireguard: receive: reset last_under_load to zero
+Subject: [PATCH 087/146] wireguard: receive: reset last_under_load to zero
 
 commit 2a8a4df36462aa85b0db87b7c5ea145ba67e34a8 upstream.
 
@@ -60821,10 +60821,10 @@ index 9c6bab9c981f..4a153894cee2 100644
 2.18.4
 
 
-From de56b1bb94a49e65b1db79bb5606f8da1135fc6f Mon Sep 17 00:00:00 2001
+From 76d387a113b43142a72f91a3513d5dbfe67e5cca Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 14 Feb 2020 23:57:22 +0100
-Subject: [PATCH 088/136] wireguard: send: account for mtu=0 devices
+Subject: [PATCH 088/146] wireguard: send: account for mtu=0 devices
 
 commit 175f1ca9a9ed8689d2028da1a7c624bb4fb4ff7e upstream.
 
@@ -60924,10 +60924,10 @@ index c13260563446..7348c10cbae3 100644
 2.18.4
 
 
-From 353959c16e1d39eea7c6492eebbe74eef11c6f2c Mon Sep 17 00:00:00 2001
+From b54973b23f586219a575416c7630e8912a825389 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 14 Feb 2020 23:57:23 +0100
-Subject: [PATCH 089/136] wireguard: socket: remove extra call to
+Subject: [PATCH 089/146] wireguard: socket: remove extra call to
  synchronize_net
 
 commit 1fbc33b0a7feb6ca72bf7dc8a05d81485ee8ee2e upstream.
@@ -60963,10 +60963,10 @@ index 262f3b5c819d..b0d6541582d3 100644
 2.18.4
 
 
-From 4529dc51b14ecde545f167fa103bc620b8c5cc3e Mon Sep 17 00:00:00 2001
+From 19775bfe3f4a36e08784966bf01d7313a17ecfc2 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 18 Mar 2020 18:30:43 -0600
-Subject: [PATCH 090/136] wireguard: selftests: remove duplicated include
+Subject: [PATCH 090/146] wireguard: selftests: remove duplicated include
  <sys/types.h>
 
 commit 166391159c5deb84795d2ff46e95f276177fa5fb upstream.
@@ -60997,10 +60997,10 @@ index 90bc9813cadc..c9698120ac9d 100644
 2.18.4
 
 
-From 35b3b199eda24d06ed91ed7f43599a0fb66ed048 Mon Sep 17 00:00:00 2001
+From 36d0bdd697643dadee5af609dac7699d46820332 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 18 Mar 2020 18:30:45 -0600
-Subject: [PATCH 091/136] wireguard: queueing: account for skb->protocol==0
+Subject: [PATCH 091/146] wireguard: queueing: account for skb->protocol==0
 
 commit a5588604af448664e796daf3c1d5a4523c60667b upstream.
 
@@ -61107,10 +61107,10 @@ index 4a153894cee2..243ed7172dd2 100644
 2.18.4
 
 
-From 1a15ed5b161e842981d7ad7d91b4bd8f7902edea Mon Sep 17 00:00:00 2001
+From 692964621a68b7e843070f6aeb3d438a8ac09860 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 18 Mar 2020 18:30:46 -0600
-Subject: [PATCH 092/136] wireguard: receive: remove dead code from default
+Subject: [PATCH 092/146] wireguard: receive: remove dead code from default
  packet type case
 
 commit 2b8765c52db24c0fbcc81bac9b5e8390f2c7d3c8 upstream.
@@ -61148,10 +61148,10 @@ index 243ed7172dd2..da3b782ab7d3 100644
 2.18.4
 
 
-From dc095d6e16685377a8f3cbeb5c0f399df07344bc Mon Sep 17 00:00:00 2001
+From f2de11af793fd258048c1aacae79b161667adea5 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 18 Mar 2020 18:30:47 -0600
-Subject: [PATCH 093/136] wireguard: noise: error out precomputed DH during
+Subject: [PATCH 093/146] wireguard: noise: error out precomputed DH during
  handshake rather than config
 
 commit 11a7686aa99c7fe4b3f80f6dcccd54129817984d upstream.
@@ -61386,10 +61386,10 @@ index 138d46b3f330..936e1ca9410e 100755
 2.18.4
 
 
-From 55542b19b2f00e8e069ce0fabf579ffd1c61f62b Mon Sep 17 00:00:00 2001
+From 0d673aee53a99ddbe2613a21c1e65afbfe70167a Mon Sep 17 00:00:00 2001
 From: Sultan Alsawaf <sultan@kerneltoast.com>
 Date: Wed, 29 Apr 2020 14:59:20 -0600
-Subject: [PATCH 094/136] wireguard: send: remove errant newline from
+Subject: [PATCH 094/146] wireguard: send: remove errant newline from
  packet_encrypt_worker
 
 commit d6833e42786e050e7522d6a91a9361e54085897d upstream.
@@ -61421,10 +61421,10 @@ index 7348c10cbae3..3e030d614df5 100644
 2.18.4
 
 
-From 3f73454c575a160347e8e836d089d4720a9e9081 Mon Sep 17 00:00:00 2001
+From 8b549ac90e24c6fa3cff380f8e9bdd8c9201084c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 29 Apr 2020 14:59:21 -0600
-Subject: [PATCH 095/136] wireguard: queueing: cleanup ptr_ring in error path
+Subject: [PATCH 095/146] wireguard: queueing: cleanup ptr_ring in error path
  of packet_queue_init
 
 commit 130c58606171326c81841a49cc913cd354113dd9 upstream.
@@ -61462,10 +61462,10 @@ index 5c964fcb994e..71b8e80b58e1 100644
 2.18.4
 
 
-From 3aa47981e3061d717308b07edc36e8fdbdf479d9 Mon Sep 17 00:00:00 2001
+From 97745881b6edfd4abb24e9962e4f4e32fda3c5b1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>
 Date: Wed, 29 Apr 2020 14:59:22 -0600
-Subject: [PATCH 096/136] wireguard: receive: use tunnel helpers for
+Subject: [PATCH 096/146] wireguard: receive: use tunnel helpers for
  decapsulating ECN markings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -61518,10 +61518,10 @@ index da3b782ab7d3..267f202f1931 100644
 2.18.4
 
 
-From df974e6a98d55623cc2b5fa80942ff1af36344b6 Mon Sep 17 00:00:00 2001
+From 30f715992dfcb8e2e26109cb1b6fb023aa8a2f5a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 6 May 2020 15:33:02 -0600
-Subject: [PATCH 097/136] wireguard: selftests: use normal kernel stack size on
+Subject: [PATCH 097/146] wireguard: selftests: use normal kernel stack size on
  ppc64
 
 commit a0fd7cc87a018df1a17f9d3f0bd994c1f22c6b34 upstream.
@@ -61553,10 +61553,10 @@ index 990c510a9cfa..f52f1e2bc7f6 100644
 2.18.4
 
 
-From 517670e34ea3bbf49816cec74495665c7a59699c Mon Sep 17 00:00:00 2001
+From 21b6a9eb21ed7af7f02d28a62f720006195855d8 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 6 May 2020 15:33:03 -0600
-Subject: [PATCH 098/136] wireguard: socket: remove errant restriction on
+Subject: [PATCH 098/146] wireguard: socket: remove errant restriction on
  looping to self
 
 commit b673e24aad36981f327a6570412ffa7754de8911 upstream.
@@ -61723,10 +61723,10 @@ index 936e1ca9410e..17a1f53ceba0 100755
 2.18.4
 
 
-From 9501b17dd60f2d524c45615de86946e8a3539bf3 Mon Sep 17 00:00:00 2001
+From 0745d93390250d0b2300917dfe5c5c07c398d18d Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 6 May 2020 15:33:04 -0600
-Subject: [PATCH 099/136] wireguard: send/receive: cond_resched() when
+Subject: [PATCH 099/146] wireguard: send/receive: cond_resched() when
  processing worker ringbuffers
 
 commit 4005f5c3c9d006157ba716594e0d70c88a235c5e upstream.
@@ -61789,10 +61789,10 @@ index 3e030d614df5..dc3079e17c7f 100644
 2.18.4
 
 
-From 1907e726dc5da200f66f4e3c10271059abee0264 Mon Sep 17 00:00:00 2001
+From b1e166603525ebbe98cdda4123168084c9c8056a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 6 May 2020 15:33:05 -0600
-Subject: [PATCH 100/136] wireguard: selftests: initalize ipv6 members to NULL
+Subject: [PATCH 100/146] wireguard: selftests: initalize ipv6 members to NULL
  to squelch clang warning
 
 commit 4fed818ef54b08d4b29200e416cce65546ad5312 upstream.
@@ -61846,10 +61846,10 @@ index bcd6462e4540..007cd4457c5f 100644
 2.18.4
 
 
-From 61b86cdaf8e238b678c8722617c2639ee6848e0c Mon Sep 17 00:00:00 2001
+From 386aec0aee37daccc14c883920ac9b44b1379059 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 6 May 2020 15:33:06 -0600
-Subject: [PATCH 101/136] wireguard: send/receive: use explicit unlikely branch
+Subject: [PATCH 101/146] wireguard: send/receive: use explicit unlikely branch
  instead of implicit coalescing
 
 commit 243f2148937adc72bcaaa590d482d599c936efde upstream.
@@ -61942,10 +61942,10 @@ index dc3079e17c7f..6687db699803 100644
 2.18.4
 
 
-From 650d41503580228ccd5500a21aff0fc085221bbd Mon Sep 17 00:00:00 2001
+From f72e12e8b10e088f955215601f3cf670c6a07456 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 19 May 2020 22:49:27 -0600
-Subject: [PATCH 102/136] wireguard: selftests: use newer iproute2 for gcc-10
+Subject: [PATCH 102/146] wireguard: selftests: use newer iproute2 for gcc-10
 
 commit ee3c1aa3f34b7842c1557cfe5d8c3f7b8c692de8 upstream.
 
@@ -61979,10 +61979,10 @@ index 28d477683e8a..2dab4f57516d 100644
 2.18.4
 
 
-From a0c43578fc7f0d516112c6020bfdd00fc51383fa Mon Sep 17 00:00:00 2001
+From 76f29a285a615c813815858f6d0997a609e869a6 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 19 May 2020 22:49:28 -0600
-Subject: [PATCH 103/136] wireguard: noise: read preshared key while taking
+Subject: [PATCH 103/146] wireguard: noise: read preshared key while taking
  lock
 
 commit bc67d371256f5c47d824e2eec51e46c8d62d022e upstream.
@@ -62047,10 +62047,10 @@ index 708dc61c974f..07eb438a6dee 100644
 2.18.4
 
 
-From 04ff664f837f57bc4faaa808e81e9ec9c64af38d Mon Sep 17 00:00:00 2001
+From 67c881d3618f6f086da98ba6560a1f564ea130a6 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 19 May 2020 22:49:29 -0600
-Subject: [PATCH 104/136] wireguard: queueing: preserve flow hash across packet
+Subject: [PATCH 104/146] wireguard: queueing: preserve flow hash across packet
  scrubbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -62175,10 +62175,10 @@ index 6687db699803..2f5119ff93d8 100644
 2.18.4
 
 
-From 8fc42e30a95fa13955095c6956dcf12df5f72f1b Mon Sep 17 00:00:00 2001
+From c20ccce6e83b734f51937159295b81350967135c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 19 May 2020 22:49:30 -0600
-Subject: [PATCH 105/136] wireguard: noise: separate receive counter from send
+Subject: [PATCH 105/146] wireguard: noise: separate receive counter from send
  counter
 
 commit a9e90d9931f3a474f04bab782ccd9d77904941e9 upstream.
@@ -62520,10 +62520,10 @@ index 2f5119ff93d8..f74b9341ab0f 100644
 2.18.4
 
 
-From 3d40dd18aeaa4c779775a41726890ff304c80bcf Mon Sep 17 00:00:00 2001
+From 5d5ec7df6d25b3b08f402f1b4227ba897530c8fb Mon Sep 17 00:00:00 2001
 From: Frank Werner-Krippendorf <mail@hb9fxq.ch>
 Date: Tue, 23 Jun 2020 03:59:44 -0600
-Subject: [PATCH 106/136] wireguard: noise: do not assign initiation time in if
+Subject: [PATCH 106/146] wireguard: noise: do not assign initiation time in if
  condition
 
 commit 558b353c9c2a717509f291c066c6bd8f5f5e21be upstream.
@@ -62559,10 +62559,10 @@ index 626433690abb..201a22681945 100644
 2.18.4
 
 
-From d6654b2ba0327add16325fca7c98af472724dfe9 Mon Sep 17 00:00:00 2001
+From 7b36a13fdea53174b5b8fa4fa5fca9de6ebe6115 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Tue, 23 Jun 2020 03:59:45 -0600
-Subject: [PATCH 107/136] wireguard: device: avoid circular netns references
+Subject: [PATCH 107/146] wireguard: device: avoid circular netns references
 
 commit 900575aa33a3eaaef802b31de187a85c4a4b4bd0 upstream.
 
@@ -62869,10 +62869,10 @@ index 17a1f53ceba0..d77f4829f1e0 100755
 2.18.4
 
 
-From 7ae325fc57d3ac2002ffd6ab04a71c90c49530aa Mon Sep 17 00:00:00 2001
+From f7d855949f96869071a7370fd92279480601a95e Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 24 Jun 2020 16:06:03 -0600
-Subject: [PATCH 108/136] wireguard: receive: account for napi_gro_receive
+Subject: [PATCH 108/146] wireguard: receive: account for napi_gro_receive
  never returning GRO_DROP
 
 commit df08126e3833e9dca19e2407db5f5860a7c194fb upstream.
@@ -62917,10 +62917,10 @@ index 91438144e4f7..9b2ab6fc91cd 100644
 2.18.4
 
 
-From 0dc58d18198059ee0f9f70c7dc4392efc7161a7b Mon Sep 17 00:00:00 2001
+From 9fe3337b9eac9615783f4940723d4d2c2022d417 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 29 Jun 2020 19:06:18 -0600
-Subject: [PATCH 109/136] net: ip_tunnel: add header_ops for layer 3 devices
+Subject: [PATCH 109/146] net: ip_tunnel: add header_ops for layer 3 devices
 
 commit 2606aff916854b61234bf85001be9777bab2d5f8 upstream.
 
@@ -62983,10 +62983,10 @@ index 1452a97914a0..cfe21c3ddfc2 100644
 2.18.4
 
 
-From 4ca58325140c195512166c44bfe507be94275bbe Mon Sep 17 00:00:00 2001
+From 28c6197a22eba86ca1c15fd0d19126e75f6651ef Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 29 Jun 2020 19:06:20 -0600
-Subject: [PATCH 110/136] wireguard: implement header_ops->parse_protocol for
+Subject: [PATCH 110/146] wireguard: implement header_ops->parse_protocol for
  AF_PACKET
 
 commit 01a4967c71c004f8ecad4ab57021348636502fa9 upstream.
@@ -63026,10 +63026,10 @@ index a8f151b1b5fa..c9f65e96ccb0 100644
 2.18.4
 
 
-From e8bd70330f793bb90917a3aec40fac4e6092856c Mon Sep 17 00:00:00 2001
+From 551f20a77e0fc9c32c511140fe32f1f1454907e7 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 29 Jun 2020 19:06:21 -0600
-Subject: [PATCH 111/136] wireguard: queueing: make use of
+Subject: [PATCH 111/146] wireguard: queueing: make use of
  ip_tunnel_parse_protocol
 
 commit 1a574074ae7d1d745c16f7710655f38a53174c27 upstream.
@@ -63103,10 +63103,10 @@ index 9b2ab6fc91cd..2c9551ea6dc7 100644
 2.18.4
 
 
-From 6f559eea201d84056629e1172d85c38c5f871024 Mon Sep 17 00:00:00 2001
+From b3fa4237288687a17e904913dc1967e56ddfe193 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Tue, 18 Aug 2020 10:17:31 +0200
-Subject: [PATCH 112/136] netlink: consistently use NLA_POLICY_EXACT_LEN()
+Subject: [PATCH 112/146] netlink: consistently use NLA_POLICY_EXACT_LEN()
 
 commit 8140860c817f3e9f78bcd1e420b9777ddcbaa629 upstream.
 
@@ -63158,10 +63158,10 @@ index 9756239416fd..2a14f564033a 100644
 2.18.4
 
 
-From 365833cb5d0c77d62c9d61caf0dd95c4d910ffc0 Mon Sep 17 00:00:00 2001
+From 5ddb31c95167b2e86379316b3c37ff8518edb1e6 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Tue, 18 Aug 2020 10:17:32 +0200
-Subject: [PATCH 113/136] netlink: consistently use NLA_POLICY_MIN_LEN()
+Subject: [PATCH 113/146] netlink: consistently use NLA_POLICY_MIN_LEN()
 
 commit bc0435855041d7fff0b83dd992fc4be34aa11afb upstream.
 
@@ -63203,10 +63203,10 @@ index 2a14f564033a..1c69eb8735d5 100644
 2.18.4
 
 
-From d8b47afd778fbb63f0cda4c46e0c2638a610a4e5 Mon Sep 17 00:00:00 2001
+From 87d08e004ce39b2e7a01070f05e813365449d2a0 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 9 Sep 2020 13:58:14 +0200
-Subject: [PATCH 114/136] wireguard: noise: take lock when removing handshake
+Subject: [PATCH 114/146] wireguard: noise: take lock when removing handshake
  entry from table
 
 commit 9179ba31367bcf481c3c79b5f028c94faad9f30a upstream.
@@ -63336,10 +63336,10 @@ index 201a22681945..27cb5045bed2 100644
 2.18.4
 
 
-From 6826b6ec5aaf7c2889ae58c81a67827e3cb4f151 Mon Sep 17 00:00:00 2001
+From e1da0d723a656a03b5e73b539143731774580cf2 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Wed, 9 Sep 2020 13:58:15 +0200
-Subject: [PATCH 115/136] wireguard: peerlookup: take lock before checking hash
+Subject: [PATCH 115/146] wireguard: peerlookup: take lock before checking hash
  in replace operation
 
 commit 6147f7b1e90ff09bd52afc8b9206a7fcd133daf7 upstream.
@@ -63404,10 +63404,10 @@ index e4deb331476b..f2783aa7a88f 100644
 2.18.4
 
 
-From a88cee4bcb6f32e23c19babfe9de4d5f19a60a9a Mon Sep 17 00:00:00 2001
+From 0d789f59134ec40513f36c546378994d7956ea7e Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Thu, 29 Oct 2020 03:56:05 +0100
-Subject: [PATCH 116/136] wireguard: selftests: check that route_me_harder
+Subject: [PATCH 116/146] wireguard: selftests: check that route_me_harder
  packets use the right sk
 
 commit af8afcf1fdd5f365f70e2386c2d8c7a1abd853d7 upstream.
@@ -63468,10 +63468,10 @@ index af9323a0b6e0..9864d106e818 100644
 2.18.4
 
 
-From 61f9133b4a1aa90fbf198289036984b0e22ee330 Mon Sep 17 00:00:00 2001
+From 0cae4c4f8f79809eddae5d528ae8bcc5c571312d Mon Sep 17 00:00:00 2001
 From: Antonio Quartulli <a@unstable.cc>
 Date: Mon, 22 Feb 2021 17:25:43 +0100
-Subject: [PATCH 117/136] wireguard: avoid double unlikely() notation when
+Subject: [PATCH 117/146] wireguard: avoid double unlikely() notation when
  using IS_ERR()
 
 commit 30ac4e2f54ec067b7b9ca0db27e75681581378d6 upstream.
@@ -63531,10 +63531,10 @@ index c33e2c81635f..e9c35130846c 100644
 2.18.4
 
 
-From 58b9caabdf25fe0536779a0891798fe41ea204f7 Mon Sep 17 00:00:00 2001
+From 588becf8771fc06955633fd105d29bdc5c7efa3a Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Mon, 22 Feb 2021 17:25:44 +0100
-Subject: [PATCH 118/136] wireguard: socket: remove bogus __be32 annotation
+Subject: [PATCH 118/146] wireguard: socket: remove bogus __be32 annotation
 
 commit 7f57bd8dc22de35ddd895294aa554003e4f19a72 upstream.
 
@@ -63589,10 +63589,10 @@ index e9c35130846c..e8eceeb0b62a 100644
 2.18.4
 
 
-From 1826b72a59ea68750c6fa161157b2402f1903fc4 Mon Sep 17 00:00:00 2001
+From 16920abcea5ff47bd0f69dbc0e4233006813073b Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 22 Feb 2021 17:25:45 +0100
-Subject: [PATCH 119/136] wireguard: selftests: test multiple parallel streams
+Subject: [PATCH 119/146] wireguard: selftests: test multiple parallel streams
 
 commit d5a49aa6c3e264a93a7d08485d66e346be0969dd upstream.
 
@@ -63647,10 +63647,10 @@ index 74c69b75f6f5..7ed7cd95e58f 100755
 2.18.4
 
 
-From d30f5e4406b02c0123d3ea6b5c6f9226158d7c6c Mon Sep 17 00:00:00 2001
+From ccd218ae7ef540b39c3fcf6871564c3a00d38fcb Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 22 Feb 2021 17:25:46 +0100
-Subject: [PATCH 120/136] wireguard: peer: put frequently used members above
+Subject: [PATCH 120/146] wireguard: peer: put frequently used members above
  cache lines
 
 commit 5a0598695634a6bb4126818902dd9140cd9df8b6 upstream.
@@ -63695,10 +63695,10 @@ index 23af40922997..aaff8de6e34b 100644
 2.18.4
 
 
-From 2c07c7cb175e7da253987b3ca353c803a24acbe1 Mon Sep 17 00:00:00 2001
+From c2f5b79e650d18974e96b8905dce4892d764ce40 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 22 Feb 2021 17:25:47 +0100
-Subject: [PATCH 121/136] wireguard: device: do not generate ICMP for non-IP
+Subject: [PATCH 121/146] wireguard: device: do not generate ICMP for non-IP
  packets
 
 commit 99fff5264e7ab06f45b0ad60243475be0a8d0559 upstream.
@@ -63749,10 +63749,10 @@ index 46ecec72f214..5aeef63c4393 100644
 2.18.4
 
 
-From eed0e7b23d9c6346d56a5e9a485f1204466e441d Mon Sep 17 00:00:00 2001
+From 978a8f1dc9eedf327f12933f219871a808824f79 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 22 Feb 2021 17:25:48 +0100
-Subject: [PATCH 122/136] wireguard: queueing: get rid of per-peer ring buffers
+Subject: [PATCH 122/146] wireguard: queueing: get rid of per-peer ring buffers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -64329,10 +64329,10 @@ index f74b9341ab0f..5368f7c35b4b 100644
 2.18.4
 
 
-From e08f8d632c27da2c2ea3fc1f880dd7f9f28298cd Mon Sep 17 00:00:00 2001
+From fe887e5277d20d37dc3e5b9cdcbcc233111dd3b5 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Mon, 22 Feb 2021 17:25:49 +0100
-Subject: [PATCH 123/136] wireguard: kconfig: use arm chacha even with no neon
+Subject: [PATCH 123/146] wireguard: kconfig: use arm chacha even with no neon
 
 commit bce2473927af8de12ad131a743f55d69d358c0b9 upstream.
 
@@ -64365,10 +64365,10 @@ index 57f1ba924f4e..4e09901dac5c 100644
 2.18.4
 
 
-From 08aa7117e0cab55d7b239d7dfbeeb0aaa1667508 Mon Sep 17 00:00:00 2001
+From 4c0e1c978da13d408cfdbf414642465490f1b3f7 Mon Sep 17 00:00:00 2001
 From: "Maciej W. Rozycki" <macro@orcam.me.uk>
 Date: Thu, 11 Mar 2021 21:50:47 -0700
-Subject: [PATCH 124/136] crypto: mips/poly1305 - enable for all MIPS
+Subject: [PATCH 124/146] crypto: mips/poly1305 - enable for all MIPS
  processors
 
 commit 6c810cf20feef0d4338e9b424ab7f2644a8b353e upstream.
@@ -64407,7 +64407,7 @@ index 8e1deaf00e0c..5e4105cccf9f 100644
  quiet_cmd_perlasm = PERLASM $@
        cmd_perlasm = $(PERL) $(<) $(perlasm-flavour-y) $(@)
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index fd5a8724ed38..dff09d1ccf84 100644
+index eaf21eaca136..e44644fb16d5 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
 @@ -740,7 +740,7 @@ config CRYPTO_POLY1305_X86_64
@@ -64436,10 +64436,10 @@ index 4e09901dac5c..575b6c28a391 100644
 2.18.4
 
 
-From 095e18dde56cfca5eae856b25c66a7e17b259382 Mon Sep 17 00:00:00 2001
+From d995db1f71307b8449623949093487013c45de26 Mon Sep 17 00:00:00 2001
 From: Ilya Lipnitskiy <ilya.lipnitskiy@gmail.com>
 Date: Sat, 27 Mar 2021 19:39:43 -0700
-Subject: [PATCH 125/136] crypto: mips: add poly1305-core.S to .gitignore
+Subject: [PATCH 125/146] crypto: mips: add poly1305-core.S to .gitignore
 
 commit dc92d0df51dc61de88bf6f4884a17bf73d5c6326 upstream.
 
@@ -64467,10 +64467,10 @@ index 000000000000..0d47d4f21c6d
 2.18.4
 
 
-From 506c3ef5324ce5bc7b2a3689022464af589617d1 Mon Sep 17 00:00:00 2001
+From d4b7c031be0dacf6dbef3327c9a22fd530e38172 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 22 Mar 2021 18:05:15 +0100
-Subject: [PATCH 126/136] crypto: poly1305 - fix poly1305_core_setkey()
+Subject: [PATCH 126/146] crypto: poly1305 - fix poly1305_core_setkey()
  declaration
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -64662,10 +64662,10 @@ index 9d2d14df0fee..26d87fc3823e 100644
 2.18.4
 
 
-From 3f49ac29e5b6e1d83d8ddc6dc5f9ea6b608443aa Mon Sep 17 00:00:00 2001
+From 4dbbfdf86aa57ea47eb5e761456bf3c965337f7a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:30 +0200
-Subject: [PATCH 127/136] wireguard: selftests: remove old conntrack kconfig
+Subject: [PATCH 127/146] wireguard: selftests: remove old conntrack kconfig
  value
 
 commit acf2492b51c9a3c4dfb947f4d3477a86d315150f upstream.
@@ -64698,10 +64698,10 @@ index 9864d106e818..9e413e0ffa3f 100644
 2.18.4
 
 
-From a911182e14d8c8eaeffb3538900c688c26f7a906 Mon Sep 17 00:00:00 2001
+From 8d1c54551317144a62ba2d3d7445d8f0ff45379c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:31 +0200
-Subject: [PATCH 128/136] wireguard: selftests: make sure rp_filter is disabled
+Subject: [PATCH 128/146] wireguard: selftests: make sure rp_filter is disabled
  on vethc
 
 commit f8873d11d4121aad35024f9379e431e0c83abead upstream.
@@ -64735,10 +64735,10 @@ index 7ed7cd95e58f..ebc4ee0fe179 100755
 2.18.4
 
 
-From 54f4bf2bd28eeaeccdd3fe0718505ba58e0fa07b Mon Sep 17 00:00:00 2001
+From 5ae879da48ce0aed183ecb92b99fd10432f25119 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:32 +0200
-Subject: [PATCH 129/136] wireguard: do not use -O3
+Subject: [PATCH 129/146] wireguard: do not use -O3
 
 commit cc5060ca0285efe2728bced399a1955a7ce808b2 upstream.
 
@@ -64774,10 +64774,10 @@ index fc52b2cb500b..dbe1f8514efc 100644
 2.18.4
 
 
-From 4f0c2eea70493b378887f653c3ace69d585e9eae Mon Sep 17 00:00:00 2001
+From 9ab4758c256ec09fe70f4e9ad1367c730837e91c Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:33 +0200
-Subject: [PATCH 130/136] wireguard: use synchronize_net rather than
+Subject: [PATCH 130/146] wireguard: use synchronize_net rather than
  synchronize_rcu
 
 commit 24b70eeeb4f46c09487f8155239ebfb1f875774a upstream.
@@ -64849,10 +64849,10 @@ index e8eceeb0b62a..04739763e303 100644
 2.18.4
 
 
-From 85576f4aac515a49f2c0f365abe86dfe1ff9ece5 Mon Sep 17 00:00:00 2001
+From 7f8cfc96f85c5c9a84ecabe0f4d5a0bad95f8773 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:34 +0200
-Subject: [PATCH 131/136] wireguard: peer: allocate in kmem_cache
+Subject: [PATCH 131/146] wireguard: peer: allocate in kmem_cache
 
 commit a4e9f8e3287c9eb6bf70df982870980dd3341863 upstream.
 
@@ -64984,10 +64984,10 @@ index 8d53b687a1d1..76e4d3128ad4 100644
 2.18.4
 
 
-From c0469ea956f0bbc9933590596025fb9c54107be2 Mon Sep 17 00:00:00 2001
+From 89c3bc30d7ec5fcedba9a5183a92a0d521873cb0 Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:35 +0200
-Subject: [PATCH 132/136] wireguard: allowedips: initialize list head in
+Subject: [PATCH 132/146] wireguard: allowedips: initialize list head in
  selftest
 
 commit 46cfe8eee285cde465b420637507884551f5d7ca upstream.
@@ -65034,10 +65034,10 @@ index 846db14cb046..0d2a43a2d400 100644
 2.18.4
 
 
-From 1ca03620b401c1962be215cae7dab76aba4c2bf5 Mon Sep 17 00:00:00 2001
+From 4c5f58b2f387130c463601d6f1d2d5a3440c67dd Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:36 +0200
-Subject: [PATCH 133/136] wireguard: allowedips: remove nodes in O(1)
+Subject: [PATCH 133/146] wireguard: allowedips: remove nodes in O(1)
 
 commit f634f418c227c912e7ea95a3299efdc9b10e4022 upstream.
 
@@ -65280,10 +65280,10 @@ index e5c83cafcef4..f08f552e6852 100644
 2.18.4
 
 
-From 742e809f147369b573cca9449188fc1fed443b93 Mon Sep 17 00:00:00 2001
+From 46b91781e91d1df1e905c4204da0204e1fe7cb3a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:37 +0200
-Subject: [PATCH 134/136] wireguard: allowedips: allocate nodes in kmem_cache
+Subject: [PATCH 134/146] wireguard: allowedips: allocate nodes in kmem_cache
 
 commit dc680de28ca849dfe589dc15ac56d22505f0ef11 upstream.
 
@@ -65463,10 +65463,10 @@ index 0a3ebfdac794..75dbe77b0b4b 100644
 2.18.4
 
 
-From e1c798a316c730c65224a47fe46565bb199ff895 Mon Sep 17 00:00:00 2001
+From b5f977573baf30e365cf7579e51e0d7c3228ff8a Mon Sep 17 00:00:00 2001
 From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 Date: Fri, 4 Jun 2021 17:17:38 +0200
-Subject: [PATCH 135/136] wireguard: allowedips: free empty intermediate nodes
+Subject: [PATCH 135/146] wireguard: allowedips: free empty intermediate nodes
  when removing single node
 
 commit bf7b042dc62a31f66d3a41dd4dfc7806f267b307 upstream.
@@ -65994,10 +65994,10 @@ index 0d2a43a2d400..e173204ae7d7 100644
 2.18.4
 
 
-From dda2052f931b4b457d0ceefe4117b31c02db4ec4 Mon Sep 17 00:00:00 2001
+From abe8c3296a93f5febd5f2f2ea1e1fbcba4d58240 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 3 Jun 2021 01:53:40 -0400
-Subject: [PATCH 136/136] crypto: x86/curve25519 - fix cpu feature checking
+Subject: [PATCH 136/146] crypto: x86/curve25519 - fix cpu feature checking
  logic in mod_exit
 
 commit 1b82435d17774f3eaab35dce239d354548aa9da2 upstream.
@@ -66031,6 +66031,1836 @@ index a9edb6f8a0ba..3fcbe873f2f5 100644
  		crypto_unregister_kpp(&curve25519_alg);
  }
  
+-- 
+2.18.4
+
+
+From 6e48fb63d3b17191a78e7415a23be59bd2caf912 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:20 -0500
+Subject: [PATCH 137/146] wireguard: allowedips: add missing __rcu annotation
+ to satisfy sparse
+
+commit ae9287811ba75571cd69505d50ab0e612ace8572 upstream.
+
+A __rcu annotation got lost during refactoring, which caused sparse to
+become enraged.
+
+Fixes: bf7b042dc62a ("wireguard: allowedips: free empty intermediate nodes when removing single node")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/allowedips.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireguard/allowedips.c b/drivers/net/wireguard/allowedips.c
+index b7197e80f226..9a4c8ff32d9d 100644
+--- a/drivers/net/wireguard/allowedips.c
++++ b/drivers/net/wireguard/allowedips.c
+@@ -163,7 +163,7 @@ static bool node_placement(struct allowedips_node __rcu *trie, const u8 *key,
+ 	return exact;
+ }
+ 
+-static inline void connect_node(struct allowedips_node **parent, u8 bit, struct allowedips_node *node)
++static inline void connect_node(struct allowedips_node __rcu **parent, u8 bit, struct allowedips_node *node)
+ {
+ 	node->parent_bit_packed = (unsigned long)parent | bit;
+ 	rcu_assign_pointer(*parent, node);
+-- 
+2.18.4
+
+
+From 07ded340488b75b883d07c75364c2d4690c89a7e Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:21 -0500
+Subject: [PATCH 138/146] wireguard: selftests: increase default dmesg log size
+
+commit 03ff1b1def73f817e196bf96ab36ac259490bd7c upstream.
+
+The selftests currently parse the kernel log at the end to track
+potential memory leaks. With these tests now reading off the end of the
+buffer, due to recent optimizations, some creation messages were lost,
+making the tests think that there was a free without an alloc. Fix this
+by increasing the kernel log size.
+
+Fixes: 24b70eeeb4f4 ("wireguard: use synchronize_net rather than synchronize_rcu")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ tools/testing/selftests/wireguard/qemu/kernel.config | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tools/testing/selftests/wireguard/qemu/kernel.config b/tools/testing/selftests/wireguard/qemu/kernel.config
+index 9e413e0ffa3f..30925b799b77 100644
+--- a/tools/testing/selftests/wireguard/qemu/kernel.config
++++ b/tools/testing/selftests/wireguard/qemu/kernel.config
+@@ -67,6 +67,7 @@ CONFIG_PROC_SYSCTL=y
+ CONFIG_SYSFS=y
+ CONFIG_TMPFS=y
+ CONFIG_CONSOLE_LOGLEVEL_DEFAULT=15
++CONFIG_LOG_BUF_SHIFT=18
+ CONFIG_PRINTK_TIME=y
+ CONFIG_BLK_DEV_INITRD=y
+ CONFIG_LEGACY_VSYSCALL_NONE=y
+-- 
+2.18.4
+
+
+From 34d079bb1522181d4aaf388f73fe2555bdb95652 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:22 -0500
+Subject: [PATCH 139/146] wireguard: selftests: actually test for routing loops
+
+commit 782c72af567fc2ef09bd7615d0307f24de72c7e0 upstream.
+
+We previously removed the restriction on looping to self, and then added
+a test to make sure the kernel didn't blow up during a routing loop. The
+kernel didn't blow up, thankfully, but on certain architectures where
+skb fragmentation is easier, such as ppc64, the skbs weren't actually
+being discarded after a few rounds through. But the test wasn't catching
+this. So actually test explicitly for massive increases in tx to see if
+we have a routing loop. Note that the actual loop problem will need to
+be addressed in a different commit.
+
+Fixes: b673e24aad36 ("wireguard: socket: remove errant restriction on looping to self")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ tools/testing/selftests/wireguard/netns.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
+index ebc4ee0fe179..2e5c1630885e 100755
+--- a/tools/testing/selftests/wireguard/netns.sh
++++ b/tools/testing/selftests/wireguard/netns.sh
+@@ -276,7 +276,11 @@ n0 ping -W 1 -c 1 192.168.241.2
+ n1 wg set wg0 peer "$pub2" endpoint 192.168.241.2:7
+ ip2 link del wg0
+ ip2 link del wg1
+-! n0 ping -W 1 -c 10 -f 192.168.241.2 || false # Should not crash kernel
++read _ _ tx_bytes_before < <(n0 wg show wg1 transfer)
++! n0 ping -W 1 -c 10 -f 192.168.241.2 || false
++sleep 1
++read _ _ tx_bytes_after < <(n0 wg show wg1 transfer)
++(( tx_bytes_after - tx_bytes_before < 70000 ))
+ 
+ ip0 link del wg1
+ ip1 link del wg0
+-- 
+2.18.4
+
+
+From ec894d951dce08f299ca7ba8ee780ac63c32f90f Mon Sep 17 00:00:00 2001
+From: Randy Dunlap <rdunlap@infradead.org>
+Date: Mon, 29 Nov 2021 10:39:23 -0500
+Subject: [PATCH 140/146] wireguard: main: rename 'mod_init' & 'mod_exit'
+ functions to be module-specific
+
+commit b251b711a92189d558b07fde5a7ccd5a7915ebdd upstream.
+
+Rename module_init & module_exit functions that are named
+"mod_init" and "mod_exit" so that they are unique in both the
+System.map file and in initcall_debug output instead of showing
+up as almost anonymous "mod_init".
+
+This is helpful for debugging and in determining how long certain
+module_init calls take to execute.
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/main.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireguard/main.c b/drivers/net/wireguard/main.c
+index 75dbe77b0b4b..ee4da9ab8013 100644
+--- a/drivers/net/wireguard/main.c
++++ b/drivers/net/wireguard/main.c
+@@ -17,7 +17,7 @@
+ #include <linux/genetlink.h>
+ #include <net/rtnetlink.h>
+ 
+-static int __init mod_init(void)
++static int __init wg_mod_init(void)
+ {
+ 	int ret;
+ 
+@@ -60,7 +60,7 @@ static int __init mod_init(void)
+ 	return ret;
+ }
+ 
+-static void __exit mod_exit(void)
++static void __exit wg_mod_exit(void)
+ {
+ 	wg_genetlink_uninit();
+ 	wg_device_uninit();
+@@ -68,8 +68,8 @@ static void __exit mod_exit(void)
+ 	wg_allowedips_slab_uninit();
+ }
+ 
+-module_init(mod_init);
+-module_exit(mod_exit);
++module_init(wg_mod_init);
++module_exit(wg_mod_exit);
+ MODULE_LICENSE("GPL v2");
+ MODULE_DESCRIPTION("WireGuard secure network tunnel");
+ MODULE_AUTHOR("Jason A. Donenfeld <Jason@zx2c4.com>");
+-- 
+2.18.4
+
+
+From 744b24739439cc8713e476db1540021add2cdbad Mon Sep 17 00:00:00 2001
+From: Li Zhijian <lizhijian@cn.fujitsu.com>
+Date: Mon, 29 Nov 2021 10:39:24 -0500
+Subject: [PATCH 141/146] wireguard: selftests: rename DEBUG_PI_LIST to
+ DEBUG_PLIST
+
+commit 7e938beb8321d34f040557b8915b228af125f73c upstream.
+
+DEBUG_PI_LIST was renamed to DEBUG_PLIST since 8e18faeac3 ("lib/plist:
+rename DEBUG_PI_LIST to DEBUG_PLIST").
+
+Signed-off-by: Li Zhijian <lizhijian@cn.fujitsu.com>
+Fixes: 8e18faeac3e4 ("lib/plist: rename DEBUG_PI_LIST to DEBUG_PLIST")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ tools/testing/selftests/wireguard/qemu/debug.config | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/wireguard/qemu/debug.config b/tools/testing/selftests/wireguard/qemu/debug.config
+index b9c72706fe4d..80501d4e6ae3 100644
+--- a/tools/testing/selftests/wireguard/qemu/debug.config
++++ b/tools/testing/selftests/wireguard/qemu/debug.config
+@@ -50,7 +50,7 @@ CONFIG_DEBUG_ATOMIC_SLEEP=y
+ CONFIG_TRACE_IRQFLAGS=y
+ CONFIG_DEBUG_BUGVERBOSE=y
+ CONFIG_DEBUG_LIST=y
+-CONFIG_DEBUG_PI_LIST=y
++CONFIG_DEBUG_PLIST=y
+ CONFIG_PROVE_RCU=y
+ CONFIG_SPARSE_RCU_POINTER=y
+ CONFIG_RCU_CPU_STALL_TIMEOUT=21
+-- 
+2.18.4
+
+
+From c9ea3aec0ff22a55e4383728be23417ffa7cfe97 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:25 -0500
+Subject: [PATCH 142/146] wireguard: device: reset peer src endpoint when netns
+ exits
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit 20ae1d6aa159eb91a9bf09ff92ccaa94dbea92c2 upstream.
+
+Each peer's endpoint contains a dst_cache entry that takes a reference
+to another netdev. When the containing namespace exits, we take down the
+socket and prevent future sockets from being created (by setting
+creating_net to NULL), which removes that potential reference on the
+netns. However, it doesn't release references to the netns that a netdev
+cached in dst_cache might be taking, so the netns still might fail to
+exit. Since the socket is gimped anyway, we can simply clear all the
+dst_caches (by way of clearing the endpoint src), which will release all
+references.
+
+However, the current dst_cache_reset function only releases those
+references lazily. But it turns out that all of our usages of
+wg_socket_clear_peer_endpoint_src are called from contexts that are not
+exactly high-speed or bottle-necked. For example, when there's
+connection difficulty, or when userspace is reconfiguring the interface.
+And in particular for this patch, when the netns is exiting. So for
+those cases, it makes more sense to call dst_release immediately. For
+that, we add a small helper function to dst_cache.
+
+This patch also adds a test to netns.sh from Hangbin Liu to ensure this
+doesn't regress.
+
+Tested-by: Hangbin Liu <liuhangbin@gmail.com>
+Reported-by: Xiumei Mu <xmu@redhat.com>
+Cc: Toke Høiland-Jørgensen <toke@redhat.com>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Fixes: 900575aa33a3 ("wireguard: device: avoid circular netns references")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/device.c             |  3 +++
+ drivers/net/wireguard/socket.c             |  2 +-
+ include/net/dst_cache.h                    | 11 ++++++++++
+ net/core/dst_cache.c                       | 19 +++++++++++++++++
+ tools/testing/selftests/wireguard/netns.sh | 24 +++++++++++++++++++++-
+ 5 files changed, 57 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
+index 8c7d97f96d56..ed06a64f4716 100644
+--- a/drivers/net/wireguard/device.c
++++ b/drivers/net/wireguard/device.c
+@@ -398,6 +398,7 @@ static struct rtnl_link_ops link_ops __read_mostly = {
+ static void wg_netns_pre_exit(struct net *net)
+ {
+ 	struct wg_device *wg;
++	struct wg_peer *peer;
+ 
+ 	rtnl_lock();
+ 	list_for_each_entry(wg, &device_list, device_list) {
+@@ -407,6 +408,8 @@ static void wg_netns_pre_exit(struct net *net)
+ 			mutex_lock(&wg->device_update_lock);
+ 			rcu_assign_pointer(wg->creating_net, NULL);
+ 			wg_socket_reinit(wg, NULL, NULL);
++			list_for_each_entry(peer, &wg->peer_list, peer_list)
++				wg_socket_clear_peer_endpoint_src(peer);
+ 			mutex_unlock(&wg->device_update_lock);
+ 		}
+ 	}
+diff --git a/drivers/net/wireguard/socket.c b/drivers/net/wireguard/socket.c
+index 04739763e303..bd887f33a3a8 100644
+--- a/drivers/net/wireguard/socket.c
++++ b/drivers/net/wireguard/socket.c
+@@ -308,7 +308,7 @@ void wg_socket_clear_peer_endpoint_src(struct wg_peer *peer)
+ {
+ 	write_lock_bh(&peer->endpoint_lock);
+ 	memset(&peer->endpoint.src6, 0, sizeof(peer->endpoint.src6));
+-	dst_cache_reset(&peer->endpoint_cache);
++	dst_cache_reset_now(&peer->endpoint_cache);
+ 	write_unlock_bh(&peer->endpoint_lock);
+ }
+ 
+diff --git a/include/net/dst_cache.h b/include/net/dst_cache.h
+index 67634675e919..df6622a5fe98 100644
+--- a/include/net/dst_cache.h
++++ b/include/net/dst_cache.h
+@@ -79,6 +79,17 @@ static inline void dst_cache_reset(struct dst_cache *dst_cache)
+ 	dst_cache->reset_ts = jiffies;
+ }
+ 
++/**
++ *	dst_cache_reset_now - invalidate the cache contents immediately
++ *	@dst_cache: the cache
++ *
++ *	The caller must be sure there are no concurrent users, as this frees
++ *	all dst_cache users immediately, rather than waiting for the next
++ *	per-cpu usage like dst_cache_reset does. Most callers should use the
++ *	higher speed lazily-freed dst_cache_reset function instead.
++ */
++void dst_cache_reset_now(struct dst_cache *dst_cache);
++
+ /**
+  *	dst_cache_init - initialize the cache, allocating the required storage
+  *	@dst_cache: the cache
+diff --git a/net/core/dst_cache.c b/net/core/dst_cache.c
+index be74ab4551c2..0ccfd5fa5cb9 100644
+--- a/net/core/dst_cache.c
++++ b/net/core/dst_cache.c
+@@ -162,3 +162,22 @@ void dst_cache_destroy(struct dst_cache *dst_cache)
+ 	free_percpu(dst_cache->cache);
+ }
+ EXPORT_SYMBOL_GPL(dst_cache_destroy);
++
++void dst_cache_reset_now(struct dst_cache *dst_cache)
++{
++	int i;
++
++	if (!dst_cache->cache)
++		return;
++
++	dst_cache->reset_ts = jiffies;
++	for_each_possible_cpu(i) {
++		struct dst_cache_pcpu *idst = per_cpu_ptr(dst_cache->cache, i);
++		struct dst_entry *dst = idst->dst;
++
++		idst->cookie = 0;
++		idst->dst = NULL;
++		dst_release(dst);
++	}
++}
++EXPORT_SYMBOL_GPL(dst_cache_reset_now);
+diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
+index 2e5c1630885e..8a9461aa0878 100755
+--- a/tools/testing/selftests/wireguard/netns.sh
++++ b/tools/testing/selftests/wireguard/netns.sh
+@@ -613,6 +613,28 @@ ip0 link set wg0 up
+ kill $ncat_pid
+ ip0 link del wg0
+ 
++# Ensure that dst_cache references don't outlive netns lifetime
++ip1 link add dev wg0 type wireguard
++ip2 link add dev wg0 type wireguard
++configure_peers
++ip1 link add veth1 type veth peer name veth2
++ip1 link set veth2 netns $netns2
++ip1 addr add fd00:aa::1/64 dev veth1
++ip2 addr add fd00:aa::2/64 dev veth2
++ip1 link set veth1 up
++ip2 link set veth2 up
++waitiface $netns1 veth1
++waitiface $netns2 veth2
++ip1 -6 route add default dev veth1 via fd00:aa::2
++ip2 -6 route add default dev veth2 via fd00:aa::1
++n1 wg set wg0 peer "$pub2" endpoint [fd00:aa::2]:2
++n2 wg set wg0 peer "$pub1" endpoint [fd00:aa::1]:1
++n1 ping6 -c 1 fd00::2
++pp ip netns delete $netns1
++pp ip netns delete $netns2
++pp ip netns add $netns1
++pp ip netns add $netns2
++
+ # Ensure there aren't circular reference loops
+ ip1 link add wg1 type wireguard
+ ip2 link add wg2 type wireguard
+@@ -631,7 +653,7 @@ while read -t 0.1 -r line 2>/dev/null || [[ $? -ne 142 ]]; do
+ done < /dev/kmsg
+ alldeleted=1
+ for object in "${!objects[@]}"; do
+-	if [[ ${objects["$object"]} != *createddestroyed ]]; then
++	if [[ ${objects["$object"]} != *createddestroyed && ${objects["$object"]} != *createdcreateddestroyeddestroyed ]]; then
+ 		echo "Error: $object: merely ${objects["$object"]}" >&3
+ 		alldeleted=0
+ 	fi
+-- 
+2.18.4
+
+
+From a995aa622a99a2d861381dfb628d5a14f5d25f35 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:26 -0500
+Subject: [PATCH 143/146] wireguard: receive: use ring buffer for incoming
+ handshakes
+
+commit 886fcee939adb5e2af92741b90643a59f2b54f97 upstream.
+
+Apparently the spinlock on incoming_handshake's skb_queue is highly
+contended, and a torrent of handshake or cookie packets can bring the
+data plane to its knees, simply by virtue of enqueueing the handshake
+packets to be processed asynchronously. So, we try switching this to a
+ring buffer to hopefully have less lock contention. This alleviates the
+problem somewhat, though it still isn't perfect, so future patches will
+have to improve this further. However, it at least doesn't completely
+diminish the data plane.
+
+Reported-by: Streun Fabio <fstreun@student.ethz.ch>
+Reported-by: Joel Wanner <joel.wanner@inf.ethz.ch>
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/device.c   | 36 ++++++++++++++++----------------
+ drivers/net/wireguard/device.h   |  9 +++-----
+ drivers/net/wireguard/queueing.c |  6 +++---
+ drivers/net/wireguard/queueing.h |  2 +-
+ drivers/net/wireguard/receive.c  | 27 +++++++++++-------------
+ 5 files changed, 37 insertions(+), 43 deletions(-)
+
+diff --git a/drivers/net/wireguard/device.c b/drivers/net/wireguard/device.c
+index ed06a64f4716..efe5ace9d340 100644
+--- a/drivers/net/wireguard/device.c
++++ b/drivers/net/wireguard/device.c
+@@ -98,6 +98,7 @@ static int wg_stop(struct net_device *dev)
+ {
+ 	struct wg_device *wg = netdev_priv(dev);
+ 	struct wg_peer *peer;
++	struct sk_buff *skb;
+ 
+ 	mutex_lock(&wg->device_update_lock);
+ 	list_for_each_entry(peer, &wg->peer_list, peer_list) {
+@@ -108,7 +109,9 @@ static int wg_stop(struct net_device *dev)
+ 		wg_noise_reset_last_sent_handshake(&peer->last_sent_handshake);
+ 	}
+ 	mutex_unlock(&wg->device_update_lock);
+-	skb_queue_purge(&wg->incoming_handshakes);
++	while ((skb = ptr_ring_consume(&wg->handshake_queue.ring)) != NULL)
++		kfree_skb(skb);
++	atomic_set(&wg->handshake_queue_len, 0);
+ 	wg_socket_reinit(wg, NULL, NULL);
+ 	return 0;
+ }
+@@ -235,14 +238,13 @@ static void wg_destruct(struct net_device *dev)
+ 	destroy_workqueue(wg->handshake_receive_wq);
+ 	destroy_workqueue(wg->handshake_send_wq);
+ 	destroy_workqueue(wg->packet_crypt_wq);
+-	wg_packet_queue_free(&wg->decrypt_queue);
+-	wg_packet_queue_free(&wg->encrypt_queue);
++	wg_packet_queue_free(&wg->handshake_queue, true);
++	wg_packet_queue_free(&wg->decrypt_queue, false);
++	wg_packet_queue_free(&wg->encrypt_queue, false);
+ 	rcu_barrier(); /* Wait for all the peers to be actually freed. */
+ 	wg_ratelimiter_uninit();
+ 	memzero_explicit(&wg->static_identity, sizeof(wg->static_identity));
+-	skb_queue_purge(&wg->incoming_handshakes);
+ 	free_percpu(dev->tstats);
+-	free_percpu(wg->incoming_handshakes_worker);
+ 	kvfree(wg->index_hashtable);
+ 	kvfree(wg->peer_hashtable);
+ 	mutex_unlock(&wg->device_update_lock);
+@@ -298,7 +300,6 @@ static int wg_newlink(struct net *src_net, struct net_device *dev,
+ 	init_rwsem(&wg->static_identity.lock);
+ 	mutex_init(&wg->socket_update_lock);
+ 	mutex_init(&wg->device_update_lock);
+-	skb_queue_head_init(&wg->incoming_handshakes);
+ 	wg_allowedips_init(&wg->peer_allowedips);
+ 	wg_cookie_checker_init(&wg->cookie_checker, wg);
+ 	INIT_LIST_HEAD(&wg->peer_list);
+@@ -316,16 +317,10 @@ static int wg_newlink(struct net *src_net, struct net_device *dev,
+ 	if (!dev->tstats)
+ 		goto err_free_index_hashtable;
+ 
+-	wg->incoming_handshakes_worker =
+-		wg_packet_percpu_multicore_worker_alloc(
+-				wg_packet_handshake_receive_worker, wg);
+-	if (!wg->incoming_handshakes_worker)
+-		goto err_free_tstats;
+-
+ 	wg->handshake_receive_wq = alloc_workqueue("wg-kex-%s",
+ 			WQ_CPU_INTENSIVE | WQ_FREEZABLE, 0, dev->name);
+ 	if (!wg->handshake_receive_wq)
+-		goto err_free_incoming_handshakes;
++		goto err_free_tstats;
+ 
+ 	wg->handshake_send_wq = alloc_workqueue("wg-kex-%s",
+ 			WQ_UNBOUND | WQ_FREEZABLE, 0, dev->name);
+@@ -347,10 +342,15 @@ static int wg_newlink(struct net *src_net, struct net_device *dev,
+ 	if (ret < 0)
+ 		goto err_free_encrypt_queue;
+ 
+-	ret = wg_ratelimiter_init();
++	ret = wg_packet_queue_init(&wg->handshake_queue, wg_packet_handshake_receive_worker,
++				   MAX_QUEUED_INCOMING_HANDSHAKES);
+ 	if (ret < 0)
+ 		goto err_free_decrypt_queue;
+ 
++	ret = wg_ratelimiter_init();
++	if (ret < 0)
++		goto err_free_handshake_queue;
++
+ 	ret = register_netdevice(dev);
+ 	if (ret < 0)
+ 		goto err_uninit_ratelimiter;
+@@ -367,18 +367,18 @@ static int wg_newlink(struct net *src_net, struct net_device *dev,
+ 
+ err_uninit_ratelimiter:
+ 	wg_ratelimiter_uninit();
++err_free_handshake_queue:
++	wg_packet_queue_free(&wg->handshake_queue, false);
+ err_free_decrypt_queue:
+-	wg_packet_queue_free(&wg->decrypt_queue);
++	wg_packet_queue_free(&wg->decrypt_queue, false);
+ err_free_encrypt_queue:
+-	wg_packet_queue_free(&wg->encrypt_queue);
++	wg_packet_queue_free(&wg->encrypt_queue, false);
+ err_destroy_packet_crypt:
+ 	destroy_workqueue(wg->packet_crypt_wq);
+ err_destroy_handshake_send:
+ 	destroy_workqueue(wg->handshake_send_wq);
+ err_destroy_handshake_receive:
+ 	destroy_workqueue(wg->handshake_receive_wq);
+-err_free_incoming_handshakes:
+-	free_percpu(wg->incoming_handshakes_worker);
+ err_free_tstats:
+ 	free_percpu(dev->tstats);
+ err_free_index_hashtable:
+diff --git a/drivers/net/wireguard/device.h b/drivers/net/wireguard/device.h
+index 854bc3d97150..43c7cebbf50b 100644
+--- a/drivers/net/wireguard/device.h
++++ b/drivers/net/wireguard/device.h
+@@ -39,21 +39,18 @@ struct prev_queue {
+ 
+ struct wg_device {
+ 	struct net_device *dev;
+-	struct crypt_queue encrypt_queue, decrypt_queue;
++	struct crypt_queue encrypt_queue, decrypt_queue, handshake_queue;
+ 	struct sock __rcu *sock4, *sock6;
+ 	struct net __rcu *creating_net;
+ 	struct noise_static_identity static_identity;
+-	struct workqueue_struct *handshake_receive_wq, *handshake_send_wq;
+-	struct workqueue_struct *packet_crypt_wq;
+-	struct sk_buff_head incoming_handshakes;
+-	int incoming_handshake_cpu;
+-	struct multicore_worker __percpu *incoming_handshakes_worker;
++	struct workqueue_struct *packet_crypt_wq,*handshake_receive_wq, *handshake_send_wq;
+ 	struct cookie_checker cookie_checker;
+ 	struct pubkey_hashtable *peer_hashtable;
+ 	struct index_hashtable *index_hashtable;
+ 	struct allowedips peer_allowedips;
+ 	struct mutex device_update_lock, socket_update_lock;
+ 	struct list_head device_list, peer_list;
++	atomic_t handshake_queue_len;
+ 	unsigned int num_peers, device_update_gen;
+ 	u32 fwmark;
+ 	u16 incoming_port;
+diff --git a/drivers/net/wireguard/queueing.c b/drivers/net/wireguard/queueing.c
+index 48e7b982a307..1de413b19e34 100644
+--- a/drivers/net/wireguard/queueing.c
++++ b/drivers/net/wireguard/queueing.c
+@@ -38,11 +38,11 @@ int wg_packet_queue_init(struct crypt_queue *queue, work_func_t function,
+ 	return 0;
+ }
+ 
+-void wg_packet_queue_free(struct crypt_queue *queue)
++void wg_packet_queue_free(struct crypt_queue *queue, bool purge)
+ {
+ 	free_percpu(queue->worker);
+-	WARN_ON(!__ptr_ring_empty(&queue->ring));
+-	ptr_ring_cleanup(&queue->ring, NULL);
++	WARN_ON(!purge && !__ptr_ring_empty(&queue->ring));
++	ptr_ring_cleanup(&queue->ring, purge ? (void(*)(void*))kfree_skb : NULL);
+ }
+ 
+ #define NEXT(skb) ((skb)->prev)
+diff --git a/drivers/net/wireguard/queueing.h b/drivers/net/wireguard/queueing.h
+index 4ef2944a68bc..e2388107f7fd 100644
+--- a/drivers/net/wireguard/queueing.h
++++ b/drivers/net/wireguard/queueing.h
+@@ -23,7 +23,7 @@ struct sk_buff;
+ /* queueing.c APIs: */
+ int wg_packet_queue_init(struct crypt_queue *queue, work_func_t function,
+ 			 unsigned int len);
+-void wg_packet_queue_free(struct crypt_queue *queue);
++void wg_packet_queue_free(struct crypt_queue *queue, bool purge);
+ struct multicore_worker __percpu *
+ wg_packet_percpu_multicore_worker_alloc(work_func_t function, void *ptr);
+ 
+diff --git a/drivers/net/wireguard/receive.c b/drivers/net/wireguard/receive.c
+index 7dc84bcca261..f4e537e3e8ec 100644
+--- a/drivers/net/wireguard/receive.c
++++ b/drivers/net/wireguard/receive.c
+@@ -116,8 +116,8 @@ static void wg_receive_handshake_packet(struct wg_device *wg,
+ 		return;
+ 	}
+ 
+-	under_load = skb_queue_len(&wg->incoming_handshakes) >=
+-		     MAX_QUEUED_INCOMING_HANDSHAKES / 8;
++	under_load = atomic_read(&wg->handshake_queue_len) >=
++			MAX_QUEUED_INCOMING_HANDSHAKES / 8;
+ 	if (under_load) {
+ 		last_under_load = ktime_get_coarse_boottime_ns();
+ 	} else if (last_under_load) {
+@@ -212,13 +212,14 @@ static void wg_receive_handshake_packet(struct wg_device *wg,
+ 
+ void wg_packet_handshake_receive_worker(struct work_struct *work)
+ {
+-	struct wg_device *wg = container_of(work, struct multicore_worker,
+-					    work)->ptr;
++	struct crypt_queue *queue = container_of(work, struct multicore_worker, work)->ptr;
++	struct wg_device *wg = container_of(queue, struct wg_device, handshake_queue);
+ 	struct sk_buff *skb;
+ 
+-	while ((skb = skb_dequeue(&wg->incoming_handshakes)) != NULL) {
++	while ((skb = ptr_ring_consume_bh(&queue->ring)) != NULL) {
+ 		wg_receive_handshake_packet(wg, skb);
+ 		dev_kfree_skb(skb);
++		atomic_dec(&wg->handshake_queue_len);
+ 		cond_resched();
+ 	}
+ }
+@@ -554,21 +555,17 @@ void wg_packet_receive(struct wg_device *wg, struct sk_buff *skb)
+ 	case cpu_to_le32(MESSAGE_HANDSHAKE_RESPONSE):
+ 	case cpu_to_le32(MESSAGE_HANDSHAKE_COOKIE): {
+ 		int cpu;
+-
+-		if (skb_queue_len(&wg->incoming_handshakes) >
+-			    MAX_QUEUED_INCOMING_HANDSHAKES ||
+-		    unlikely(!rng_is_initialized())) {
++		if (unlikely(!rng_is_initialized() ||
++			     ptr_ring_produce_bh(&wg->handshake_queue.ring, skb))) {
+ 			net_dbg_skb_ratelimited("%s: Dropping handshake packet from %pISpfsc\n",
+ 						wg->dev->name, skb);
+ 			goto err;
+ 		}
+-		skb_queue_tail(&wg->incoming_handshakes, skb);
+-		/* Queues up a call to packet_process_queued_handshake_
+-		 * packets(skb):
+-		 */
+-		cpu = wg_cpumask_next_online(&wg->incoming_handshake_cpu);
++		atomic_inc(&wg->handshake_queue_len);
++		cpu = wg_cpumask_next_online(&wg->handshake_queue.last_cpu);
++		/* Queues up a call to packet_process_queued_handshake_packets(skb): */
+ 		queue_work_on(cpu, wg->handshake_receive_wq,
+-			&per_cpu_ptr(wg->incoming_handshakes_worker, cpu)->work);
++			      &per_cpu_ptr(wg->handshake_queue.worker, cpu)->work);
+ 		break;
+ 	}
+ 	case cpu_to_le32(MESSAGE_DATA):
+-- 
+2.18.4
+
+
+From 8f841e7aa3578d15f12f452bf3415a41ce57e3c8 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Mon, 29 Nov 2021 10:39:27 -0500
+Subject: [PATCH 144/146] wireguard: receive: drop handshakes if queue lock is
+ contended
+
+commit fb32f4f606c17b869805d7cede8b03d78339b50a upstream.
+
+If we're being delivered packets from multiple CPUs so quickly that the
+ring lock is contended for CPU tries, then it's safe to assume that the
+queue is near capacity anyway, so just drop the packet rather than
+spinning. This helps deal with multicore DoS that can interfere with
+data path performance. It _still_ does not completely fix the issue, but
+it again chips away at it.
+
+Reported-by: Streun Fabio <fstreun@student.ethz.ch>
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/receive.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireguard/receive.c b/drivers/net/wireguard/receive.c
+index f4e537e3e8ec..7b8df406c773 100644
+--- a/drivers/net/wireguard/receive.c
++++ b/drivers/net/wireguard/receive.c
+@@ -554,9 +554,19 @@ void wg_packet_receive(struct wg_device *wg, struct sk_buff *skb)
+ 	case cpu_to_le32(MESSAGE_HANDSHAKE_INITIATION):
+ 	case cpu_to_le32(MESSAGE_HANDSHAKE_RESPONSE):
+ 	case cpu_to_le32(MESSAGE_HANDSHAKE_COOKIE): {
+-		int cpu;
+-		if (unlikely(!rng_is_initialized() ||
+-			     ptr_ring_produce_bh(&wg->handshake_queue.ring, skb))) {
++		int cpu, ret = -EBUSY;
++
++		if (unlikely(!rng_is_initialized()))
++			goto drop;
++		if (atomic_read(&wg->handshake_queue_len) > MAX_QUEUED_INCOMING_HANDSHAKES / 2) {
++			if (spin_trylock_bh(&wg->handshake_queue.ring.producer_lock)) {
++				ret = __ptr_ring_produce(&wg->handshake_queue.ring, skb);
++				spin_unlock_bh(&wg->handshake_queue.ring.producer_lock);
++			}
++		} else
++			ret = ptr_ring_produce_bh(&wg->handshake_queue.ring, skb);
++		if (ret) {
++	drop:
+ 			net_dbg_skb_ratelimited("%s: Dropping handshake packet from %pISpfsc\n",
+ 						wg->dev->name, skb);
+ 			goto err;
+-- 
+2.18.4
+
+
+From 612766c5191e28c075b57f8277fb3b52d0330ae9 Mon Sep 17 00:00:00 2001
+From: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Date: Mon, 29 Nov 2021 10:39:28 -0500
+Subject: [PATCH 145/146] wireguard: ratelimiter: use kvcalloc() instead of
+ kvzalloc()
+
+commit 4e3fd721710553832460c179c2ee5ce67ef7f1e0 upstream.
+
+Use 2-factor argument form kvcalloc() instead of kvzalloc().
+
+Link: https://github.com/KSPP/linux/issues/162
+Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
+Signed-off-by: Gustavo A. R. Silva <gustavoars@kernel.org>
+[Jason: Gustavo's link above is for KSPP, but this isn't actually a
+ security fix, as table_size is bounded to 8192 anyway, and gcc realizes
+ this, so the codegen comes out to be about the same.]
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ drivers/net/wireguard/ratelimiter.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireguard/ratelimiter.c b/drivers/net/wireguard/ratelimiter.c
+index 3fedd1d21f5e..dd55e5c26f46 100644
+--- a/drivers/net/wireguard/ratelimiter.c
++++ b/drivers/net/wireguard/ratelimiter.c
+@@ -176,12 +176,12 @@ int wg_ratelimiter_init(void)
+ 			(1U << 14) / sizeof(struct hlist_head)));
+ 	max_entries = table_size * 8;
+ 
+-	table_v4 = kvzalloc(table_size * sizeof(*table_v4), GFP_KERNEL);
++	table_v4 = kvcalloc(table_size, sizeof(*table_v4), GFP_KERNEL);
+ 	if (unlikely(!table_v4))
+ 		goto err_kmemcache;
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+-	table_v6 = kvzalloc(table_size * sizeof(*table_v6), GFP_KERNEL);
++	table_v6 = kvcalloc(table_size, sizeof(*table_v6), GFP_KERNEL);
+ 	if (unlikely(!table_v6)) {
+ 		kvfree(table_v4);
+ 		goto err_kmemcache;
+-- 
+2.18.4
+
+
+From d768bbaf42d9f76ebd1a45e0c090b02cf975ce72 Mon Sep 17 00:00:00 2001
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Date: Tue, 14 Dec 2021 17:01:46 +0100
+Subject: [PATCH 146/146] crypto: x86/curve25519 - use in/out register
+ constraints more precisely
+
+commit acd93f8a4ca784d8eff303c6cae49f3bf7b3a499 upstream.
+
+Rather than passing all variables as modified, pass ones that are only
+read into that parameter. This helps with old gcc versions when
+alternatives are additionally used, and lets gcc's codegen be a little
+bit more efficient. This also syncs up with the latest Vale/EverCrypt
+output.
+
+Reported-by: Mathias Krause <minipli@grsecurity.net>
+Cc: Aymeric Fromherz <aymeric.fromherz@inria.fr>
+Link: https://lore.kernel.org/wireguard/1554725710.1290070.1639240504281.JavaMail.zimbra@inria.fr/
+Link: https://github.com/project-everest/hacl-star/pull/501
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+Reviewed-by: Mathias Krause <minipli@grsecurity.net>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
+---
+ arch/x86/crypto/curve25519-x86_64.c | 774 ++++++++++++++++++----------
+ 1 file changed, 493 insertions(+), 281 deletions(-)
+
+diff --git a/arch/x86/crypto/curve25519-x86_64.c b/arch/x86/crypto/curve25519-x86_64.c
+index 3fcbe873f2f5..d55fa9e9b9e6 100644
+--- a/arch/x86/crypto/curve25519-x86_64.c
++++ b/arch/x86/crypto/curve25519-x86_64.c
+@@ -11,6 +11,7 @@
+ #include <linux/jump_label.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/scatterlist.h>
+ 
+ #include <asm/cpufeature.h>
+ #include <asm/processor.h>
+@@ -63,10 +64,9 @@ static inline u64 add_scalar(u64 *out, const u64 *f1, u64 f2)
+ 
+ 		/* Return the carry bit in a register */
+ 		"  adcx %%r11, %1;"
+-	: "+&r" (f2), "=&r" (carry_r)
+-	: "r" (out), "r" (f1)
+-	: "%r8", "%r9", "%r10", "%r11", "memory", "cc"
+-	);
++		: "+&r"(f2), "=&r"(carry_r)
++		: "r"(out), "r"(f1)
++		: "%r8", "%r9", "%r10", "%r11", "memory", "cc");
+ 
+ 	return carry_r;
+ }
+@@ -107,17 +107,16 @@ static inline void fadd(u64 *out, const u64 *f1, const u64 *f2)
+ 		"  cmovc %0, %%rax;"
+ 		"  add %%rax, %%r8;"
+ 		"  movq %%r8, 0(%1);"
+-	: "+&r" (f2)
+-	: "r" (out), "r" (f1)
+-	: "%rax", "%rcx", "%r8", "%r9", "%r10", "%r11", "memory", "cc"
+-	);
++		: "+&r"(f2)
++		: "r"(out), "r"(f1)
++		: "%rax", "%rcx", "%r8", "%r9", "%r10", "%r11", "memory", "cc");
+ }
+ 
+-/* Computes the field substraction of two field elements */
++/* Computes the field subtraction of two field elements */
+ static inline void fsub(u64 *out, const u64 *f1, const u64 *f2)
+ {
+ 	asm volatile(
+-		/* Compute the raw substraction of f1-f2 */
++		/* Compute the raw subtraction of f1-f2 */
+ 		"  movq 0(%1), %%r8;"
+ 		"  subq 0(%2), %%r8;"
+ 		"  movq 8(%1), %%r9;"
+@@ -134,7 +133,7 @@ static inline void fsub(u64 *out, const u64 *f1, const u64 *f2)
+ 		"  mov $38, %%rcx;"
+ 		"  cmovc %%rcx, %%rax;"
+ 
+-		/* Step 2: Substract carry*38 from the original difference */
++		/* Step 2: Subtract carry*38 from the original difference */
+ 		"  sub %%rax, %%r8;"
+ 		"  sbb $0, %%r9;"
+ 		"  sbb $0, %%r10;"
+@@ -150,10 +149,9 @@ static inline void fsub(u64 *out, const u64 *f1, const u64 *f2)
+ 		"  movq %%r9, 8(%0);"
+ 		"  movq %%r10, 16(%0);"
+ 		"  movq %%r11, 24(%0);"
+-	:
+-	: "r" (out), "r" (f1), "r" (f2)
+-	: "%rax", "%rcx", "%r8", "%r9", "%r10", "%r11", "memory", "cc"
+-	);
++		:
++		: "r"(out), "r"(f1), "r"(f2)
++		: "%rax", "%rcx", "%r8", "%r9", "%r10", "%r11", "memory", "cc");
+ }
+ 
+ /* Computes a field multiplication: out <- f1 * f2
+@@ -161,239 +159,400 @@ static inline void fsub(u64 *out, const u64 *f1, const u64 *f2)
+ static inline void fmul(u64 *out, const u64 *f1, const u64 *f2, u64 *tmp)
+ {
+ 	asm volatile(
++
+ 		/* Compute the raw multiplication: tmp <- src1 * src2 */
+ 
+ 		/* Compute src1[0] * src2 */
+-		"  movq 0(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  movq %%r8, 0(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  movq %%r10, 8(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"
++		"  movq 0(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  movq %%r8, 0(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  movq %%r10, 8(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++
+ 		/* Compute src1[1] * src2 */
+-		"  movq 8(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 8(%0), %%r8;"    "  movq %%r8, 8(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 16(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 8(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 8(%2), %%r8;"
++		"  movq %%r8, 8(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 16(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[2] * src2 */
+-		"  movq 16(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 16(%0), %%r8;"   "  movq %%r8, 16(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 24(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 16(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 16(%2), %%r8;"
++		"  movq %%r8, 16(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 24(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[3] * src2 */
+-		"  movq 24(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 24(%0), %%r8;"   "  movq %%r8, 24(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 32(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  movq %%rbx, 40(%0);"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  movq %%r14, 48(%0);"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"     "  movq %%rax, 56(%0);"
++		"  movq 24(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 24(%2), %%r8;"
++		"  movq %%r8, 24(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 32(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  movq %%rbx, 40(%2);"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  movq %%r14, 48(%2);"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++		"  movq %%rax, 56(%2);"
++
+ 		/* Line up pointers */
+-		"  mov %0, %1;"
+ 		"  mov %2, %0;"
++		"  mov %3, %2;"
+ 
+ 		/* Wrap the result back into the field */
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 32(%1), %%r8, %%r13;"
+-		"  xor %k3, %k3;"
+-		"  adoxq 0(%1), %%r8;"
+-		"  mulxq 40(%1), %%r9, %%rbx;"
++		"  mulxq 32(%0), %%r8, %%r13;"
++		"  xor %k1, %k1;"
++		"  adoxq 0(%0), %%r8;"
++		"  mulxq 40(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 8(%1), %%r9;"
+-		"  mulxq 48(%1), %%r10, %%r13;"
++		"  adoxq 8(%0), %%r9;"
++		"  mulxq 48(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 16(%1), %%r10;"
+-		"  mulxq 56(%1), %%r11, %%rax;"
++		"  adoxq 16(%0), %%r10;"
++		"  mulxq 56(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 24(%1), %%r11;"
+-		"  adcx %3, %%rax;"
+-		"  adox %3, %%rax;"
++		"  adoxq 24(%0), %%r11;"
++		"  adcx %1, %%rax;"
++		"  adox %1, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+ 
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+-		"  adcx %3, %%r9;"
+-		"  movq %%r9, 8(%0);"
+-		"  adcx %3, %%r10;"
+-		"  movq %%r10, 16(%0);"
+-		"  adcx %3, %%r11;"
+-		"  movq %%r11, 24(%0);"
++		"  adcx %1, %%r9;"
++		"  movq %%r9, 8(%2);"
++		"  adcx %1, %%r10;"
++		"  movq %%r10, 16(%2);"
++		"  adcx %1, %%r11;"
++		"  movq %%r11, 24(%2);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 0(%0);"
+-	: "+&r" (tmp), "+&r" (f1), "+&r" (out), "+&r" (f2)
+-	:
+-	: "%rax", "%rdx", "%r8", "%r9", "%r10", "%r11", "%rbx", "%r13", "%r14", "memory", "cc"
+-	);
++		"  movq %%r8, 0(%2);"
++		: "+&r"(f1), "+&r"(f2), "+&r"(tmp)
++		: "r"(out)
++		: "%rax", "%rbx", "%rdx", "%r8", "%r9", "%r10", "%r11", "%r13",
++		  "%r14", "memory", "cc");
+ }
+ 
+ /* Computes two field multiplications:
+- * out[0] <- f1[0] * f2[0]
+- * out[1] <- f1[1] * f2[1]
+- * Uses the 16-element buffer tmp for intermediate results. */
++ *   out[0] <- f1[0] * f2[0]
++ *   out[1] <- f1[1] * f2[1]
++ * Uses the 16-element buffer tmp for intermediate results: */
+ static inline void fmul2(u64 *out, const u64 *f1, const u64 *f2, u64 *tmp)
+ {
+ 	asm volatile(
++
+ 		/* Compute the raw multiplication tmp[0] <- f1[0] * f2[0] */
+ 
+ 		/* Compute src1[0] * src2 */
+-		"  movq 0(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  movq %%r8, 0(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  movq %%r10, 8(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"
++		"  movq 0(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  movq %%r8, 0(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  movq %%r10, 8(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++
+ 		/* Compute src1[1] * src2 */
+-		"  movq 8(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 8(%0), %%r8;"    "  movq %%r8, 8(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 16(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 8(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 8(%2), %%r8;"
++		"  movq %%r8, 8(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 16(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[2] * src2 */
+-		"  movq 16(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 16(%0), %%r8;"   "  movq %%r8, 16(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 24(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 16(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 16(%2), %%r8;"
++		"  movq %%r8, 16(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 24(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[3] * src2 */
+-		"  movq 24(%1), %%rdx;"
+-		"  mulxq 0(%3), %%r8, %%r9;"       "  xor %%r10d, %%r10d;"   "  adcxq 24(%0), %%r8;"   "  movq %%r8, 24(%0);"
+-		"  mulxq 8(%3), %%r10, %%r11;"     "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 32(%0);"
+-		"  mulxq 16(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  movq %%rbx, 40(%0);"    "  mov $0, %%r8;"
+-		"  mulxq 24(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  movq %%r14, 48(%0);"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"     "  movq %%rax, 56(%0);"
++		"  movq 24(%0), %%rdx;"
++		"  mulxq 0(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 24(%2), %%r8;"
++		"  movq %%r8, 24(%2);"
++		"  mulxq 8(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 32(%2);"
++		"  mulxq 16(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  movq %%rbx, 40(%2);"
++		"  mov $0, %%r8;"
++		"  mulxq 24(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  movq %%r14, 48(%2);"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++		"  movq %%rax, 56(%2);"
+ 
+ 		/* Compute the raw multiplication tmp[1] <- f1[1] * f2[1] */
+ 
+ 		/* Compute src1[0] * src2 */
+-		"  movq 32(%1), %%rdx;"
+-		"  mulxq 32(%3), %%r8, %%r9;"      "  xor %%r10d, %%r10d;"   "  movq %%r8, 64(%0);"
+-		"  mulxq 40(%3), %%r10, %%r11;"    "  adox %%r9, %%r10;"     "  movq %%r10, 72(%0);"
+-		"  mulxq 48(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"
+-		"  mulxq 56(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"
++		"  movq 32(%0), %%rdx;"
++		"  mulxq 32(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  movq %%r8, 64(%2);"
++		"  mulxq 40(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  movq %%r10, 72(%2);"
++		"  mulxq 48(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  mulxq 56(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++
+ 		/* Compute src1[1] * src2 */
+-		"  movq 40(%1), %%rdx;"
+-		"  mulxq 32(%3), %%r8, %%r9;"      "  xor %%r10d, %%r10d;"   "  adcxq 72(%0), %%r8;"   "  movq %%r8, 72(%0);"
+-		"  mulxq 40(%3), %%r10, %%r11;"    "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 80(%0);"
+-		"  mulxq 48(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 56(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 40(%0), %%rdx;"
++		"  mulxq 32(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 72(%2), %%r8;"
++		"  movq %%r8, 72(%2);"
++		"  mulxq 40(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 80(%2);"
++		"  mulxq 48(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 56(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[2] * src2 */
+-		"  movq 48(%1), %%rdx;"
+-		"  mulxq 32(%3), %%r8, %%r9;"      "  xor %%r10d, %%r10d;"   "  adcxq 80(%0), %%r8;"   "  movq %%r8, 80(%0);"
+-		"  mulxq 40(%3), %%r10, %%r11;"    "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 88(%0);"
+-		"  mulxq 48(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  mov $0, %%r8;"
+-		"  mulxq 56(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"
++		"  movq 48(%0), %%rdx;"
++		"  mulxq 32(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 80(%2), %%r8;"
++		"  movq %%r8, 80(%2);"
++		"  mulxq 40(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 88(%2);"
++		"  mulxq 48(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  mov $0, %%r8;"
++		"  mulxq 56(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++
+ 		/* Compute src1[3] * src2 */
+-		"  movq 56(%1), %%rdx;"
+-		"  mulxq 32(%3), %%r8, %%r9;"      "  xor %%r10d, %%r10d;"   "  adcxq 88(%0), %%r8;"   "  movq %%r8, 88(%0);"
+-		"  mulxq 40(%3), %%r10, %%r11;"    "  adox %%r9, %%r10;"     "  adcx %%rbx, %%r10;"    "  movq %%r10, 96(%0);"
+-		"  mulxq 48(%3), %%rbx, %%r13;"    "  adox %%r11, %%rbx;"    "  adcx %%r14, %%rbx;"    "  movq %%rbx, 104(%0);"    "  mov $0, %%r8;"
+-		"  mulxq 56(%3), %%r14, %%rdx;"    "  adox %%r13, %%r14;"    "  adcx %%rax, %%r14;"    "  movq %%r14, 112(%0);"    "  mov $0, %%rax;"
+-		                                   "  adox %%rdx, %%rax;"    "  adcx %%r8, %%rax;"     "  movq %%rax, 120(%0);"
++		"  movq 56(%0), %%rdx;"
++		"  mulxq 32(%1), %%r8, %%r9;"
++		"  xor %%r10d, %%r10d;"
++		"  adcxq 88(%2), %%r8;"
++		"  movq %%r8, 88(%2);"
++		"  mulxq 40(%1), %%r10, %%r11;"
++		"  adox %%r9, %%r10;"
++		"  adcx %%rbx, %%r10;"
++		"  movq %%r10, 96(%2);"
++		"  mulxq 48(%1), %%rbx, %%r13;"
++		"  adox %%r11, %%rbx;"
++		"  adcx %%r14, %%rbx;"
++		"  movq %%rbx, 104(%2);"
++		"  mov $0, %%r8;"
++		"  mulxq 56(%1), %%r14, %%rdx;"
++		"  adox %%r13, %%r14;"
++		"  adcx %%rax, %%r14;"
++		"  movq %%r14, 112(%2);"
++		"  mov $0, %%rax;"
++		"  adox %%rdx, %%rax;"
++		"  adcx %%r8, %%rax;"
++		"  movq %%rax, 120(%2);"
++
+ 		/* Line up pointers */
+-		"  mov %0, %1;"
+ 		"  mov %2, %0;"
++		"  mov %3, %2;"
+ 
+ 		/* Wrap the results back into the field */
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 32(%1), %%r8, %%r13;"
+-		"  xor %k3, %k3;"
+-		"  adoxq 0(%1), %%r8;"
+-		"  mulxq 40(%1), %%r9, %%rbx;"
++		"  mulxq 32(%0), %%r8, %%r13;"
++		"  xor %k1, %k1;"
++		"  adoxq 0(%0), %%r8;"
++		"  mulxq 40(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 8(%1), %%r9;"
+-		"  mulxq 48(%1), %%r10, %%r13;"
++		"  adoxq 8(%0), %%r9;"
++		"  mulxq 48(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 16(%1), %%r10;"
+-		"  mulxq 56(%1), %%r11, %%rax;"
++		"  adoxq 16(%0), %%r10;"
++		"  mulxq 56(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 24(%1), %%r11;"
+-		"  adcx %3, %%rax;"
+-		"  adox %3, %%rax;"
++		"  adoxq 24(%0), %%r11;"
++		"  adcx %1, %%rax;"
++		"  adox %1, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+ 
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+-		"  adcx %3, %%r9;"
+-		"  movq %%r9, 8(%0);"
+-		"  adcx %3, %%r10;"
+-		"  movq %%r10, 16(%0);"
+-		"  adcx %3, %%r11;"
+-		"  movq %%r11, 24(%0);"
++		"  adcx %1, %%r9;"
++		"  movq %%r9, 8(%2);"
++		"  adcx %1, %%r10;"
++		"  movq %%r10, 16(%2);"
++		"  adcx %1, %%r11;"
++		"  movq %%r11, 24(%2);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 0(%0);"
++		"  movq %%r8, 0(%2);"
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 96(%1), %%r8, %%r13;"
+-		"  xor %k3, %k3;"
+-		"  adoxq 64(%1), %%r8;"
+-		"  mulxq 104(%1), %%r9, %%rbx;"
++		"  mulxq 96(%0), %%r8, %%r13;"
++		"  xor %k1, %k1;"
++		"  adoxq 64(%0), %%r8;"
++		"  mulxq 104(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 72(%1), %%r9;"
+-		"  mulxq 112(%1), %%r10, %%r13;"
++		"  adoxq 72(%0), %%r9;"
++		"  mulxq 112(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 80(%1), %%r10;"
+-		"  mulxq 120(%1), %%r11, %%rax;"
++		"  adoxq 80(%0), %%r10;"
++		"  mulxq 120(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 88(%1), %%r11;"
+-		"  adcx %3, %%rax;"
+-		"  adox %3, %%rax;"
++		"  adoxq 88(%0), %%r11;"
++		"  adcx %1, %%rax;"
++		"  adox %1, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+ 
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+-		"  adcx %3, %%r9;"
+-		"  movq %%r9, 40(%0);"
+-		"  adcx %3, %%r10;"
+-		"  movq %%r10, 48(%0);"
+-		"  adcx %3, %%r11;"
+-		"  movq %%r11, 56(%0);"
++		"  adcx %1, %%r9;"
++		"  movq %%r9, 40(%2);"
++		"  adcx %1, %%r10;"
++		"  movq %%r10, 48(%2);"
++		"  adcx %1, %%r11;"
++		"  movq %%r11, 56(%2);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 32(%0);"
+-	: "+&r" (tmp), "+&r" (f1), "+&r" (out), "+&r" (f2)
+-	:
+-	: "%rax", "%rdx", "%r8", "%r9", "%r10", "%r11", "%rbx", "%r13", "%r14", "memory", "cc"
+-	);
++		"  movq %%r8, 32(%2);"
++		: "+&r"(f1), "+&r"(f2), "+&r"(tmp)
++		: "r"(out)
++		: "%rax", "%rbx", "%rdx", "%r8", "%r9", "%r10", "%r11", "%r13",
++		  "%r14", "memory", "cc");
+ }
+ 
+-/* Computes the field multiplication of four-element f1 with value in f2 */
++/* Computes the field multiplication of four-element f1 with value in f2
++ * Requires f2 to be smaller than 2^17 */
+ static inline void fmul_scalar(u64 *out, const u64 *f1, u64 f2)
+ {
+ 	register u64 f2_r asm("rdx") = f2;
+ 
+ 	asm volatile(
+ 		/* Compute the raw multiplication of f1*f2 */
+-		"  mulxq 0(%2), %%r8, %%rcx;"      /* f1[0]*f2 */
+-		"  mulxq 8(%2), %%r9, %%rbx;"      /* f1[1]*f2 */
++		"  mulxq 0(%2), %%r8, %%rcx;" /* f1[0]*f2 */
++		"  mulxq 8(%2), %%r9, %%rbx;" /* f1[1]*f2 */
+ 		"  add %%rcx, %%r9;"
+ 		"  mov $0, %%rcx;"
+-		"  mulxq 16(%2), %%r10, %%r13;"    /* f1[2]*f2 */
++		"  mulxq 16(%2), %%r10, %%r13;" /* f1[2]*f2 */
+ 		"  adcx %%rbx, %%r10;"
+-		"  mulxq 24(%2), %%r11, %%rax;"    /* f1[3]*f2 */
++		"  mulxq 24(%2), %%r11, %%rax;" /* f1[3]*f2 */
+ 		"  adcx %%r13, %%r11;"
+ 		"  adcx %%rcx, %%rax;"
+ 
+@@ -417,17 +576,17 @@ static inline void fmul_scalar(u64 *out, const u64 *f1, u64 f2)
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+ 		"  movq %%r8, 0(%1);"
+-	: "+&r" (f2_r)
+-	: "r" (out), "r" (f1)
+-	: "%rax", "%rcx", "%r8", "%r9", "%r10", "%r11", "%rbx", "%r13", "memory", "cc"
+-	);
++		: "+&r"(f2_r)
++		: "r"(out), "r"(f1)
++		: "%rax", "%rbx", "%rcx", "%r8", "%r9", "%r10", "%r11", "%r13",
++		  "memory", "cc");
+ }
+ 
+ /* Computes p1 <- bit ? p2 : p1 in constant time */
+ static inline void cswap2(u64 bit, const u64 *p1, const u64 *p2)
+ {
+ 	asm volatile(
+-		/* Invert the polarity of bit to match cmov expectations */
++		/* Transfer bit into CF flag */
+ 		"  add $18446744073709551615, %0;"
+ 
+ 		/* cswap p1[0], p2[0] */
+@@ -501,10 +660,9 @@ static inline void cswap2(u64 bit, const u64 *p1, const u64 *p2)
+ 		"  cmovc %%r10, %%r9;"
+ 		"  movq %%r8, 56(%1);"
+ 		"  movq %%r9, 56(%2);"
+-	: "+&r" (bit)
+-	: "r" (p1), "r" (p2)
+-	: "%r8", "%r9", "%r10", "memory", "cc"
+-	);
++		: "+&r"(bit)
++		: "r"(p1), "r"(p2)
++		: "%r8", "%r9", "%r10", "memory", "cc");
+ }
+ 
+ /* Computes the square of a field element: out <- f * f
+@@ -515,15 +673,22 @@ static inline void fsqr(u64 *out, const u64 *f, u64 *tmp)
+ 		/* Compute the raw multiplication: tmp <- f * f */
+ 
+ 		/* Step 1: Compute all partial products */
+-		"  movq 0(%1), %%rdx;"                                       /* f[0] */
+-		"  mulxq 8(%1), %%r8, %%r14;"      "  xor %%r15d, %%r15d;"   /* f[1]*f[0] */
+-		"  mulxq 16(%1), %%r9, %%r10;"     "  adcx %%r14, %%r9;"     /* f[2]*f[0] */
+-		"  mulxq 24(%1), %%rax, %%rcx;"    "  adcx %%rax, %%r10;"    /* f[3]*f[0] */
+-		"  movq 24(%1), %%rdx;"                                      /* f[3] */
+-		"  mulxq 8(%1), %%r11, %%rbx;"     "  adcx %%rcx, %%r11;"    /* f[1]*f[3] */
+-		"  mulxq 16(%1), %%rax, %%r13;"    "  adcx %%rax, %%rbx;"    /* f[2]*f[3] */
+-		"  movq 8(%1), %%rdx;"             "  adcx %%r15, %%r13;"    /* f1 */
+-		"  mulxq 16(%1), %%rax, %%rcx;"    "  mov $0, %%r14;"        /* f[2]*f[1] */
++		"  movq 0(%0), %%rdx;" /* f[0] */
++		"  mulxq 8(%0), %%r8, %%r14;"
++		"  xor %%r15d, %%r15d;" /* f[1]*f[0] */
++		"  mulxq 16(%0), %%r9, %%r10;"
++		"  adcx %%r14, %%r9;" /* f[2]*f[0] */
++		"  mulxq 24(%0), %%rax, %%rcx;"
++		"  adcx %%rax, %%r10;" /* f[3]*f[0] */
++		"  movq 24(%0), %%rdx;" /* f[3] */
++		"  mulxq 8(%0), %%r11, %%rbx;"
++		"  adcx %%rcx, %%r11;" /* f[1]*f[3] */
++		"  mulxq 16(%0), %%rax, %%r13;"
++		"  adcx %%rax, %%rbx;" /* f[2]*f[3] */
++		"  movq 8(%0), %%rdx;"
++		"  adcx %%r15, %%r13;" /* f1 */
++		"  mulxq 16(%0), %%rax, %%rcx;"
++		"  mov $0, %%r14;" /* f[2]*f[1] */
+ 
+ 		/* Step 2: Compute two parallel carry chains */
+ 		"  xor %%r15d, %%r15d;"
+@@ -541,39 +706,50 @@ static inline void fsqr(u64 *out, const u64 *f, u64 *tmp)
+ 		"  adcx %%r14, %%r14;"
+ 
+ 		/* Step 3: Compute intermediate squares */
+-		"  movq 0(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[0]^2 */
+-		                           "  movq %%rax, 0(%0);"
+-		"  add %%rcx, %%r8;"       "  movq %%r8, 8(%0);"
+-		"  movq 8(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[1]^2 */
+-		"  adcx %%rax, %%r9;"      "  movq %%r9, 16(%0);"
+-		"  adcx %%rcx, %%r10;"     "  movq %%r10, 24(%0);"
+-		"  movq 16(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[2]^2 */
+-		"  adcx %%rax, %%r11;"     "  movq %%r11, 32(%0);"
+-		"  adcx %%rcx, %%rbx;"     "  movq %%rbx, 40(%0);"
+-		"  movq 24(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[3]^2 */
+-		"  adcx %%rax, %%r13;"     "  movq %%r13, 48(%0);"
+-		"  adcx %%rcx, %%r14;"     "  movq %%r14, 56(%0);"
++		"  movq 0(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[0]^2 */
++		"  movq %%rax, 0(%1);"
++		"  add %%rcx, %%r8;"
++		"  movq %%r8, 8(%1);"
++		"  movq 8(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[1]^2 */
++		"  adcx %%rax, %%r9;"
++		"  movq %%r9, 16(%1);"
++		"  adcx %%rcx, %%r10;"
++		"  movq %%r10, 24(%1);"
++		"  movq 16(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[2]^2 */
++		"  adcx %%rax, %%r11;"
++		"  movq %%r11, 32(%1);"
++		"  adcx %%rcx, %%rbx;"
++		"  movq %%rbx, 40(%1);"
++		"  movq 24(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[3]^2 */
++		"  adcx %%rax, %%r13;"
++		"  movq %%r13, 48(%1);"
++		"  adcx %%rcx, %%r14;"
++		"  movq %%r14, 56(%1);"
+ 
+ 		/* Line up pointers */
+-		"  mov %0, %1;"
+-		"  mov %2, %0;"
++		"  mov %1, %0;"
++		"  mov %2, %1;"
+ 
+ 		/* Wrap the result back into the field */
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 32(%1), %%r8, %%r13;"
++		"  mulxq 32(%0), %%r8, %%r13;"
+ 		"  xor %%ecx, %%ecx;"
+-		"  adoxq 0(%1), %%r8;"
+-		"  mulxq 40(%1), %%r9, %%rbx;"
++		"  adoxq 0(%0), %%r8;"
++		"  mulxq 40(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 8(%1), %%r9;"
+-		"  mulxq 48(%1), %%r10, %%r13;"
++		"  adoxq 8(%0), %%r9;"
++		"  mulxq 48(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 16(%1), %%r10;"
+-		"  mulxq 56(%1), %%r11, %%rax;"
++		"  adoxq 16(%0), %%r10;"
++		"  mulxq 56(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 24(%1), %%r11;"
++		"  adoxq 24(%0), %%r11;"
+ 		"  adcx %%rcx, %%rax;"
+ 		"  adox %%rcx, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+@@ -581,40 +757,47 @@ static inline void fsqr(u64 *out, const u64 *f, u64 *tmp)
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+ 		"  adcx %%rcx, %%r9;"
+-		"  movq %%r9, 8(%0);"
++		"  movq %%r9, 8(%1);"
+ 		"  adcx %%rcx, %%r10;"
+-		"  movq %%r10, 16(%0);"
++		"  movq %%r10, 16(%1);"
+ 		"  adcx %%rcx, %%r11;"
+-		"  movq %%r11, 24(%0);"
++		"  movq %%r11, 24(%1);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 0(%0);"
+-	: "+&r" (tmp), "+&r" (f), "+&r" (out)
+-	:
+-	: "%rax", "%rcx", "%rdx", "%r8", "%r9", "%r10", "%r11", "%rbx", "%r13", "%r14", "%r15", "memory", "cc"
+-	);
++		"  movq %%r8, 0(%1);"
++		: "+&r"(f), "+&r"(tmp)
++		: "r"(out)
++		: "%rax", "%rbx", "%rcx", "%rdx", "%r8", "%r9", "%r10", "%r11",
++		  "%r13", "%r14", "%r15", "memory", "cc");
+ }
+ 
+ /* Computes two field squarings:
+- * out[0] <- f[0] * f[0]
+- * out[1] <- f[1] * f[1]
++ *   out[0] <- f[0] * f[0]
++ *   out[1] <- f[1] * f[1]
+  * Uses the 16-element buffer tmp for intermediate results */
+ static inline void fsqr2(u64 *out, const u64 *f, u64 *tmp)
+ {
+ 	asm volatile(
+ 		/* Step 1: Compute all partial products */
+-		"  movq 0(%1), %%rdx;"                                       /* f[0] */
+-		"  mulxq 8(%1), %%r8, %%r14;"      "  xor %%r15d, %%r15d;"   /* f[1]*f[0] */
+-		"  mulxq 16(%1), %%r9, %%r10;"     "  adcx %%r14, %%r9;"     /* f[2]*f[0] */
+-		"  mulxq 24(%1), %%rax, %%rcx;"    "  adcx %%rax, %%r10;"    /* f[3]*f[0] */
+-		"  movq 24(%1), %%rdx;"                                      /* f[3] */
+-		"  mulxq 8(%1), %%r11, %%rbx;"     "  adcx %%rcx, %%r11;"    /* f[1]*f[3] */
+-		"  mulxq 16(%1), %%rax, %%r13;"    "  adcx %%rax, %%rbx;"    /* f[2]*f[3] */
+-		"  movq 8(%1), %%rdx;"             "  adcx %%r15, %%r13;"    /* f1 */
+-		"  mulxq 16(%1), %%rax, %%rcx;"    "  mov $0, %%r14;"        /* f[2]*f[1] */
++		"  movq 0(%0), %%rdx;" /* f[0] */
++		"  mulxq 8(%0), %%r8, %%r14;"
++		"  xor %%r15d, %%r15d;" /* f[1]*f[0] */
++		"  mulxq 16(%0), %%r9, %%r10;"
++		"  adcx %%r14, %%r9;" /* f[2]*f[0] */
++		"  mulxq 24(%0), %%rax, %%rcx;"
++		"  adcx %%rax, %%r10;" /* f[3]*f[0] */
++		"  movq 24(%0), %%rdx;" /* f[3] */
++		"  mulxq 8(%0), %%r11, %%rbx;"
++		"  adcx %%rcx, %%r11;" /* f[1]*f[3] */
++		"  mulxq 16(%0), %%rax, %%r13;"
++		"  adcx %%rax, %%rbx;" /* f[2]*f[3] */
++		"  movq 8(%0), %%rdx;"
++		"  adcx %%r15, %%r13;" /* f1 */
++		"  mulxq 16(%0), %%rax, %%rcx;"
++		"  mov $0, %%r14;" /* f[2]*f[1] */
+ 
+ 		/* Step 2: Compute two parallel carry chains */
+ 		"  xor %%r15d, %%r15d;"
+@@ -632,29 +815,47 @@ static inline void fsqr2(u64 *out, const u64 *f, u64 *tmp)
+ 		"  adcx %%r14, %%r14;"
+ 
+ 		/* Step 3: Compute intermediate squares */
+-		"  movq 0(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[0]^2 */
+-		                           "  movq %%rax, 0(%0);"
+-		"  add %%rcx, %%r8;"       "  movq %%r8, 8(%0);"
+-		"  movq 8(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[1]^2 */
+-		"  adcx %%rax, %%r9;"      "  movq %%r9, 16(%0);"
+-		"  adcx %%rcx, %%r10;"     "  movq %%r10, 24(%0);"
+-		"  movq 16(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[2]^2 */
+-		"  adcx %%rax, %%r11;"     "  movq %%r11, 32(%0);"
+-		"  adcx %%rcx, %%rbx;"     "  movq %%rbx, 40(%0);"
+-		"  movq 24(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[3]^2 */
+-		"  adcx %%rax, %%r13;"     "  movq %%r13, 48(%0);"
+-		"  adcx %%rcx, %%r14;"     "  movq %%r14, 56(%0);"
++		"  movq 0(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[0]^2 */
++		"  movq %%rax, 0(%1);"
++		"  add %%rcx, %%r8;"
++		"  movq %%r8, 8(%1);"
++		"  movq 8(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[1]^2 */
++		"  adcx %%rax, %%r9;"
++		"  movq %%r9, 16(%1);"
++		"  adcx %%rcx, %%r10;"
++		"  movq %%r10, 24(%1);"
++		"  movq 16(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[2]^2 */
++		"  adcx %%rax, %%r11;"
++		"  movq %%r11, 32(%1);"
++		"  adcx %%rcx, %%rbx;"
++		"  movq %%rbx, 40(%1);"
++		"  movq 24(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[3]^2 */
++		"  adcx %%rax, %%r13;"
++		"  movq %%r13, 48(%1);"
++		"  adcx %%rcx, %%r14;"
++		"  movq %%r14, 56(%1);"
+ 
+ 		/* Step 1: Compute all partial products */
+-		"  movq 32(%1), %%rdx;"                                       /* f[0] */
+-		"  mulxq 40(%1), %%r8, %%r14;"     "  xor %%r15d, %%r15d;"   /* f[1]*f[0] */
+-		"  mulxq 48(%1), %%r9, %%r10;"     "  adcx %%r14, %%r9;"     /* f[2]*f[0] */
+-		"  mulxq 56(%1), %%rax, %%rcx;"    "  adcx %%rax, %%r10;"    /* f[3]*f[0] */
+-		"  movq 56(%1), %%rdx;"                                      /* f[3] */
+-		"  mulxq 40(%1), %%r11, %%rbx;"     "  adcx %%rcx, %%r11;"    /* f[1]*f[3] */
+-		"  mulxq 48(%1), %%rax, %%r13;"    "  adcx %%rax, %%rbx;"    /* f[2]*f[3] */
+-		"  movq 40(%1), %%rdx;"             "  adcx %%r15, %%r13;"    /* f1 */
+-		"  mulxq 48(%1), %%rax, %%rcx;"    "  mov $0, %%r14;"        /* f[2]*f[1] */
++		"  movq 32(%0), %%rdx;" /* f[0] */
++		"  mulxq 40(%0), %%r8, %%r14;"
++		"  xor %%r15d, %%r15d;" /* f[1]*f[0] */
++		"  mulxq 48(%0), %%r9, %%r10;"
++		"  adcx %%r14, %%r9;" /* f[2]*f[0] */
++		"  mulxq 56(%0), %%rax, %%rcx;"
++		"  adcx %%rax, %%r10;" /* f[3]*f[0] */
++		"  movq 56(%0), %%rdx;" /* f[3] */
++		"  mulxq 40(%0), %%r11, %%rbx;"
++		"  adcx %%rcx, %%r11;" /* f[1]*f[3] */
++		"  mulxq 48(%0), %%rax, %%r13;"
++		"  adcx %%rax, %%rbx;" /* f[2]*f[3] */
++		"  movq 40(%0), %%rdx;"
++		"  adcx %%r15, %%r13;" /* f1 */
++		"  mulxq 48(%0), %%rax, %%rcx;"
++		"  mov $0, %%r14;" /* f[2]*f[1] */
+ 
+ 		/* Step 2: Compute two parallel carry chains */
+ 		"  xor %%r15d, %%r15d;"
+@@ -672,37 +873,48 @@ static inline void fsqr2(u64 *out, const u64 *f, u64 *tmp)
+ 		"  adcx %%r14, %%r14;"
+ 
+ 		/* Step 3: Compute intermediate squares */
+-		"  movq 32(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[0]^2 */
+-		                           "  movq %%rax, 64(%0);"
+-		"  add %%rcx, %%r8;"       "  movq %%r8, 72(%0);"
+-		"  movq 40(%1), %%rdx;"     "  mulx %%rdx, %%rax, %%rcx;"    /* f[1]^2 */
+-		"  adcx %%rax, %%r9;"      "  movq %%r9, 80(%0);"
+-		"  adcx %%rcx, %%r10;"     "  movq %%r10, 88(%0);"
+-		"  movq 48(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[2]^2 */
+-		"  adcx %%rax, %%r11;"     "  movq %%r11, 96(%0);"
+-		"  adcx %%rcx, %%rbx;"     "  movq %%rbx, 104(%0);"
+-		"  movq 56(%1), %%rdx;"    "  mulx %%rdx, %%rax, %%rcx;"    /* f[3]^2 */
+-		"  adcx %%rax, %%r13;"     "  movq %%r13, 112(%0);"
+-		"  adcx %%rcx, %%r14;"     "  movq %%r14, 120(%0);"
++		"  movq 32(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[0]^2 */
++		"  movq %%rax, 64(%1);"
++		"  add %%rcx, %%r8;"
++		"  movq %%r8, 72(%1);"
++		"  movq 40(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[1]^2 */
++		"  adcx %%rax, %%r9;"
++		"  movq %%r9, 80(%1);"
++		"  adcx %%rcx, %%r10;"
++		"  movq %%r10, 88(%1);"
++		"  movq 48(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[2]^2 */
++		"  adcx %%rax, %%r11;"
++		"  movq %%r11, 96(%1);"
++		"  adcx %%rcx, %%rbx;"
++		"  movq %%rbx, 104(%1);"
++		"  movq 56(%0), %%rdx;"
++		"  mulx %%rdx, %%rax, %%rcx;" /* f[3]^2 */
++		"  adcx %%rax, %%r13;"
++		"  movq %%r13, 112(%1);"
++		"  adcx %%rcx, %%r14;"
++		"  movq %%r14, 120(%1);"
+ 
+ 		/* Line up pointers */
+-		"  mov %0, %1;"
+-		"  mov %2, %0;"
++		"  mov %1, %0;"
++		"  mov %2, %1;"
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 32(%1), %%r8, %%r13;"
++		"  mulxq 32(%0), %%r8, %%r13;"
+ 		"  xor %%ecx, %%ecx;"
+-		"  adoxq 0(%1), %%r8;"
+-		"  mulxq 40(%1), %%r9, %%rbx;"
++		"  adoxq 0(%0), %%r8;"
++		"  mulxq 40(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 8(%1), %%r9;"
+-		"  mulxq 48(%1), %%r10, %%r13;"
++		"  adoxq 8(%0), %%r9;"
++		"  mulxq 48(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 16(%1), %%r10;"
+-		"  mulxq 56(%1), %%r11, %%rax;"
++		"  adoxq 16(%0), %%r10;"
++		"  mulxq 56(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 24(%1), %%r11;"
++		"  adoxq 24(%0), %%r11;"
+ 		"  adcx %%rcx, %%rax;"
+ 		"  adox %%rcx, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+@@ -710,32 +922,32 @@ static inline void fsqr2(u64 *out, const u64 *f, u64 *tmp)
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+ 		"  adcx %%rcx, %%r9;"
+-		"  movq %%r9, 8(%0);"
++		"  movq %%r9, 8(%1);"
+ 		"  adcx %%rcx, %%r10;"
+-		"  movq %%r10, 16(%0);"
++		"  movq %%r10, 16(%1);"
+ 		"  adcx %%rcx, %%r11;"
+-		"  movq %%r11, 24(%0);"
++		"  movq %%r11, 24(%1);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 0(%0);"
++		"  movq %%r8, 0(%1);"
+ 
+ 		/* Step 1: Compute dst + carry == tmp_hi * 38 + tmp_lo */
+ 		"  mov $38, %%rdx;"
+-		"  mulxq 96(%1), %%r8, %%r13;"
++		"  mulxq 96(%0), %%r8, %%r13;"
+ 		"  xor %%ecx, %%ecx;"
+-		"  adoxq 64(%1), %%r8;"
+-		"  mulxq 104(%1), %%r9, %%rbx;"
++		"  adoxq 64(%0), %%r8;"
++		"  mulxq 104(%0), %%r9, %%rbx;"
+ 		"  adcx %%r13, %%r9;"
+-		"  adoxq 72(%1), %%r9;"
+-		"  mulxq 112(%1), %%r10, %%r13;"
++		"  adoxq 72(%0), %%r9;"
++		"  mulxq 112(%0), %%r10, %%r13;"
+ 		"  adcx %%rbx, %%r10;"
+-		"  adoxq 80(%1), %%r10;"
+-		"  mulxq 120(%1), %%r11, %%rax;"
++		"  adoxq 80(%0), %%r10;"
++		"  mulxq 120(%0), %%r11, %%rax;"
+ 		"  adcx %%r13, %%r11;"
+-		"  adoxq 88(%1), %%r11;"
++		"  adoxq 88(%0), %%r11;"
+ 		"  adcx %%rcx, %%rax;"
+ 		"  adox %%rcx, %%rax;"
+ 		"  imul %%rdx, %%rax;"
+@@ -743,21 +955,21 @@ static inline void fsqr2(u64 *out, const u64 *f, u64 *tmp)
+ 		/* Step 2: Fold the carry back into dst */
+ 		"  add %%rax, %%r8;"
+ 		"  adcx %%rcx, %%r9;"
+-		"  movq %%r9, 40(%0);"
++		"  movq %%r9, 40(%1);"
+ 		"  adcx %%rcx, %%r10;"
+-		"  movq %%r10, 48(%0);"
++		"  movq %%r10, 48(%1);"
+ 		"  adcx %%rcx, %%r11;"
+-		"  movq %%r11, 56(%0);"
++		"  movq %%r11, 56(%1);"
+ 
+ 		/* Step 3: Fold the carry bit back in; guaranteed not to carry at this point */
+ 		"  mov $0, %%rax;"
+ 		"  cmovc %%rdx, %%rax;"
+ 		"  add %%rax, %%r8;"
+-		"  movq %%r8, 32(%0);"
+-	: "+&r" (tmp), "+&r" (f), "+&r" (out)
+-	:
+-	: "%rax", "%rcx", "%rdx", "%r8", "%r9", "%r10", "%r11", "%rbx", "%r13", "%r14", "%r15", "memory", "cc"
+-	);
++		"  movq %%r8, 32(%1);"
++		: "+&r"(f), "+&r"(tmp)
++		: "r"(out)
++		: "%rax", "%rbx", "%rcx", "%rdx", "%r8", "%r9", "%r10", "%r11",
++		  "%r13", "%r14", "%r15", "memory", "cc");
+ }
+ 
+ static void point_add_and_double(u64 *q, u64 *p01_tmp1, u64 *tmp2)
 -- 
 2.18.4
 
