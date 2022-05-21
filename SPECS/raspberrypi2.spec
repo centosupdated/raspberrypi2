@@ -1,4 +1,4 @@
-%global commit_firmware_long 4fe2e4af02058f88f991469349a335a25a2c719d
+%global commit_firmware_long b22546ac06cf2e88f10873d2158069fa65ed86a3
 %global commit_linux_long ec0dcf3064b8ba99f226438214407fcea9870f76
 
 ExclusiveArch: aarch64 armv7hl
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.4
-%define kfullversion %{kversion}.189
+%define kfullversion %{kversion}.195
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -46,7 +46,7 @@ Source1:        https://github.com/raspberrypi/firmware/archive/%{commit_firmwar
 Source2:        https://cdn.kernel.org/pub/linux/kernel/v5.x/patch-%{kfullversion}.xz
 Source3:        rpi-5.4.x.patch
 
-BuildRequires: kmod, patch, bash, sh-utils, tar
+BuildRequires: kmod, patch, bash, coreutils, tar
 BuildRequires: bzip2, xz, findutils, gzip, m4, perl, perl-Carp, make, diffutils, gawk
 BuildRequires: gcc, binutils, redhat-rpm-config, hmaccalc, git
 BuildRequires: net-tools, hostname, bc
@@ -285,6 +285,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat May 21 2022 Pablo Greco <pgreco@centosproject.org> - 5.14.195
+- Update to version v5.4.195
+
 * Sun Apr 17 2022 Pablo Greco <pgreco@centosproject.org> - 5.14.189
 - Update to version v5.4.189
 

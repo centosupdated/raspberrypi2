@@ -493,7 +493,7 @@ Acked-by: Stephen Warren <swarren@wwwdotorg.org>
  2 files changed, 47 insertions(+), 5 deletions(-)
 
 diff --git a/arch/arm/mach-bcm/Kconfig b/arch/arm/mach-bcm/Kconfig
-index 5e5f1fabc3d4..1feec0635758 100644
+index 634d1bc3c011..47dc775813b6 100644
 --- a/arch/arm/mach-bcm/Kconfig
 +++ b/arch/arm/mach-bcm/Kconfig
 @@ -165,6 +165,7 @@ config ARCH_BCM2835
@@ -1855,7 +1855,7 @@ Signed-off-by: Eric Anholt <eric@anholt.net>
  1 file changed, 2 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 5038611563df..2c312cc5ce7f 100644
+index f08ce248af2a..e5c25efa7339 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
 @@ -8521,8 +8521,6 @@ int alloc_contig_range(unsigned long start, unsigned long end,
@@ -2357,7 +2357,7 @@ board_bcm2835: Remove coherent dma pool increase - API has gone
  4 files changed, 35 insertions(+), 6 deletions(-)
 
 diff --git a/arch/arm/mach-bcm/Kconfig b/arch/arm/mach-bcm/Kconfig
-index 1feec0635758..34fb06d1b477 100644
+index 47dc775813b6..db3104f839b0 100644
 --- a/arch/arm/mach-bcm/Kconfig
 +++ b/arch/arm/mach-bcm/Kconfig
 @@ -169,6 +169,7 @@ config ARCH_BCM2835
@@ -107779,7 +107779,7 @@ index c9450982a155..296c2985ac17 100644
  static unsigned long noinline
  __clear_user_memset(void __user *addr, unsigned long n)
 diff --git a/arch/arm/mach-bcm/Kconfig b/arch/arm/mach-bcm/Kconfig
-index 34fb06d1b477..5742092f8c09 100644
+index db3104f839b0..2bbb6cb99fa7 100644
 --- a/arch/arm/mach-bcm/Kconfig
 +++ b/arch/arm/mach-bcm/Kconfig
 @@ -188,6 +188,13 @@ config ARCH_BCM_53573
@@ -293116,7 +293116,7 @@ index dec25e415619..5c2a03d629e4 100644
  MODULE_PARM_DESC(roamoff, "Do not use internal roaming engine");
  
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index ef5521b9b357..0c9f5b5791e9 100644
+index ddc999670484..16863a755409 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
 @@ -604,6 +604,7 @@ BRCMF_FW_DEF(4329, "brcmfmac4329-sdio");
@@ -303963,7 +303963,7 @@ index 000000000000..9182ab633993
 +the commands to the board over I2C on the ID_EEPROM pins. The driver exposes
 +the fan to the user space through the hwmon sysfs interface.
 diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 049563d503b6..cd30de3e7455 100644
+index 4ea742ada36d..98a5206052d3 100644
 --- a/drivers/hwmon/Kconfig
 +++ b/drivers/hwmon/Kconfig
 @@ -1347,6 +1347,17 @@ config SENSORS_RASPBERRYPI_HWMON
@@ -323612,10 +323612,10 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 2affdddc12bf..9dcc3f28b808 100644
+index e03e2bfcc6a1..0078a6c877fe 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2150,7 +2150,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
+@@ -2157,7 +2157,7 @@ static void bcmgenet_init_tx_ring(struct bcmgenet_priv *priv,
  
  	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_PROD_INDEX);
  	bcmgenet_tdma_ring_writel(priv, index, 0, TDMA_CONS_INDEX);
@@ -323624,7 +323624,7 @@ index 2affdddc12bf..9dcc3f28b808 100644
  	/* Disable rate control for now */
  	bcmgenet_tdma_ring_writel(priv, index, flow_period_val,
  				  TDMA_FLOW_PERIOD);
-@@ -3576,9 +3576,12 @@ static int bcmgenet_probe(struct platform_device *pdev)
+@@ -3583,9 +3583,12 @@ static int bcmgenet_probe(struct platform_device *pdev)
  	netif_set_real_num_rx_queues(priv->dev, priv->hw_params->rx_queues + 1);
  
  	/* Set default coalescing parameters */
@@ -324066,7 +324066,7 @@ Subject: [PATCH 0229/1219] config: Permit LPAE and PCIE_BRCMSTB on BCM2835
  2 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/arch/arm/mach-bcm/Kconfig b/arch/arm/mach-bcm/Kconfig
-index 5742092f8c09..e25dfc949446 100644
+index 2bbb6cb99fa7..0bcd74aa2c47 100644
 --- a/arch/arm/mach-bcm/Kconfig
 +++ b/arch/arm/mach-bcm/Kconfig
 @@ -161,6 +161,7 @@ config ARCH_BCM2835
@@ -324375,10 +324375,10 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  1 file changed, 98 insertions(+)
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 476dc6abd5a2..ef98af59abc0 100644
+index 2f59d447411b..c36be1a811ff 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1471,6 +1471,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+@@ -1482,6 +1482,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
  	return ret;
  }
  
@@ -324482,7 +324482,7 @@ index 476dc6abd5a2..ef98af59abc0 100644
  /*
   * non-error returns are a promise to giveback() the urb later
   * we drop ownership so next owner (or urb unlink) can get it
-@@ -5373,6 +5470,7 @@ static const struct hc_driver xhci_hc_driver = {
+@@ -5384,6 +5481,7 @@ static const struct hc_driver xhci_hc_driver = {
  	.endpoint_reset =	xhci_endpoint_reset,
  	.check_bandwidth =	xhci_check_bandwidth,
  	.reset_bandwidth =	xhci_reset_bandwidth,
@@ -328509,7 +328509,7 @@ Signed-off-by: Chris G Miller <chris@creative-electronics.net>
  1 file changed, 24 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
-index c78fa8144776..3448b314d361 100644
+index 0983949cc8c9..a27a5b34ea93 100644
 --- a/drivers/gpu/drm/vc4/vc4_dsi.c
 +++ b/drivers/gpu/drm/vc4/vc4_dsi.c
 @@ -1485,9 +1485,11 @@ static int vc4_dsi_bind(struct device *dev, struct device *master, void *data)
@@ -328888,7 +328888,7 @@ index 1ec18cf0d01b..1684556264bb 100644
  	if (pdev->vendor == PCI_VENDOR_ID_ASMEDIA &&
  		pdev->device == PCI_DEVICE_ID_ASMEDIA_1042_XHCI)
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 7fa27b403756..a9cea99de167 100644
+index 6cedae902adf..bc761428f4b5 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
 @@ -563,7 +563,10 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
@@ -334227,7 +334227,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 8 insertions(+)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 9dcc3f28b808..5eb43eac8296 100644
+index 0078a6c877fe..74b03251bb01 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 @@ -71,6 +71,9 @@
@@ -334240,7 +334240,7 @@ index 9dcc3f28b808..5eb43eac8296 100644
  
  static inline void bcmgenet_writel(u32 value, void __iomem *offset)
  {
-@@ -1996,6 +1999,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
+@@ -2003,6 +2006,11 @@ static void reset_umac(struct bcmgenet_priv *priv)
  	bcmgenet_rbuf_ctrl_set(priv, 0);
  	udelay(10);
  
@@ -337041,7 +337041,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 3 insertions(+)
 
 diff --git a/Makefile b/Makefile
-index cbb71900d3dc..62fbd19be1f4 100644
+index 4297d0107bd6..5757ace9b350 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1269,6 +1269,9 @@ ifneq ($(dtstree),)
@@ -337071,10 +337071,10 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 0a093a675b63..d2b462835469 100644
+index f04cfc2e9e01..862c00acc966 100644
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
-@@ -398,7 +398,7 @@ int dma_direct_supported(struct device *dev, u64 mask)
+@@ -399,7 +399,7 @@ int dma_direct_supported(struct device *dev, u64 mask)
  	if (IS_ENABLED(CONFIG_ZONE_DMA))
  		min_mask = DMA_BIT_MASK(ARCH_ZONE_DMA_BITS);
  	else
@@ -339776,10 +339776,10 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 5eb43eac8296..002abe07d36b 100644
+index 74b03251bb01..b507b679f365 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -3474,7 +3474,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
+@@ -3481,7 +3481,7 @@ static int bcmgenet_probe(struct platform_device *pdev)
  	priv = netdev_priv(dev);
  	priv->irq0 = platform_get_irq(pdev, 0);
  	priv->irq1 = platform_get_irq(pdev, 1);
@@ -344296,7 +344296,7 @@ Signed-off-by: Stefan Wahren <wahrenst@gmx.net>
  3 files changed, 20 insertions(+), 6 deletions(-)
 
 diff --git a/arch/arm/mach-bcm/Kconfig b/arch/arm/mach-bcm/Kconfig
-index e25dfc949446..6ff7c5694bd9 100644
+index 0bcd74aa2c47..f7a614aea129 100644
 --- a/arch/arm/mach-bcm/Kconfig
 +++ b/arch/arm/mach-bcm/Kconfig
 @@ -161,7 +161,7 @@ config ARCH_BCM2835
@@ -363436,7 +363436,7 @@ Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
  1 file changed, 26 insertions(+), 19 deletions(-)
 
 diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index e4f9df955040..bf28ffee1cfd 100644
+index b138ddad619e..daa8c45d46a2 100644
 --- a/include/linux/mmzone.h
 +++ b/include/linux/mmzone.h
 @@ -358,33 +358,40 @@ struct per_cpu_nodestat {
@@ -363615,10 +363615,10 @@ index 09edbfed7369..66d46b39af02 100644
  	if (IS_ENABLED(CONFIG_ZONE_DMA32))
  		arm64_dma32_phys_limit = max_zone_phys(32);
 diff --git a/arch/powerpc/include/asm/page.h b/arch/powerpc/include/asm/page.h
-index 6ba5adb96a3b..d568ce08e3b2 100644
+index 0d8f9246ce15..5bdd0632ada3 100644
 --- a/arch/powerpc/include/asm/page.h
 +++ b/arch/powerpc/include/asm/page.h
-@@ -334,13 +334,4 @@ struct vm_area_struct;
+@@ -338,13 +338,4 @@ struct vm_area_struct;
  #endif /* __ASSEMBLY__ */
  #include <asm/slice.h>
  
@@ -363718,7 +363718,7 @@ index adf993a3bd58..d03af3605460 100644
  #include <asm/dma-direct.h>
  #else
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index d2b462835469..947823f1ccdf 100644
+index 862c00acc966..6ac918a026c3 100644
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
 @@ -16,12 +16,11 @@
@@ -363747,7 +363747,7 @@ index d2b462835469..947823f1ccdf 100644
  		return GFP_DMA;
  	if (*phys_mask <= DMA_BIT_MASK(32))
  		return GFP_DMA32;
-@@ -396,7 +395,7 @@ int dma_direct_supported(struct device *dev, u64 mask)
+@@ -397,7 +396,7 @@ int dma_direct_supported(struct device *dev, u64 mask)
  	u64 min_mask;
  
  	if (IS_ENABLED(CONFIG_ZONE_DMA))
@@ -364187,10 +364187,10 @@ index fbcb211cceb4..d421555fc786 100644
  		return ret;
  
 diff --git a/drivers/pci/controller/pci-aardvark.c b/drivers/pci/controller/pci-aardvark.c
-index 721d2652319c..f53df9996a3e 100644
+index 7219ca39aa90..538ebbdfd6f2 100644
 --- a/drivers/pci/controller/pci-aardvark.c
 +++ b/drivers/pci/controller/pci-aardvark.c
-@@ -1523,7 +1523,8 @@ static int advk_pcie_probe(struct platform_device *pdev)
+@@ -1521,7 +1521,8 @@ static int advk_pcie_probe(struct platform_device *pdev)
  		return ret;
  	}
  
@@ -364852,10 +364852,10 @@ index f812ea2459f1..46370d9a2cf6 100644
  		return false;
  
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 947823f1ccdf..803bb857aa1b 100644
+index 6ac918a026c3..7d046f0a64d2 100644
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
-@@ -326,7 +326,7 @@ static inline bool dma_direct_possible(struct device *dev, dma_addr_t dma_addr,
+@@ -327,7 +327,7 @@ static inline bool dma_direct_possible(struct device *dev, dma_addr_t dma_addr,
  		size_t size)
  {
  	return swiotlb_force != SWIOTLB_FORCE &&
@@ -364864,7 +364864,7 @@ index 947823f1ccdf..803bb857aa1b 100644
  }
  
  dma_addr_t dma_direct_map_page(struct device *dev, struct page *page,
-@@ -375,7 +375,7 @@ dma_addr_t dma_direct_map_resource(struct device *dev, phys_addr_t paddr,
+@@ -376,7 +376,7 @@ dma_addr_t dma_direct_map_resource(struct device *dev, phys_addr_t paddr,
  {
  	dma_addr_t dma_addr = paddr;
  
@@ -365197,7 +365197,7 @@ index da90f20e11c1..b30498296713 100644
  }
  
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 803bb857aa1b..085a0db545c7 100644
+index 7d046f0a64d2..7fcca3690ea0 100644
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
 @@ -26,10 +26,10 @@ static void report_addr(struct device *dev, dma_addr_t dma_addr, size_t size)
@@ -369514,7 +369514,7 @@ Signed-off-by: Nataliya Korovkina <malus.brandywine@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
-index 62fbd19be1f4..d35b93c7a9f3 100644
+index 5757ace9b350..5a1da06f47ef 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1269,7 +1269,7 @@ ifneq ($(dtstree),)
@@ -424637,7 +424637,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 0c9f5b5791e9..bc858aaaddf9 100644
+index 16863a755409..9b3596777497 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
 @@ -611,6 +611,7 @@ BRCMF_FW_DEF(4339, "brcmfmac4339-sdio");
@@ -460970,10 +460970,10 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
  1 file changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-index 002abe07d36b..480e7c25e1bc 100644
+index b507b679f365..5f534ab8bb10 100644
 --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
 +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-@@ -2790,7 +2790,7 @@ static void bcmgenet_set_hw_addr(struct bcmgenet_priv *priv,
+@@ -2797,7 +2797,7 @@ static void bcmgenet_set_hw_addr(struct bcmgenet_priv *priv,
  }
  
  /* Returns a reusable dma control register value */
@@ -460982,7 +460982,7 @@ index 002abe07d36b..480e7c25e1bc 100644
  {
  	unsigned int i;
  	u32 reg;
-@@ -2815,6 +2815,14 @@ static u32 bcmgenet_dma_disable(struct bcmgenet_priv *priv)
+@@ -2822,6 +2822,14 @@ static u32 bcmgenet_dma_disable(struct bcmgenet_priv *priv)
  	udelay(10);
  	bcmgenet_umac_writel(priv, 0, UMAC_TX_FLUSH);
  
@@ -460997,7 +460997,7 @@ index 002abe07d36b..480e7c25e1bc 100644
  	return dma_ctrl;
  }
  
-@@ -2910,8 +2918,14 @@ static int bcmgenet_open(struct net_device *dev)
+@@ -2917,8 +2925,14 @@ static int bcmgenet_open(struct net_device *dev)
  
  	bcmgenet_set_hw_addr(priv, dev->dev_addr);
  
@@ -461014,7 +461014,7 @@ index 002abe07d36b..480e7c25e1bc 100644
  
  	/* Reinitialize TDMA and RDMA and SW housekeeping */
  	ret = bcmgenet_init_dma(priv);
-@@ -3666,7 +3680,7 @@ static int bcmgenet_resume(struct device *d)
+@@ -3673,7 +3687,7 @@ static int bcmgenet_resume(struct device *d)
  		bcmgenet_power_up(priv, GENET_POWER_WOL_MAGIC);
  
  	/* Disable RX/TX DMA and flush TX queues */
@@ -480959,7 +480959,7 @@ index 1684556264bb..ab3666047dc4 100644
  
  	if (pdev->vendor == PCI_VENDOR_ID_ASMEDIA &&
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index a9cea99de167..1cc4c667a0c9 100644
+index bc761428f4b5..a52d4469da0c 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
 @@ -660,6 +660,16 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
