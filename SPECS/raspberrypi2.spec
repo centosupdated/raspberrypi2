@@ -1,4 +1,4 @@
-%global commit_firmware_long a4040b2554f459347480f17358ce76990b2d0a41
+%global commit_firmware_long fb956866207031fcd83af4ece2b636d81be4482a
 %global commit_linux_long 427c6bd8835e197693e9b4aedbe45c2c3c84cdce
 
 ExclusiveArch: aarch64 armv7hl
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.10
-%define kfullversion %{kversion}.123
+%define kfullversion %{kversion}.131
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -292,6 +292,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat Jul 16 2022 Pablo Greco <pgreco@centosproject.org> - 5.10.131
+- Update to version v5.10.131
+
 * Sun Jun 19 2022 Pablo Greco <pgreco@centosproject.org> - 5.10.123
 - Update to version v5.10.123
 
