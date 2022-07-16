@@ -2369,7 +2369,7 @@ index 47dc775813b6..db3104f839b0 100644
  	  This enables support for the Broadcom BCM2835 and BCM2836 SoCs.
  	  This SoC is used in the Raspberry Pi and Roku 2 devices.
 diff --git a/arch/arm/mm/proc-v6.S b/arch/arm/mm/proc-v6.S
-index c1c85eb3484f..2758125bf299 100644
+index 1dd0d5ca27da..b239c4a78726 100644
 --- a/arch/arm/mm/proc-v6.S
 +++ b/arch/arm/mm/proc-v6.S
 @@ -70,10 +70,19 @@ ENDPROC(cpu_v6_reset)
@@ -68853,10 +68853,10 @@ index a6d0ca46f28b..8234207b1914 100644
  
  static int bcm2708_fb_register(struct bcm2708_fb *fb)
 diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index 03b1bf994cc9..08102c68dc90 100644
+index 23ce47655c93..d0a3b09053f3 100644
 --- a/drivers/video/fbdev/core/fbmem.c
 +++ b/drivers/video/fbdev/core/fbmem.c
-@@ -1080,6 +1080,30 @@ fb_blank(struct fb_info *info, int blank)
+@@ -1090,6 +1090,30 @@ fb_blank(struct fb_info *info, int blank)
  }
  EXPORT_SYMBOL(fb_blank);
  
@@ -68887,7 +68887,7 @@ index 03b1bf994cc9..08102c68dc90 100644
  static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
  			unsigned long arg)
  {
-@@ -1088,6 +1112,7 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
+@@ -1098,6 +1122,7 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
  	struct fb_fix_screeninfo fix;
  	struct fb_cmap cmap_from;
  	struct fb_cmap_user cmap;
@@ -68895,7 +68895,7 @@ index 03b1bf994cc9..08102c68dc90 100644
  	void __user *argp = (void __user *)arg;
  	long ret = 0;
  
-@@ -1163,6 +1188,15 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
+@@ -1175,6 +1200,15 @@ static long do_fb_ioctl(struct fb_info *info, unsigned int cmd,
  		unlock_fb_info(info);
  		console_unlock();
  		break;
@@ -68911,7 +68911,7 @@ index 03b1bf994cc9..08102c68dc90 100644
  	default:
  		lock_fb_info(info);
  		fb = info->fbops;
-@@ -1308,6 +1342,7 @@ static long fb_compat_ioctl(struct file *file, unsigned int cmd,
+@@ -1320,6 +1354,7 @@ static long fb_compat_ioctl(struct file *file, unsigned int cmd,
  	case FBIOPAN_DISPLAY:
  	case FBIOGET_CON2FBMAP:
  	case FBIOPUT_CON2FBMAP:
@@ -75028,7 +75028,7 @@ Signed-off-by: Hui Wang <hui.wang@canonical.com>
  create mode 100644 include/linux/broadcom/vmcs_sm_ioctl.h
 
 diff --git a/drivers/char/Kconfig b/drivers/char/Kconfig
-index df0fc997dc3e..55f6a70b61cd 100644
+index 85e97550a9a6..595c56c778de 100644
 --- a/drivers/char/Kconfig
 +++ b/drivers/char/Kconfig
 @@ -5,6 +5,8 @@
@@ -308759,7 +308759,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.org>
  1 file changed, 7 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 1407008df749..b7685777a806 100644
+index f45d6548a4aa..8ab15df83285 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3198,6 +3198,13 @@ N:	bcm2711
@@ -324375,10 +324375,10 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  1 file changed, 98 insertions(+)
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 2f59d447411b..c36be1a811ff 100644
+index 9fe35bb67731..f1aa600f0ace 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1482,6 +1482,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+@@ -1493,6 +1493,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
  	return ret;
  }
  
@@ -324482,7 +324482,7 @@ index 2f59d447411b..c36be1a811ff 100644
  /*
   * non-error returns are a promise to giveback() the urb later
   * we drop ownership so next owner (or urb unlink) can get it
-@@ -5384,6 +5481,7 @@ static const struct hc_driver xhci_hc_driver = {
+@@ -5395,6 +5492,7 @@ static const struct hc_driver xhci_hc_driver = {
  	.endpoint_reset =	xhci_endpoint_reset,
  	.check_bandwidth =	xhci_check_bandwidth,
  	.reset_bandwidth =	xhci_reset_bandwidth,
@@ -328933,7 +328933,7 @@ index 6cedae902adf..bc761428f4b5 100644
  
  	/*
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 4b05d767e08f..bb426260cb45 100644
+index a9031f494984..5c6f90cdcf09 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
 @@ -1880,6 +1880,7 @@ struct xhci_hcd {
@@ -334306,7 +334306,7 @@ index ef23a69c6553..0f27303debaf 100644
  			"// Write ERST size = %i to ir_set 0 (some bits preserved)",
  			val);
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index bb426260cb45..59752dfeea7c 100644
+index 5c6f90cdcf09..bc8cb6b4f549 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
 @@ -1656,8 +1656,8 @@ struct urb_priv {
@@ -337041,7 +337041,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 3 insertions(+)
 
 diff --git a/Makefile b/Makefile
-index a8d2f2a1c052..f515d02a71be 100644
+index 755123455105..910ff1b0a637 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1269,6 +1269,9 @@ ifneq ($(dtstree),)
@@ -363633,7 +363633,7 @@ index d92353a96f81..de4ca84704db 100644
 -
  #endif /* _ASM_POWERPC_PAGE_H */
 diff --git a/arch/powerpc/mm/mem.c b/arch/powerpc/mm/mem.c
-index c48705c726ac..be4e6141f25b 100644
+index d427f70556ea..235235d53650 100644
 --- a/arch/powerpc/mm/mem.c
 +++ b/arch/powerpc/mm/mem.c
 @@ -31,6 +31,7 @@
@@ -363644,7 +363644,7 @@ index c48705c726ac..be4e6141f25b 100644
  
  #include <asm/pgalloc.h>
  #include <asm/prom.h>
-@@ -223,10 +224,10 @@ static int __init mark_nonram_nosave(void)
+@@ -224,10 +225,10 @@ static int __init mark_nonram_nosave(void)
   * everything else. GFP_DMA32 page allocations automatically fall back to
   * ZONE_DMA.
   *
@@ -363659,7 +363659,7 @@ index c48705c726ac..be4e6141f25b 100644
   */
  static unsigned long max_zone_pfns[MAX_NR_ZONES];
  
-@@ -259,9 +260,18 @@ void __init paging_init(void)
+@@ -260,9 +261,18 @@ void __init paging_init(void)
  	printk(KERN_DEBUG "Memory hole size: %ldMB\n",
  	       (long int)((top_of_ram - total_ram) >> 20));
  
@@ -368062,10 +368062,10 @@ index 000000000000..32d6b693274f
 +
 +...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b7685777a806..d99bdf934705 100644
+index 8ab15df83285..d3558854306b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -15143,6 +15143,14 @@ S:	Maintained
+@@ -15144,6 +15144,14 @@ S:	Maintained
  F:	drivers/media/i2c/imx214.c
  F:	Documentation/devicetree/bindings/media/i2c/sony,imx214.txt
  
@@ -369514,7 +369514,7 @@ Signed-off-by: Nataliya Korovkina <malus.brandywine@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
-index f515d02a71be..c951b4a95a99 100644
+index 910ff1b0a637..e482a7cc48c4 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1269,7 +1269,7 @@ ifneq ($(dtstree),)
@@ -377836,7 +377836,7 @@ index 000000000000..ce6b81a10303
 +
 +...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index d99bdf934705..9a76a6de3e98 100644
+index d3558854306b..a624c2a2e1e7 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3198,6 +3198,13 @@ N:	bcm2711
@@ -383311,7 +383311,7 @@ index 0380609b177a..000000000000
 -};
 -
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 9a76a6de3e98..faa83d7e339f 100644
+index a624c2a2e1e7..d834f4fdd7fd 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3349,7 +3349,7 @@ L:	linux-i2c@vger.kernel.org
@@ -386176,7 +386176,7 @@ index 000000000000..d900cc57b4ec
 +
 +...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index faa83d7e339f..b1b23c692186 100644
+index d834f4fdd7fd..afc2428a0a88 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -5574,7 +5574,7 @@ T:	git git://github.com/anholt/linux
@@ -400506,7 +400506,7 @@ Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
  create mode 100644 drivers/media/platform/bcm2835/vc4-regs-unicam.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b1b23c692186..ac0d4c2eeedf 100644
+index afc2428a0a88..b6bb8f0e44db 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3206,7 +3206,7 @@ F:	Documentation/devicetree/bindings/media/rpivid_hevc.jaml
@@ -409988,7 +409988,7 @@ Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
  create mode 100644 drivers/staging/vc04_services/bcm2835-isp/bcm2835_isp_fmts.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ac0d4c2eeedf..4745f2252127 100644
+index b6bb8f0e44db..f816a2ad3096 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3212,6 +3212,15 @@ S:	Maintained
@@ -417296,10 +417296,10 @@ Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
  create mode 100644 drivers/media/i2c/imx477.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 4745f2252127..158c0a7f73c2 100644
+index f816a2ad3096..ba31ff549185 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -15196,6 +15196,14 @@ T:	git git://linuxtv.org/media_tree.git
+@@ -15197,6 +15197,14 @@ T:	git git://linuxtv.org/media_tree.git
  S:	Maintained
  F:	drivers/media/i2c/imx355.c
  
@@ -419848,10 +419848,10 @@ Link: https://patchwork.freedesktop.org/patch/msgid/20191126142516.630200-1-maar
  1 file changed, 16 deletions(-)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index e553c6a937f6..a5fcc3ebe0f4 100644
+index c6e9b7bd7618..9702a50d0d07 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
-@@ -93,26 +93,10 @@ static void release_udmabuf(struct dma_buf *buf)
+@@ -96,26 +96,10 @@ static void release_udmabuf(struct dma_buf *buf)
  	kfree(ubuf);
  }
  
@@ -419900,10 +419900,10 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
  1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index a5fcc3ebe0f4..f33ed1f6f964 100644
+index 9702a50d0d07..5afd913d0360 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
-@@ -94,10 +94,11 @@ static void release_udmabuf(struct dma_buf *buf)
+@@ -97,10 +97,11 @@ static void release_udmabuf(struct dma_buf *buf)
  }
  
  static const struct dma_buf_ops udmabuf_ops = {
@@ -419943,7 +419943,7 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
  1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index f33ed1f6f964..39597e5240d7 100644
+index 5afd913d0360..648646285171 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
 @@ -18,6 +18,7 @@ static const size_t size_limit_mb = 64; /* total dmabuf size, in megabytes  */
@@ -419954,7 +419954,7 @@ index f33ed1f6f964..39597e5240d7 100644
  };
  
  static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
-@@ -104,8 +105,9 @@ static const struct dma_buf_ops udmabuf_ops = {
+@@ -107,8 +108,9 @@ static const struct dma_buf_ops udmabuf_ops = {
  #define SEALS_WANTED (F_SEAL_SHRINK)
  #define SEALS_DENIED (F_SEAL_WRITE)
  
@@ -419966,7 +419966,7 @@ index f33ed1f6f964..39597e5240d7 100644
  {
  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
  	struct file *memfd = NULL;
-@@ -176,6 +178,7 @@ static long udmabuf_create(const struct udmabuf_create_list *head,
+@@ -179,6 +181,7 @@ static long udmabuf_create(const struct udmabuf_create_list *head,
  	exp_info.priv = ubuf;
  	exp_info.flags = O_RDWR;
  
@@ -419974,7 +419974,7 @@ index f33ed1f6f964..39597e5240d7 100644
  	buf = dma_buf_export(&exp_info);
  	if (IS_ERR(buf)) {
  		ret = PTR_ERR(buf);
-@@ -213,7 +216,7 @@ static long udmabuf_ioctl_create(struct file *filp, unsigned long arg)
+@@ -216,7 +219,7 @@ static long udmabuf_ioctl_create(struct file *filp, unsigned long arg)
  	list.offset = create.offset;
  	list.size   = create.size;
  
@@ -419983,7 +419983,7 @@ index f33ed1f6f964..39597e5240d7 100644
  }
  
  static long udmabuf_ioctl_create_list(struct file *filp, unsigned long arg)
-@@ -232,7 +235,7 @@ static long udmabuf_ioctl_create_list(struct file *filp, unsigned long arg)
+@@ -235,7 +238,7 @@ static long udmabuf_ioctl_create_list(struct file *filp, unsigned long arg)
  	if (IS_ERR(list))
  		return PTR_ERR(list);
  
@@ -420014,10 +420014,10 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
  1 file changed, 19 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 39597e5240d7..222beb157a54 100644
+index 648646285171..735e6a116241 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
-@@ -47,10 +47,10 @@ static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+@@ -50,10 +50,10 @@ static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
  	return 0;
  }
  
@@ -420031,7 +420031,7 @@ index 39597e5240d7..222beb157a54 100644
  	struct sg_table *sg;
  	int ret;
  
-@@ -62,7 +62,7 @@ static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
+@@ -65,7 +65,7 @@ static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
  					GFP_KERNEL);
  	if (ret < 0)
  		goto err;
@@ -420040,7 +420040,7 @@ index 39597e5240d7..222beb157a54 100644
  		ret = -EINVAL;
  		goto err;
  	}
-@@ -74,13 +74,25 @@ static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
+@@ -77,13 +77,25 @@ static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
  	return ERR_PTR(ret);
  }
  
@@ -420095,7 +420095,7 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
  1 file changed, 39 insertions(+)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 222beb157a54..f0d493f2c5d1 100644
+index 735e6a116241..10a7f650fa2d 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
 @@ -18,6 +18,7 @@ static const size_t size_limit_mb = 64; /* total dmabuf size, in megabytes  */
@@ -420106,7 +420106,7 @@ index 222beb157a54..f0d493f2c5d1 100644
  	struct miscdevice *device;
  };
  
-@@ -98,20 +99,58 @@ static void unmap_udmabuf(struct dma_buf_attachment *at,
+@@ -101,20 +102,58 @@ static void unmap_udmabuf(struct dma_buf_attachment *at,
  static void release_udmabuf(struct dma_buf *buf)
  {
  	struct udmabuf *ubuf = buf->priv;
@@ -420207,10 +420207,10 @@ Signed-off-by: Gerd Hoffmann <kraxel@redhat.com>
  1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index f0d493f2c5d1..a3ad3bd81ccf 100644
+index 10a7f650fa2d..da4f089aeedc 100644
 --- a/drivers/dma-buf/udmabuf.c
 +++ b/drivers/dma-buf/udmabuf.c
-@@ -122,9 +122,8 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
+@@ -125,9 +125,8 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
  		if (IS_ERR(ubuf->sg))
  			return PTR_ERR(ubuf->sg);
  	} else {
@@ -420222,7 +420222,7 @@ index f0d493f2c5d1..a3ad3bd81ccf 100644
  	}
  
  	return 0;
-@@ -139,7 +138,7 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+@@ -142,7 +141,7 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
  	if (!ubuf->sg)
  		return -EINVAL;
  
@@ -420290,7 +420290,7 @@ Link: https://patchwork.freedesktop.org/patch/msgid/20191203172641.66642-2-john.
  create mode 100644 include/uapi/linux/dma-heap.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 158c0a7f73c2..4ba0cad48512 100644
+index ba31ff549185..701a5772a22f 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -4963,6 +4963,24 @@ F:	include/linux/*fence.h
@@ -436761,7 +436761,7 @@ Reported-by: kbuild test robot <lkp@intel.com>
  create mode 100644 drivers/media/platform/bcm2835/vc4-regs-unicam.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 4ba0cad48512..d744087f13a7 100644
+index 701a5772a22f..67ab6062fcd6 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
 @@ -3210,7 +3210,7 @@ M:	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
@@ -440665,10 +440665,10 @@ index 000000000000..a3cc21410f7c
 +			};
 +		};
 diff --git a/MAINTAINERS b/MAINTAINERS
-index d744087f13a7..1543a5147d22 100644
+index 67ab6062fcd6..1e66773ee39c 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -15200,6 +15200,14 @@ S:	Maintained
+@@ -15201,6 +15201,14 @@ S:	Maintained
  F:	drivers/media/i2c/imx274.c
  F:	Documentation/devicetree/bindings/media/i2c/imx274.txt
  
@@ -455361,7 +455361,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm/mm/proc-v7.S b/arch/arm/mm/proc-v7.S
-index c4e8006a1a8c..d5d63b9fbe22 100644
+index 48e0ef6f0dcc..48b32cc354e0 100644
 --- a/arch/arm/mm/proc-v7.S
 +++ b/arch/arm/mm/proc-v7.S
 @@ -287,6 +287,8 @@ __v7_ca17mp_setup:
@@ -480914,7 +480914,7 @@ index bc761428f4b5..a52d4469da0c 100644
  	state->new_deq_ptr = new_deq;
  
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 59752dfeea7c..258e906597ea 100644
+index bc8cb6b4f549..c45460570551 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
 @@ -1884,6 +1884,7 @@ struct xhci_hcd {
