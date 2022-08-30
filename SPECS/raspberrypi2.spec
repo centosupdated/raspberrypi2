@@ -183,9 +183,13 @@ cp -p -v arch/%{Arch}/boot/dts/overlays/README %{buildroot}/usr/share/%{name}-ke
 cp -p -v arch/%{Arch}/boot/%{build_image} %{buildroot}/boot/kernel-%{version}-%{release}.img
 make INSTALL_MOD_PATH=%{buildroot} modules_install
 cat > %{buildroot}/boot/config-kernel-%{version}-%{release}.inc <<__EOF__
+%ifarch aarch64
+arm_64bit=1
+%endif
 kernel kernel-%{version}-%{release}.img
 initramfs initramfs-%{version}-%{release}.img followkernel
 __EOF__
+cp .config %{buildroot}/boot/config-%{version}-%{release}
 
 # kernel-devel
 DevelDir=/usr/src/kernels/%{version}-%{release}
@@ -243,6 +247,7 @@ popd
 /usr/share/%{name}-kernel/%{version}-%{release}
 /usr/share/%{name}-kernel/%{version}-%{release}/boot
 /usr/share/%{name}-kernel/%{version}-%{release}/boot/*.dtb
+/boot/config-%{version}-%{release}
 /boot/overlays/
 /usr/share/%{name}-kernel/%{version}-%{release}/boot/overlays/*
 %attr(0755,root,root) /boot/kernel-%{version}-%{release}.img
