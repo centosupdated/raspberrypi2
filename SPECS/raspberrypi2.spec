@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.10
-%define kfullversion %{kversion}.148
+%define kfullversion %{kversion}.149
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -292,6 +292,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat Oct 22 2022 Pablo Greco <pgreco@centosproject.org> - 5.10.149
+- Update to version v5.10.149
+
 * Sat Oct 15 2022 Pablo Greco <pgreco@centosproject.org> - 5.10.148
 - Update to version v5.10.148
 
