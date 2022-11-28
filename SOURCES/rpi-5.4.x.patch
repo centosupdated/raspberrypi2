@@ -1086,7 +1086,7 @@ Signed-off-by: Martin Sperl <kernel@martin.sperl.org>
  1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index e637bd6b295b..29c1e13e1c3c 100644
+index b4e6a7923233..3fa03800f201 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2262,8 +2262,15 @@ static int bcm2835_clk_probe(struct platform_device *pdev)
@@ -1169,7 +1169,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 5 insertions(+)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 29c1e13e1c3c..3485714fe389 100644
+index 3fa03800f201..a9820cc815ac 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1376,6 +1376,11 @@ bcm2835_register_pll_divider(struct bcm2835_cprman *cprman,
@@ -1206,7 +1206,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 32 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 3485714fe389..0e46461d79c2 100644
+index a9820cc815ac..8ee686db7227 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1306,6 +1306,8 @@ static const struct clk_ops bcm2835_vpu_clock_clk_ops = {
@@ -1322,7 +1322,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 38 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 0e46461d79c2..3afb9ff05006 100644
+index 8ee686db7227..93d10aaef331 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -35,6 +35,7 @@
@@ -1438,7 +1438,7 @@ Signed-off-by: Eric Anholt <eric@anholt.net>
  1 file changed, 9 insertions(+)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 3afb9ff05006..7ae0eb2fd573 100644
+index 93d10aaef331..7c38be9db238 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1467,6 +1467,15 @@ static struct clk_hw *bcm2835_register_clock(struct bcm2835_cprman *cprman,
@@ -1477,7 +1477,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 093ab32ea2c3..6bb0449d91d0 100644
+index 2115fd412c78..4e136ec7c55c 100644
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
 @@ -898,7 +898,7 @@ static int soc_bind_dai_link(struct snd_soc_card *card,
@@ -70092,10 +70092,10 @@ index 482e01ece0b7..c027728a90b5 100644
  	if (mmc_blk_alloc_parts(card, md))
  		goto out;
 diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
-index d7bda1fa0a6e..739423a36e2d 100644
+index 5ff4f179204a..b09da7512750 100644
 --- a/drivers/mmc/core/core.c
 +++ b/drivers/mmc/core/core.c
-@@ -1925,7 +1925,8 @@ EXPORT_SYMBOL(mmc_erase);
+@@ -1931,7 +1931,8 @@ EXPORT_SYMBOL(mmc_erase);
  int mmc_can_erase(struct mmc_card *card)
  {
  	if ((card->host->caps & MMC_CAP_ERASE) &&
@@ -301689,7 +301689,7 @@ index f1f0a7c87771..9e51a4e937df 100644
  }
  
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index 0d78ba017a29..af8df6d328b9 100644
+index 36688a56c91c..4b9b5206c2b6 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -346,6 +346,7 @@ static struct platform_driver *const component_drivers[] = {
@@ -308617,7 +308617,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.org>
  1 file changed, 5 insertions(+)
 
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 3210b3c82a4a..456dfa847ccb 100644
+index 9c89429f3113..886613737f78 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -82,6 +82,11 @@
@@ -316325,7 +316325,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.org>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 7ae0eb2fd573..8ade6e08110f 100644
+index 7c38be9db238..3c4d96fd57dc 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2349,7 +2349,7 @@ static int bcm2835_clk_probe(struct platform_device *pdev)
@@ -323840,7 +323840,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 4 insertions(+)
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index e7533787db41..1ec18cf0d01b 100644
+index 8bd55e51ecfc..e4085b88e960 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
 @@ -271,6 +271,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
@@ -323852,8 +323852,8 @@ index e7533787db41..1ec18cf0d01b 100644
 +		xhci->quirks |= XHCI_LPM_SUPPORT;
 +
  	if (pdev->vendor == PCI_VENDOR_ID_ASMEDIA &&
- 		pdev->device == PCI_DEVICE_ID_ASMEDIA_1042_XHCI)
- 		xhci->quirks |= XHCI_BROKEN_STREAMS;
+ 		pdev->device == PCI_DEVICE_ID_ASMEDIA_1042_XHCI) {
+ 		/*
 -- 
 2.18.4
 
@@ -323910,7 +323910,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 8ade6e08110f..77e44eb0f88e 100644
+index 3c4d96fd57dc..47fa47bd74bc 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -643,15 +643,17 @@ static int bcm2835_pll_on(struct clk_hw *hw)
@@ -324122,7 +324122,7 @@ Signed-off-by: Eric Anholt <eric@anholt.net>
  1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 77e44eb0f88e..31445411c2e1 100644
+index 47fa47bd74bc..84d521d2da52 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1109,15 +1109,19 @@ static int bcm2835_clock_set_rate(struct clk_hw *hw,
@@ -324182,7 +324182,7 @@ Signed-off-by: Eric Anholt <eric@anholt.net>
  1 file changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 31445411c2e1..ed8e56ca7dec 100644
+index 84d521d2da52..2869532df2c9 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1098,8 +1098,10 @@ static int bcm2835_clock_on(struct clk_hw *hw)
@@ -324375,10 +324375,10 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  1 file changed, 98 insertions(+)
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 5ce16a259e61..3902f72632e3 100644
+index 3537113f006f..3537e3ba8811 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1484,6 +1484,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+@@ -1485,6 +1485,103 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
  	return ret;
  }
  
@@ -324482,7 +324482,7 @@ index 5ce16a259e61..3902f72632e3 100644
  /*
   * non-error returns are a promise to giveback() the urb later
   * we drop ownership so next owner (or urb unlink) can get it
-@@ -5386,6 +5483,7 @@ static const struct hc_driver xhci_hc_driver = {
+@@ -5387,6 +5484,7 @@ static const struct hc_driver xhci_hc_driver = {
  	.endpoint_reset =	xhci_endpoint_reset,
  	.check_bandwidth =	xhci_check_bandwidth,
  	.reset_bandwidth =	xhci_reset_bandwidth,
@@ -328872,7 +328872,7 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  3 files changed, 29 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index 1ec18cf0d01b..1684556264bb 100644
+index e4085b88e960..1520f823ebc9 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
 @@ -272,8 +272,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
@@ -328886,7 +328886,7 @@ index 1ec18cf0d01b..1684556264bb 100644
 +	}
  
  	if (pdev->vendor == PCI_VENDOR_ID_ASMEDIA &&
- 		pdev->device == PCI_DEVICE_ID_ASMEDIA_1042_XHCI)
+ 		pdev->device == PCI_DEVICE_ID_ASMEDIA_1042_XHCI) {
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
 index 6cedae902adf..bc761428f4b5 100644
 --- a/drivers/usb/host/xhci-ring.c
@@ -330035,7 +330035,7 @@ Signed-off-by: popcornmix <popcornmix@gmail.com>
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index ed8e56ca7dec..c3bd7ad9f5ea 100644
+index 2869532df2c9..736bf107946d 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2275,9 +2275,11 @@ static bool bcm2835_clk_is_claimed(const char *name)
@@ -333003,7 +333003,7 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  2 files changed, 8 insertions(+)
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index c587a77d493c..ec7cffde3e15 100644
+index d6cd94cad571..fd844d295e16 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
 @@ -223,6 +223,9 @@
@@ -333016,7 +333016,7 @@ index c587a77d493c..ec7cffde3e15 100644
  #define USB_VENDOR_ID_BELKIN		0x050d
  #define USB_DEVICE_ID_FLIP_KVM		0x3201
  
-@@ -1263,6 +1266,9 @@
+@@ -1264,6 +1267,9 @@
  #define USB_VENDOR_ID_XAT	0x2505
  #define USB_DEVICE_ID_XAT_CSR	0x0220
  
@@ -333027,7 +333027,7 @@ index c587a77d493c..ec7cffde3e15 100644
  #define USB_DEVICE_ID_XIN_MO_DUAL_ARCADE	0x05e1
  #define USB_DEVICE_ID_THT_2P_ARCADE		0x75e1
 diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 45eba224cdc7..9c1c117ffc1f 100644
+index 89e236b71ddf..2bdb9bc42558 100644
 --- a/drivers/hid/hid-quirks.c
 +++ b/drivers/hid/hid-quirks.c
 @@ -41,6 +41,7 @@ static const struct hid_device_id hid_quirks[] = {
@@ -334279,10 +334279,10 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.org>
  2 files changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/usb/host/xhci-mem.c b/drivers/usb/host/xhci-mem.c
-index ef23a69c6553..0f27303debaf 100644
+index b3ee977fab99..eabb5f0b4b73 100644
 --- a/drivers/usb/host/xhci-mem.c
 +++ b/drivers/usb/host/xhci-mem.c
-@@ -2513,9 +2513,11 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
+@@ -2522,9 +2522,11 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
  	 * Event ring setup: Allocate a normal ring, but also setup
  	 * the event ring segment table (ERST).  Section 4.9.3.
  	 */
@@ -334296,7 +334296,7 @@ index ef23a69c6553..0f27303debaf 100644
  	if (!xhci->event_ring)
  		goto fail;
  	if (xhci_check_trb_in_td_math(xhci) < 0)
-@@ -2528,7 +2530,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
+@@ -2537,7 +2539,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
  	/* set ERST count with the number of entries in the segment table */
  	val = readl(&xhci->ir_set->erst_size);
  	val &= ERST_SIZE_MASK;
@@ -337041,10 +337041,10 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.org>
  1 file changed, 3 insertions(+)
 
 diff --git a/Makefile b/Makefile
-index c26d5ce1d676..16f343338534 100644
+index bf33b3febbbc..df75ff90456e 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -1272,6 +1272,9 @@ ifneq ($(dtstree),)
+@@ -1274,6 +1274,9 @@ ifneq ($(dtstree),)
  %.dtb: include/config/kernel.release scripts_dtc
  	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@
  
@@ -337717,7 +337717,7 @@ index e538e0f899a5..0ec49d857134 100644
  	NULL
  };
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index c3bd7ad9f5ea..35f0d394e0e9 100644
+index 736bf107946d..5f8c51fc5bdb 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2386,6 +2386,8 @@ static const struct cprman_plat_data cprman_bcm2711_plat_data = {
@@ -341170,7 +341170,7 @@ Signed-off-by: popcornmix <popcornmix@gmail.com>
  1 file changed, 12 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 35f0d394e0e9..2be36faf56f7 100644
+index 5f8c51fc5bdb..8fba18c47bee 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -1729,16 +1729,12 @@ static const struct bcm2835_clk_desc clk_desc_array[] = {
@@ -342418,7 +342418,7 @@ Signed-off-by: Johannes Krude <johannes@krude.de>
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 6bb0449d91d0..6762fb573e82 100644
+index 4e136ec7c55c..42316005bbce 100644
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
 @@ -1656,7 +1656,15 @@ int snd_soc_runtime_set_dai_fmt(struct snd_soc_pcm_runtime *rtd,
@@ -346276,7 +346276,7 @@ Co-authored-by: Phil Elwell <phil@raspberrypi.org>
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index 2be36faf56f7..e45b4559a478 100644
+index 8fba18c47bee..7048748e91ad 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2398,7 +2398,7 @@ static int __init __bcm2835_clk_driver_init(void)
@@ -354592,7 +354592,7 @@ index b7491ddb6841..91a758c61f48 100644
  	NULL
  };
 diff --git a/drivers/clk/bcm/clk-bcm2835.c b/drivers/clk/bcm/clk-bcm2835.c
-index e45b4559a478..1601ee233901 100644
+index 7048748e91ad..aad57eae3092 100644
 --- a/drivers/clk/bcm/clk-bcm2835.c
 +++ b/drivers/clk/bcm/clk-bcm2835.c
 @@ -2380,8 +2380,6 @@ static const struct cprman_plat_data cprman_bcm2711_plat_data = {
@@ -363194,7 +363194,7 @@ Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
  3 files changed, 45 insertions(+), 15 deletions(-)
 
 diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 6b73143f0cf8..5a9994c34d71 100644
+index 384b1bf56667..92a9ce405ebd 100644
 --- a/arch/arm64/Kconfig
 +++ b/arch/arm64/Kconfig
 @@ -266,6 +266,10 @@ config GENERIC_CSUM
@@ -369447,10 +369447,10 @@ Signed-off-by: Nataliya Korovkina <malus.brandywine@gmail.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Makefile b/Makefile
-index 16f343338534..badbabf35225 100644
+index df75ff90456e..955c6d3d7561 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -1272,7 +1272,7 @@ ifneq ($(dtstree),)
+@@ -1274,7 +1274,7 @@ ifneq ($(dtstree),)
  %.dtb: include/config/kernel.release scripts_dtc
  	$(Q)$(MAKE) $(build)=$(dtstree) $(dtstree)/$@
  
@@ -374427,7 +374427,7 @@ index 570ff4b0205a..e7f93109e4a4 100644
  extern const struct v4l2_subscribed_event_ops v4l2_ctrl_sub_ev_ops;
  
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 456dfa847ccb..0ffaad82040d 100644
+index 886613737f78..75deea05a231 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -426,6 +426,11 @@ struct v4l2_fract {
@@ -374442,7 +374442,7 @@ index 456dfa847ccb..0ffaad82040d 100644
  /**
    * struct v4l2_capability - Describes V4L2 device caps returned by VIDIOC_QUERYCAP
    *
-@@ -1724,6 +1729,7 @@ enum v4l2_ctrl_type {
+@@ -1725,6 +1730,7 @@ enum v4l2_ctrl_type {
  	V4L2_CTRL_TYPE_U8	     = 0x0100,
  	V4L2_CTRL_TYPE_U16	     = 0x0101,
  	V4L2_CTRL_TYPE_U32	     = 0x0102,
@@ -374686,10 +374686,10 @@ index 62f7aa92ac29..09a3915b98a3 100644
  	unsigned int i;
  
 diff --git a/include/media/v4l2-common.h b/include/media/v4l2-common.h
-index c070d8ae11e5..d8c29e089000 100644
+index c2e9660c4d75..97c6209e21a8 100644
 --- a/include/media/v4l2-common.h
 +++ b/include/media/v4l2-common.h
-@@ -456,9 +456,25 @@ int v4l2_s_parm_cap(struct video_device *vdev,
+@@ -457,9 +457,25 @@ int v4l2_s_parm_cap(struct video_device *vdev,
  
  /* Pixel format and FourCC helpers */
  
@@ -374715,7 +374715,7 @@ index c070d8ae11e5..d8c29e089000 100644
   * @mem_planes: Number of memory planes, which includes the alpha plane (1 to 4).
   * @comp_planes: Number of component planes, which includes the alpha plane (1 to 4).
   * @bpp: Array of per-plane bytes per pixel
-@@ -469,6 +485,7 @@ int v4l2_s_parm_cap(struct video_device *vdev,
+@@ -470,6 +486,7 @@ int v4l2_s_parm_cap(struct video_device *vdev,
   */
  struct v4l2_format_info {
  	u32 format;
@@ -374723,7 +374723,7 @@ index c070d8ae11e5..d8c29e089000 100644
  	u8 mem_planes;
  	u8 comp_planes;
  	u8 bpp[4];
-@@ -478,8 +495,22 @@ struct v4l2_format_info {
+@@ -479,8 +496,22 @@ struct v4l2_format_info {
  	u8 block_h[4];
  };
  
@@ -374951,7 +374951,7 @@ index 8a10889dc2fd..59bf33a12648 100644
   * to_vb2_v4l2_buffer() - cast struct vb2_buffer * to struct vb2_v4l2_buffer *
   */
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 0ffaad82040d..a3fc685be514 100644
+index 75deea05a231..99dacf3ac502 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -924,11 +924,12 @@ struct v4l2_requestbuffers {
@@ -375305,10 +375305,10 @@ index adeb6b7a15cb..a79028e4d929 100644
  replace define V4L2_DEC_CMD_START_MUTE_AUDIO decoder-cmds
  replace define V4L2_DEC_CMD_PAUSE_TO_BLACK decoder-cmds
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index a3fc685be514..05ed1aaf0e9e 100644
+index 99dacf3ac502..74599922423f 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
-@@ -1988,6 +1988,7 @@ struct v4l2_encoder_cmd {
+@@ -1989,6 +1989,7 @@ struct v4l2_encoder_cmd {
  #define V4L2_DEC_CMD_STOP        (1)
  #define V4L2_DEC_CMD_PAUSE       (2)
  #define V4L2_DEC_CMD_RESUME      (3)
@@ -377373,7 +377373,7 @@ index 748703801810..6baf36c2e7b2 100644
  	case V4L2_PIX_FMT_YVU420M:	descr = "Planar YVU 4:2:0 (N-C)"; break;
  	case V4L2_PIX_FMT_YUV422M:	descr = "Planar YUV 4:2:2 (N-C)"; break;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 05ed1aaf0e9e..5d28d8ef6c0c 100644
+index 74599922423f..6a8188700102 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -736,6 +736,10 @@ struct v4l2_pix_format {
@@ -386353,7 +386353,7 @@ Signed-off-by: Maxime Ripard <maxime@cerno.tech>
  4 files changed, 30 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index af8df6d328b9..a726d262a0fa 100644
+index 4b9b5206c2b6..e0a5f7baab64 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -369,6 +369,7 @@ static int vc4_platform_drm_remove(struct platform_device *pdev)
@@ -387261,7 +387261,7 @@ index 9f473af60f02..c570dd09b180 100644
  
  	CRTC_WRITE(PV_INTEN, 0);
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index a726d262a0fa..3f523e1bee7f 100644
+index e0a5f7baab64..76fde6ba6d00 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -253,6 +253,7 @@ static int vc4_drm_bind(struct device *dev)
@@ -387308,7 +387308,7 @@ Signed-off-by: Maxime Ripard <maxime@cerno.tech>
  3 files changed, 32 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index 3f523e1bee7f..67235aee3507 100644
+index 76fde6ba6d00..f2e68ae939af 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -253,7 +253,6 @@ static int vc4_drm_bind(struct device *dev)
@@ -396713,7 +396713,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index 67235aee3507..68f9db6c4c87 100644
+index f2e68ae939af..f561f61beeb3 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -291,9 +291,11 @@ static int vc4_drm_bind(struct device *dev)
@@ -399604,7 +399604,7 @@ index 7d59a30a3662..134ad9ecbd4a 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399638,7 +399638,7 @@ index 394c8a71b13b..fd2c766e0f71 100644
  
  		power: power {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399677,7 +399677,7 @@ index b113ca5bfbf6..f27cb47448b1 100644
  	thermal: thermal@7d5d2200 {
  		compatible = "brcm,avs-tmon-bcm2711";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399742,7 +399742,7 @@ index 818e84acbf53..dac95c734828 100644
  CONFIG_GPIO_PCA953X=m
  CONFIG_GPIO_PCF857X=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399771,7 +399771,7 @@ index f27cb47448b1..4bc44b2ad211 100644
  	dma40: dma@7e007b00 {
  		compatible = "brcm,bcm2711-dma";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399829,7 +399829,7 @@ index 996112381eef..34251ec1b531 100644
  
  	/delete-node/ wifi-pwrseq;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399864,7 +399864,7 @@ index 6621eb3e01c6..2ebaea7e2a7b 100644
  
  	vc4_hdmi->hsm_clock = devm_clk_get(dev, "hdmi");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399912,7 +399912,7 @@ index 2883c3ce9488..ffa76014e7df 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -399952,7 +399952,7 @@ index 29e07e23f888..41ccb3e5c707 100644
  Device nodes named ``v4l-subdev``\ *X* can be created in ``/dev`` to access
  sub-devices directly. If a sub-device supports direct userspace configuration
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -400189,7 +400189,7 @@ index fc73d27e6d74..feba9f807135 100644
 +    The ``VIDIOC_SUBDEV_S_SELECTION`` ioctl has been called on a read-only
 +    subdevice and the ``which`` field is set to ``V4L2_SUBDEV_FORMAT_ACTIVE``.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -400407,7 +400407,7 @@ index a0e93f0ef62a..841d23e3bbcf 100644
  /**
   * v4l2_subdev_notify - Sends a notification to v4l2_device.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -403138,7 +403138,7 @@ index 000000000000..ae059a171d0f
 +
 +#endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -403198,7 +403198,7 @@ index 8eddf1eec9b7..543948a9499d 100644
  CONFIG_USB_SI470X=m
  CONFIG_I2C_SI470X=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -403284,7 +403284,7 @@ index 6baf36c2e7b2..a4742b54f102 100644
  	default:
  		/* Compressed formats */
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 5d28d8ef6c0c..d8320844d188 100644
+index 6a8188700102..a377383411d5 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -768,6 +768,7 @@ struct v4l2_pix_format {
@@ -403296,7 +403296,7 @@ index 5d28d8ef6c0c..d8320844d188 100644
  /* priv field value to indicates that subsequent fields are valid. */
  #define V4L2_PIX_FMT_PRIV_MAGIC		0xfeedcafe
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -403368,7 +403368,7 @@ index 16c1fa2d89a4..4b5e2a71dfec 100644
 +
  #endif /* __LINUX_MEDIA_BUS_FORMAT_H */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -404457,7 +404457,7 @@ index 8c1b220e6d8c..c19f96ce9d29 100644
  		v4l2_subdev_free_pad_config(unicam->sensor_config);
  	media_device_unregister(&unicam->mdev);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -405631,7 +405631,7 @@ index c19f96ce9d29..27752969c275 100644
  	unregister_nodes(unicam);
  	if (unicam->sensor_config)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -405945,7 +405945,7 @@ index 27752969c275..62248db04bfa 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -405999,7 +405999,7 @@ index b18ae50db1f5..cdd3623eb6f2 100644
  	 * that aren't supported with their current controller
  	 * SPI_CS_WORD has a fallback software implementation,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406060,7 +406060,7 @@ index f1effb5a5f66..16010ca1781a 100644
  	if (ret)
  		goto error_power_off;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406385,7 +406385,7 @@ index 16010ca1781a..3207487b4c10 100644
  	if (ret) {
  		dev_err(dev, "failed to init entity pads: %d\n", ret);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406509,7 +406509,7 @@ index 3207487b4c10..cb03bdec1f9c 100644
  
  struct imx219 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406549,7 +406549,7 @@ index cb03bdec1f9c..86e0564bfb4f 100644
  
  	fse->min_width = supported_modes[fse->index].width;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406586,7 +406586,7 @@ index 62248db04bfa..4840aa6c96c4 100644
  	    !v4l2_subdev_has_op(unicam->sensor, video, s_std)) {
  		v4l2_disable_ioctl(&node->video_dev, VIDIOC_S_STD);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406647,7 +406647,7 @@ index 4840aa6c96c4..2ddac7382fb9 100644
  		return v4l2_event_subscribe(fh, sub, 4, NULL);
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406677,7 +406677,7 @@ index dac95c734828..14398af7f558 100644
  CONFIG_VIRTUALIZATION=y
  CONFIG_KVM=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -406741,7 +406741,7 @@ index 4f3ab14d275a..dc11a1968e99 100644
  	g_pdev = NULL;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407082,7 +407082,7 @@ index 86e0564bfb4f..017ae503cc09 100644
  		dev_err(dev, "failed to init entity pads: %d\n", ret);
  		goto error_handler_free;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407119,7 +407119,7 @@ index 34251ec1b531..b3a00baba962 100644
  		emmc2: emmc2@7e340000 {
  			compatible = "brcm,bcm2711-emmc2";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407178,7 +407178,7 @@ index fbf3d4f3fe0c..5f4c91924ec1 100644
  	class_destroy(priv->class);
  	cdev_del(&priv->rpivid_mem_cdev);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407235,7 +407235,7 @@ index 5f4c91924ec1..9f38083f4cb6 100644
  		dev_err(priv->dev, "failed to get IO resource");
  		err = -ENOENT;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407321,7 +407321,7 @@ index 34aa78d5d814..3a39acd6d0ab 100644
  CONFIG_I2C_BCM2835=m
  CONFIG_I2C_GPIO=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -407793,7 +407793,7 @@ index 0523b2ac45d6..e78eb0c044a8 100644
  			compatible = "brcm,bcm2835-dpi";
  			reg = <0x7e208000 0x8c>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408234,7 +408234,7 @@ index 2a1a3a80de49..f8c059827234 100644
  		link-frequency = <&tc358743>,"link-frequencies#0";
  	};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408467,7 +408467,7 @@ index 3dfce4312dfc..f0a7ef168fa7 100644
 +	pinctrl-1 = <&i2c0_gpio28>;
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408660,7 +408660,7 @@ index 2af64cd43729..e3d90b4262f1 100644
  	status = "disabled";
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408785,7 +408785,7 @@ index b34a65ff6316..41698e7f5e24 100644
  			#size-cells = <0x1>;
  			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH>,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408940,7 +408940,7 @@ index a20c0e079cc8..1287964c15bf 100644
  		deprecated = "use i2c0";
  	};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -408978,7 +408978,7 @@ index 736af270d7a1..d41630b23968 100644
  			spi->mode = (u16)tmp;
  			retval = spi_setup(spi);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409039,7 +409039,7 @@ index cdd3623eb6f2..affdbaf8a3dc 100644
  	rc = of_property_read_u32(nc, "spi-max-frequency", &value);
  	if (rc) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409075,7 +409075,7 @@ index e6ece0570e90..cd8d96bb5715 100644
  					    "hevc";
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409130,7 +409130,7 @@ index 2ddac7382fb9..2e022c5e1cfd 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409474,7 +409474,7 @@ index 000000000000..e7afc367fd76
 +
 +#endif /* __BCM2835_ISP_H_ */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409569,7 +409569,7 @@ index a4742b54f102..87b28a798568 100644
  	default:
  		/* Compressed formats */
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index d8320844d188..10e146cd092a 100644
+index a377383411d5..7b6f2ae952b5 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -769,6 +769,7 @@ struct v4l2_pix_format {
@@ -409581,7 +409581,7 @@ index d8320844d188..10e146cd092a 100644
  /* priv field value to indicates that subsequent fields are valid. */
  #define V4L2_PIX_FMT_PRIV_MAGIC		0xfeedcafe
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409761,7 +409761,7 @@ index d21ac7545626..660574b1b4e7 100644
  /* The MPEG controls are applicable to all codec controls
   * and the 'MPEG' part of the define is historical */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -409885,7 +409885,7 @@ index d3d7828d1e56..27bafc5f01d2 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412169,7 +412169,7 @@ index 27bafc5f01d2..9c752db45565 100644
  
  #endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412214,7 +412214,7 @@ index a3fcb1830995..d01c2d424310 100644
  	platform_device_unregister(bcm2835_camera);
  	platform_device_unregister(bcm2835_codec);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412300,7 +412300,7 @@ index 3a39acd6d0ab..bb3b687406ab 100644
  CONFIG_BCM2835_MBOX=y
  # CONFIG_IOMMU_SUPPORT is not set
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412329,7 +412329,7 @@ index 59198019aa1d..d76521be2c0d 100644
  		dev_err(&pdev->dev, "Couldn't get core clock\n");
  		return PTR_ERR(hvs->regs);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412430,7 +412430,7 @@ index 9b80f9401d58..95bed29531b9 100644
  	u32 (*channel_map)(struct vc4_hdmi *vc4_hdmi, u32 channel_mask);
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412469,7 +412469,7 @@ index bb3b687406ab..f6c12a7a04be 100644
  CONFIG_FB_BCM2708=y
  CONFIG_FB_UDL=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412656,7 +412656,7 @@ index 017ae503cc09..988ebf6dd895 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412868,7 +412868,7 @@ index 66b3ee5cc190..e7c7e3ab4b38 100644
  	/* Set the default format to the same as the sensor. */
  	*format = state->mode->format;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -412904,7 +412904,7 @@ index e7c7e3ab4b38..09d68b0b4a13 100644
  	*fmt = mode->format;
  	if (format->which == V4L2_SUBDEV_FORMAT_TRY) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413041,7 +413041,7 @@ index 09d68b0b4a13..02d72feb837e 100644
  	sensor->write_mode_regs = true;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413190,7 +413190,7 @@ index 02d72feb837e..c012e0b3d68b 100644
  	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
  	sd->entity.function = MEDIA_ENT_F_CAM_SENSOR;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413401,7 +413401,7 @@ index c012e0b3d68b..445a0ce186ec 100644
  		ret = sensor->ctrls.error;
  		dev_err(&client->dev, "%s control init failed (%d)\n",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413465,7 +413465,7 @@ index 445a0ce186ec..49247711221c 100644
  	/* Set the default mode before we init the subdev */
  	sensor->mode = OV5647_DEFAULT_MODE;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413582,7 +413582,7 @@ index 49247711221c..da4ef30d8f32 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413707,7 +413707,7 @@ index da4ef30d8f32..6d84d2785f74 100644
  	sensor->pixel_rate = v4l2_ctrl_new_std(&sensor->ctrls, &ov5647_ctrl_ops,
  					       V4L2_CID_PIXEL_RATE,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413740,7 +413740,7 @@ index 988ebf6dd895..b84fc19e9ff7 100644
  
  	/* Initialize source pads */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413828,7 +413828,7 @@ index 2e022c5e1cfd..f94a790ca315 100644
  	if (ret) {
  		unicam_err(unicam, "Unable to register video device.\n");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413862,7 +413862,7 @@ index f94a790ca315..e7c0e91cb841 100644
  	mutex_unlock(&node->lock);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -413906,7 +413906,7 @@ index e7c0e91cb841..5b5585f6770c 100644
  
  unlock:
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -414247,7 +414247,7 @@ index ded2be584f95..9d8ccb403480 100644
  		/* ISP statistics format */
  		.fourcc		    = V4L2_META_FMT_BCM2835_ISP_STATS,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -414282,7 +414282,7 @@ index affdbaf8a3dc..bd36ab8c4fe1 100644
  	}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415088,7 +415088,7 @@ index 1e5d6f1bed4e..53346d7eb66c 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415136,7 +415136,7 @@ index ece3d3143643..505f37235473 100644
                                  number generator (default "on")
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415174,7 +415174,7 @@ index e94053b55610..39e7bc5fa9d8 100644
  				reg = <0xffffffff>;
  				compatible = "i2c-gpio";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415242,7 +415242,7 @@ index 6c4405ab4dc5..edb1a27328de 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415398,7 +415398,7 @@ index 9d8ccb403480..af3bde152bb2 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415433,7 +415433,7 @@ index 39e7bc5fa9d8..def139db8bcb 100644
  				#size-cells = <0>;
  			};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415480,7 +415480,7 @@ index f6c12a7a04be..751f6efda9f1 100644
  CONFIG_W1_MASTER_DS2490=m
  CONFIG_W1_MASTER_DS2482=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415526,7 +415526,7 @@ index d626405a9199..7c362f4355c5 100644
  CONFIG_TOUCHSCREEN_STMPE=m
  CONFIG_INPUT_MISC=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415555,7 +415555,7 @@ index 732d8a0e5a1c..0e242f87db9e 100644
  
  static u32 phy_get_rm_offset(unsigned long long vco_freq)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415655,7 +415655,7 @@ index b380d925f0a5..4fc571c2db33 100644
  			#address-cells = <1>;
  			#size-cells = <0>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415681,7 +415681,7 @@ index 542b34292695..14a5c28ecaf2 100644
  		state->pdata.lineinitcnt = 0xe80;
  		state->pdata.lptxtimecnt = 0x003;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415708,7 +415708,7 @@ index 5b5585f6770c..6fd1b0939a07 100644
  
  	for (j = 0; ret != -EINVAL && ret != -ENOIOCTLCMD; ++j) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415748,7 +415748,7 @@ index 8234207b1914..d035fa59c269 100644
  		fbdev->firmware_supports_multifb = 1;
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415794,7 +415794,7 @@ index 4e33b14afc78..131d3ab43d3a 100644
      };
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415842,7 +415842,7 @@ index 2919549b227f..7b5421d24871 100644
  			   (msg->msg[i + 1] << 8) |
  			   (msg->msg[i + 2] << 16) |
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -415891,7 +415891,7 @@ index ea948ffaa69b..a0fa082a017c 100644
  	VC4_HDMI_REG(HDMI_RAM_PACKET_START, 0x0400),
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416054,7 +416054,7 @@ index a0fa082a017c..7311a8c0f1e5 100644
  		return hdmi->phy_regs;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416165,7 +416165,7 @@ index 78809866097c..4d017572a5c2 100644
  # define VC4_HD_CECRXD				BIT(9)
  /* Debug: Override CEC output to 0. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416193,7 +416193,7 @@ index 9f6b260a7238..7b9d98fe2e3e 100644
  	if (ret)
  		goto err_delete_cec_adap;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416290,7 +416290,7 @@ index 7765b9cf885b..dbf96a3b01ee 100644
  	const struct vc4_hdmi_register *registers;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416342,7 +416342,7 @@ index dbf96a3b01ee..60f7bf99e06e 100644
  	unsigned long long max_pixel_clock;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416381,7 +416381,7 @@ index 7c362f4355c5..35afa6b6ffd6 100644
  CONFIG_TINYDRM_ILI9341=m
  CONFIG_TINYDRM_MI0283QT=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416442,7 +416442,7 @@ index f8c059827234..b317e088b37e 100644
  	};
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416796,7 +416796,7 @@ index b317e088b37e..2ea99cd9e1a1 100644
  		4lane = <0>, "-2+3";
  		link-frequency = <&tc358743>,"link-frequencies#0";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -416896,7 +416896,7 @@ index 86dd3093e709..05220fa0202b 100644
  
  	aliases {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -417033,7 +417033,7 @@ index 000000000000..0994e13e67f6
 +
 +...
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -417200,7 +417200,7 @@ index 000000000000..1dd6f92b4dfe
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419479,7 +419479,7 @@ index 000000000000..ec56b0cfd57b
 +MODULE_DESCRIPTION("Sony IMX477 sensor driver");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419667,7 +419667,7 @@ index ec56b0cfd57b..bd0e2c291a32 100644
  					  V4L2_CID_HFLIP, 0, 1, 1, 0);
  	if (imx477->hflip)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419754,7 +419754,7 @@ index 751f6efda9f1..efb1b60cbbb6 100644
  CONFIG_VIDEO_OV7640=m
  CONFIG_VIDEO_IRS1125=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419812,7 +419812,7 @@ index 80ccdf96093f..fe23dbac6fa7 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419853,7 +419853,7 @@ index fe23dbac6fa7..024d18fe057a 100644
  
  #define SEALS_WANTED (F_SEAL_SHRINK)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -419926,7 +419926,7 @@ index 024d18fe057a..cf7656ac4429 100644
  	return ret;
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -420003,7 +420003,7 @@ index cf7656ac4429..8e2f991a4b8c 100644
  
  static void release_udmabuf(struct dma_buf *buf)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -420099,7 +420099,7 @@ index 8e2f991a4b8c..79806da4f808 100644
  
  #define SEALS_WANTED (F_SEAL_SHRINK)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -420165,7 +420165,7 @@ index 79806da4f808..e25b93649aac 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -420709,7 +420709,7 @@ index 000000000000..73e7f66c1cae
 +
 +#endif /* _UAPI_LINUX_DMABUF_POOL_H */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -421118,7 +421118,7 @@ index 000000000000..805d2df88024
 +extern const struct dma_buf_ops heap_helper_ops;
 +#endif /* _HEAP_HELPERS_H */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -421332,7 +421332,7 @@ index 000000000000..1aa01e98c595
 +module_init(system_heap_create);
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -421594,7 +421594,7 @@ index 000000000000..626cf7fd033a
 +MODULE_DESCRIPTION("DMA-BUF CMA Heap");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422057,7 +422057,7 @@ index 000000000000..3e53ad331bdc
 +	return ret;
 +}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422136,7 +422136,7 @@ index 3e53ad331bdc..cd5e1f602ac9 100644
  		return ret;
  	*dmabuf_fd = (int)data.fd;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422170,7 +422170,7 @@ index 1aa01e98c595..0bf688e3c023 100644
  	exp_info.priv = NULL;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422210,7 +422210,7 @@ index a24721496114..1886aee46131 100644
  
  	if (copy_to_user((void __user *)arg, kdata, out_size) != 0)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422250,7 +422250,7 @@ index 1886aee46131..afd22c9dbdcf 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422342,7 +422342,7 @@ index efb1b60cbbb6..1f037a5bd4ef 100644
  CONFIG_UIO_PDRV_GENIRQ=m
  CONFIG_STAGING=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422373,7 +422373,7 @@ index bf90fd585364..d2f5ea1f31f8 100644
  
  		watchdog: watchdog@7e100000 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422425,7 +422425,7 @@ index 1f037a5bd4ef..f546bc80c8b1 100644
  CONFIG_BCM2835_MBOX=y
  # CONFIG_IOMMU_SUPPORT is not set
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422483,7 +422483,7 @@ index f546bc80c8b1..05a9f0ef9508 100644
  CONFIG_ARM64_CRYPTO=y
  CONFIG_CRYPTO_AES_ARM64_BS=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422540,7 +422540,7 @@ index 6fd1b0939a07..aadc2ab6ec91 100644
  	/* Write value back to clear the interrupts */
  	reg_write(cfg, UNICAM_STA, sta);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422616,7 +422616,7 @@ index fe486498530d..7eda5b1eb1d9 100644
  	regcache_cache_bypass(s->regmap, false);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422680,7 +422680,7 @@ index 6701cd3a0249..25a1f066e62c 100644
  	}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422714,7 +422714,7 @@ index 9c752db45565..5b596b5c057f 100644
  
  /** Valid mirror modes */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422749,7 +422749,7 @@ index 50395795c3db..3c819e251513 100644
  		if (ctx->q_data[V4L2_M2M_DST].sizeimage <
  			ctx->component->output[0].minimum_buffer.size)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422787,7 +422787,7 @@ index 3c819e251513..1c7fbba6c9c8 100644
  		if (ctx->q_data[V4L2_M2M_DST].sizeimage <
  			ctx->component->output[0].minimum_buffer.size)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422823,7 +422823,7 @@ index e69ec072c2c7..b7214741fa61 100644
  	ret = bm2835_mmal_set_all_camera_controls(dev);
  	if (ret < 0) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -422987,7 +422987,7 @@ index 05a9f0ef9508..da5a47b18b19 100644
  CONFIG_BRIDGE_EBT_BROUTE=m
  CONFIG_BRIDGE_EBT_T_FILTER=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423018,7 +423018,7 @@ index b40aa1d8f432..caa64bfb95a7 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423062,7 +423062,7 @@ index ffa76014e7df..a7fab4d951b6 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423116,7 +423116,7 @@ index aadc2ab6ec91..c4e7d2177193 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423159,7 +423159,7 @@ index 46a322316e52..b0fc8d9ffe1f 100644
  
  static int zswap_enabled_param_set(const char *val,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423280,7 +423280,7 @@ index b0fc8d9ffe1f..a347f8df45c1 100644
  
  hp_fail:
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423368,7 +423368,7 @@ index da5a47b18b19..4b232432e240 100644
  CONFIG_PGTABLE_MAPPING=y
  CONFIG_NET=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423392,7 +423392,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
  1 file changed, 18 insertions(+)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index 68f9db6c4c87..82fd80547bb1 100644
+index f561f61beeb3..a2799b24f1c0 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -249,6 +249,14 @@ static void vc4_match_add_drivers(struct device *dev,
@@ -423428,7 +423428,7 @@ index 68f9db6c4c87..82fd80547bb1 100644
  	if (IS_ERR(drm))
  		return PTR_ERR(drm);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423449,7 +423449,7 @@ Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/gpu/drm/vc4/vc4_drv.c b/drivers/gpu/drm/vc4/vc4_drv.c
-index 82fd80547bb1..2e1b2e51aff0 100644
+index a2799b24f1c0..042aebec2b66 100644
 --- a/drivers/gpu/drm/vc4/vc4_drv.c
 +++ b/drivers/gpu/drm/vc4/vc4_drv.c
 @@ -251,6 +251,7 @@ static void vc4_match_add_drivers(struct device *dev,
@@ -423461,7 +423461,7 @@ index 82fd80547bb1..2e1b2e51aff0 100644
  	{ .compatible = "brcm,cygnus-v3d" },
  	{ .compatible = "brcm,vc4-v3d" },
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423492,7 +423492,7 @@ index bd0e2c291a32..e42a8633087d 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423654,7 +423654,7 @@ index d01c2d424310..d55f038637fc 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423727,7 +423727,7 @@ index 2c55c78bd7cb..46bcfd586f17 100644
  	interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423762,7 +423762,7 @@ index a347f8df45c1..232f4565e795 100644
  
  static int zswap_enabled_param_set(const char *val,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423796,7 +423796,7 @@ index c4e7d2177193..47b2d3a03fbf 100644
  
  	ret = vb2_queue_init(q);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -423873,7 +423873,7 @@ index 000000000000..98e7b57bfa13
 +        };
 +...
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424057,7 +424057,7 @@ index 000000000000..67c2a737bc9d
 +MODULE_AUTHOR("Stefan Wahren");
 +MODULE_DESCRIPTION("Broadcom AVS RO thermal sensor driver");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424112,7 +424112,7 @@ index 96ef133391d1..20114a723cf9 100644
  
  &dsi0 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424161,7 +424161,7 @@ index c9a867ac32d4..4486777c7f86 100644
  CONFIG_BRCMSTB_THERMAL=m
  CONFIG_EXYNOS_THERMAL=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424212,7 +424212,7 @@ index 08f71fec5152..7a7c6ad7b8a0 100644
  };
  MODULE_DEVICE_TABLE(of, brcmstb_thermal_id_table);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424372,7 +424372,7 @@ index 7a7c6ad7b8a0..680f1a070606 100644
  		ret = PTR_ERR(thermal);
  		dev_err(&pdev->dev, "could not register sensor: %d\n", ret);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424419,7 +424419,7 @@ index 46bcfd586f17..05e51a05bf56 100644
  	compatible = "brcm,bcm2711-genet-v5", "brcm,genet-v5";
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424475,7 +424475,7 @@ index 05d721c25d2d..09d3180c9fd9 100644
  CONFIG_MFD_ARIZONA_SPI=m
  CONFIG_MFD_WM5102=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424556,7 +424556,7 @@ index 4b232432e240..585a975caf2a 100644
  CONFIG_SENSORS_SHT21=m
  CONFIG_SENSORS_SHTC1=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424592,7 +424592,7 @@ index 16863a755409..9b3596777497 100644
  	BRCMF_FW_ENTRY(BRCM_CC_4345_CHIP_ID, 0xFFFFFDC0, 43455),
  	BRCMF_FW_ENTRY(BRCM_CC_4354_CHIP_ID, 0xFFFFFFFF, 4354),
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424624,7 +424624,7 @@ index 5df390b52a7b..24c86974b0db 100644
  		backup-switchover-mode = <&rv3028>,"backup-switchover-mode:0";
  		wakeup-source = <&ds1339>,"wakeup-source?",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424681,7 +424681,7 @@ index 0a9c9ec6cc8d..2afd499b2808 100644
          can be powered up again by driving GPIO3 low. The default
          configuration uses GPIO3 with a pullup, so if you connect a
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424751,7 +424751,7 @@ index db07ba67781d..0a27595143ec 100644
  
  		// Allow setting the active_low flag. 0 = active high, 1 = active low
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424849,7 +424849,7 @@ index 000000000000..ccce7ad599bc
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424898,7 +424898,7 @@ index 8fa8ed51b721..bdd9c73cba3f 100755
          construct_ctr_preload(
                                  ctr_preload,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -424931,7 +424931,7 @@ index 44df77459520..125bd77fff0a 100644
  		backup-switchover-mode = <&rv3028>,"backup-switchover-mode:0";
  		wakeup-source = <&ds1339>,"wakeup-source?",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425019,7 +425019,7 @@ index af3bde152bb2..40ca0f6e9c97 100644
  		.mmal_fmt	    = MMAL_ENCODING_BGRA,
  		.size_multiplier_x2 = 2,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425196,7 +425196,7 @@ index 24c86974b0db..df59d93cd759 100644
  		wakeup-source = <&ds1339>,"wakeup-source?",
  				<&ds3231>,"wakeup-source?",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425286,7 +425286,7 @@ index 585a975caf2a..c82e163a095c 100644
  CONFIG_SND_SIMPLE_CARD=m
  CONFIG_HIDRAW=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425314,7 +425314,7 @@ index 093f424ad5b4..4ba7add2737f 100644
  	card->owner = THIS_MODULE;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425347,7 +425347,7 @@ index d6a6ca9e06ec..b396fed96f3f 100644
  	pagelistinfo->scatterlist_mapped = 0;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425409,7 +425409,7 @@ index 4ba7add2737f..5aa5236e576d 100644
  	return connector_status_disconnected;
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425513,7 +425513,7 @@ index f926784c622d..31968fec297f 100644
  		enable_headphones = true;
  	} else {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425541,7 +425541,7 @@ index def139db8bcb..39e7bc5fa9d8 100644
  				#size-cells = <0>;
  			};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425644,7 +425644,7 @@ index 23813369093a..227e3c0fa1cd 100644
  				i2c-gpio,delay-us = <2>;        /* ~100 kHz */
  				#address-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -425694,7 +425694,7 @@ index 428aa5dcc38f..30130f09fbc6 100644
  		#address-cells = <1>;
  		#size-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -426280,7 +426280,7 @@ index cf1e01f0dede..fed3ec04adae 100644
  		if (w1_reset_bus(sl->master))
  			goto error;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -426435,7 +426435,7 @@ index fed3ec04adae..28f18f6a58e8 100644
  
  			/* 10ms strong pullup/delay after the copy command */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -426737,7 +426737,7 @@ index 28f18f6a58e8..15f6909b6aa4 100644
  static int w1_read_temp(struct device *device, u32 attr, int channel,
  			long *val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -427458,7 +427458,7 @@ index 15f6909b6aa4..75c57c9d1609 100644
  static int w1_read_temp(struct device *device, u32 attr, int channel,
  			long *val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -427838,7 +427838,7 @@ index 75c57c9d1609..e0e95b9c3a2e 100644
  static int w1_read_temp(struct device *device, u32 attr, int channel,
  			long *val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -428374,7 +428374,7 @@ index e0e95b9c3a2e..d735c4caf5aa 100644
  		break;
  	default:
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -428701,7 +428701,7 @@ index d735c4caf5aa..c152aac43eae 100644
  static int w1_read_temp(struct device *device, u32 attr, int channel,
  			long *val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429298,7 +429298,7 @@ index c152aac43eae..ef3211679699 100644
  static int w1_read_temp(struct device *device, u32 attr, int channel,
  			long *val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429345,7 +429345,7 @@ index ef3211679699..deb34e3dc7ad 100644
  	return size;
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429409,7 +429409,7 @@ index deb34e3dc7ad..d0a199863c0d 100644
  	s8 tl, th, tt;	/* 1 byte per value + temp ring order */
  	char *p_args, *orig;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429448,7 +429448,7 @@ index 3a10e678c7f4..9e452c366b26 100644
  	usleep_range(100, 200);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429663,7 +429663,7 @@ index eb1844148af9..c4929416b6d5 100644
  		return -EPROBE_DEFER;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429749,7 +429749,7 @@ index c4929416b6d5..c21d8c7de439 100644
  	if (!clk_data)
  		return -ENOMEM;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429889,7 +429889,7 @@ index c21d8c7de439..70574c937b68 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -429947,7 +429947,7 @@ index 70574c937b68..4f7fe01c1b3b 100644
  	init.flags = CLK_GET_RATE_NOCACHE;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -430160,7 +430160,7 @@ index 4f7fe01c1b3b..c87e3ee58e4b 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -430210,7 +430210,7 @@ index c87e3ee58e4b..642622fb77ea 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -430239,7 +430239,7 @@ index 642622fb77ea..cb87980b468e 100644
  MODULE_DEVICE_TABLE(of, raspberrypi_clk_match);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -430441,7 +430441,7 @@ index 73e1290616e4..925cb37c22f0 100644
  		compatible = "raspberrypi,firmware-gpio";
  		gpio-controller;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431083,7 +431083,7 @@ index 3c38fbe71886..073d7dadcc95 100644
                                  interface (default "off")
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431168,7 +431168,7 @@ index 9e452c366b26..1e0a94778856 100644
  	ret = pci_parse_request_of_pci_ranges(pcie->dev, &bridge->windows,
  					      &bridge->dma_ranges, NULL);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431201,7 +431201,7 @@ index f616d3f23f14..2ea54b92fbca 100644
  	pinctrl-names = "default";
  	pinctrl-0 = <&sdio_pins>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431289,7 +431289,7 @@ index e0a6e7fb598a..7d5fa6d80d1f 100644
  	ctlr->handle_err = bcm2835_spi_handle_err;
  	ctlr->prepare_message = bcm2835_spi_prepare_message;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431360,7 +431360,7 @@ index 25e1dd5a08ef..6680afea5894 100644
  
  static int irs1125_write_array(struct v4l2_subdev *sd,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431489,7 +431489,7 @@ index 6680afea5894..289f0c25b141 100644
  	mutex_init(&sensor->lock);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -431878,7 +431878,7 @@ index dccaca23aa76..96d676123d5e 100644
  	__u16 pllcfg1;
  	__u16 pllcfg2;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432065,7 +432065,7 @@ index d59e05004a03..30c3d2640386 100644
  		struct irs1125_seq_cfg *cfg_new;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432101,7 +432101,7 @@ index 31968fec297f..a0cba3823e5e 100644
  MODULE_LICENSE("GPL");
 +MODULE_ALIAS("platform:bcm2835_audio");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432238,7 +432238,7 @@ index 544ad80629a9..38274ee9d50d 100644
  	if (free_bcm47xx_nvram)
  		bcm47xx_nvram_release_contents(data);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432307,7 +432307,7 @@ index d4ac251b34fe..3984e601f6e7 100644
  
  /**
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432560,7 +432560,7 @@ index edad49cebcdf..8ffff67ce2b7 100644
  
  static const struct v4l2_subdev_ops tvp5150_ops = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432700,7 +432700,7 @@ index af482620f94a..704064728f55 100644
  
  static const struct v4l2_subdev_ops ov6650_subdev_ops = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -432989,7 +432989,7 @@ index 6e04e3ec61ba..b99bdfe8402c 100644
  	case MEDIA_BUS_FMT_UYVY8_2X8:
  		formats++;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -433038,7 +433038,7 @@ index 3984e601f6e7..490af9b4c540 100644
  			   unsigned int *size);
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -433072,7 +433072,7 @@ index 6f29b5ca5324..64c6ba5945ca 100644
    video capture devices, from the subdevices in the capture device's
    pipeline. The controls for each capture device are updated in the
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -433203,7 +433203,7 @@ index fccb388ce179..1061f425ece5 100644
  	struct media_pad pads[ADV748X_CSI2_NR_PADS];
  	struct v4l2_ctrl_handler ctrl_hdl;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -433272,7 +433272,7 @@ index 2091cda50935..99bb63d05eef 100644
  
  /* -----------------------------------------------------------------------------
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -433437,7 +433437,7 @@ index db3d5d463f53..e9841ac54916 100644
  	dev_dbg(priv->dev, "Bound %s pad: %d\n", subdev->name, pad);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -436628,7 +436628,7 @@ index ae059a171d0f..000000000000
 -
 -#endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -436659,7 +436659,7 @@ index 8f2befe9c905..4cc362a79c7c 100644
  	VFL_TYPE_RADIO,
  	VFL_TYPE_SUBDEV,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -439827,7 +439827,7 @@ index 000000000000..ae059a171d0f
 +
 +#endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -439889,7 +439889,7 @@ index 2e9387cbc1e0..9adfb2d217af 100644
  	if (ret) {
  		unicam_err(dev, "failed to set up clock\n");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -439946,7 +439946,7 @@ index 9adfb2d217af..9c0b9375572d 100644
  	/* Write value back to clear the interrupts */
  	reg_write(unicam, UNICAM_STA, sta);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -439973,7 +439973,7 @@ index 9c0b9375572d..7906c2813a70 100644
  	for (i = 0; ret != -EINVAL && ret != -ENOIOCTLCMD; ++i) {
  		memset(&mbus_code, 0, sizeof(mbus_code));
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440223,7 +440223,7 @@ index 7906c2813a70..94e08ae92c1f 100644
  	    !v4l2_subdev_has_op(unicam->sensor, video, s_std)) {
  		v4l2_disable_ioctl(&node->video_dev, VIDIOC_S_STD);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440277,7 +440277,7 @@ index 94e08ae92c1f..96c0b9fea942 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440311,7 +440311,7 @@ index 96c0b9fea942..f2cd2083bbd4 100644
  
  	ret = vb2_queue_init(q);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440477,7 +440477,7 @@ index 2ea99cd9e1a1..a1f8af36d2e7 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440510,7 +440510,7 @@ index f2cd2083bbd4..f70167d271fe 100644
  	struct device_node *sensor_node;
  	unsigned int lane;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -440617,7 +440617,7 @@ index 148660a07f31..5817db5ecc30 100644
  M:	Bingbu Cao <bingbu.cao@intel.com>
  L:	linux-media@vger.kernel.org
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -441567,7 +441567,7 @@ index 000000000000..f7678e5a5d87
 +MODULE_AUTHOR("Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -441623,7 +441623,7 @@ index f7678e5a5d87..2d8c38ffe2f0 100644
  	if (ret < 0) {
  		dev_err(dev, "Could not register v4l2 device\n");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -441659,7 +441659,7 @@ index 2d8c38ffe2f0..d0322f9a8856 100644
  
  static const struct v4l2_subdev_video_ops imx290_video_ops = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -441726,7 +441726,7 @@ index d0322f9a8856..7b1de1f0c8b7 100644
  		dev_err(dev, "Cannot get reset gpio\n");
  		ret = PTR_ERR(imx290->rst_gpio);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442046,7 +442046,7 @@ index 7b1de1f0c8b7..ffb393962ffc 100644
  	imx290->sd.ctrl_handler = &imx290->ctrls;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442358,7 +442358,7 @@ index ffb393962ffc..152b65cb7cbc 100644
  	if (ret < 0) {
  		dev_err(dev, "Could not register v4l2 device\n");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442474,7 +442474,7 @@ index 152b65cb7cbc..67725a5aabd3 100644
  
  	if (imx290->ctrls.error) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442589,7 +442589,7 @@ index 67725a5aabd3..c654a9a8fb08 100644
  		dev_err(imx290->dev, "Unknown pixel format\n");
  		return -EINVAL;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442653,7 +442653,7 @@ index c654a9a8fb08..fd147fac5ef2 100644
  	.set_fmt = imx290_set_fmt,
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442696,7 +442696,7 @@ index fd147fac5ef2..02001c1b0dfc 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -442839,7 +442839,7 @@ index 02001c1b0dfc..9c97830164e9 100644
  	return ret;
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443109,7 +443109,7 @@ index 9c97830164e9..656716fea44b 100644
  		dev_err(dev, "Could not set xclk frequency\n");
  		goto free_err;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443141,7 +443141,7 @@ index 656716fea44b..e7eecbea9bb0 100644
  	imx290->link_freq =
  		v4l2_ctrl_new_int_menu(&imx290->ctrls, &imx290_ctrl_ops,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443306,7 +443306,7 @@ index e7eecbea9bb0..876ad590102b 100644
  		v4l2_ctrl_new_int_menu(&imx290->ctrls, &imx290_ctrl_ops,
  				       V4L2_CID_LINK_FREQ,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443453,7 +443453,7 @@ index 876ad590102b..ea0559e8dcc9 100644
  		v4l2_ctrl_new_int_menu(&imx290->ctrls, &imx290_ctrl_ops,
  				       V4L2_CID_LINK_FREQ,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443552,7 +443552,7 @@ index ea0559e8dcc9..df1ad9ac509f 100644
  		v4l2_ctrl_new_int_menu(&imx290->ctrls, &imx290_ctrl_ops,
  				       V4L2_CID_LINK_FREQ,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443641,7 +443641,7 @@ index df1ad9ac509f..246c4b149598 100644
  		v4l2_ctrl_new_int_menu(&imx290->ctrls, &imx290_ctrl_ops,
  				       V4L2_CID_LINK_FREQ,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443683,7 +443683,7 @@ index a3cc21410f7c..294e63650d9e 100644
  - clocks: Reference to the xclk clock.
  - clock-names: Should be "xclk".
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443874,7 +443874,7 @@ index 246c4b149598..a6c5d9ce709f 100644
  
  static struct i2c_driver imx290_i2c_driver = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -443923,7 +443923,7 @@ index a6c5d9ce709f..9431c2b917ed 100644
  
  static int imx290_set_vmax(struct imx290 *imx290, u32 val)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444173,7 +444173,7 @@ index 000000000000..8f1dadb13f6a
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444255,7 +444255,7 @@ index c82e163a095c..55bf3bbbcb74 100644
  CONFIG_VIDEO_OV5647=m
  CONFIG_VIDEO_OV7640=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444299,7 +444299,7 @@ index 5aa5236e576d..994bcb027172 100644
  		break;
  	case SNDRV_PCM_TRIGGER_STOP:
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444434,7 +444434,7 @@ index bc86354ac4c6..83471996a84d 100644
  	}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444532,7 +444532,7 @@ index 83471996a84d..815cf50cd07a 100644
  
  /* Unregister one of the /dev/video<N> nodes associated with the ISP. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444572,7 +444572,7 @@ index e7afc367fd76..bb16dcbcb40f 100644
  
  /**
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444680,7 +444680,7 @@ index 55bf3bbbcb74..bf65e6561589 100644
  CONFIG_HW_RANDOM=y
  CONFIG_RAW_DRIVER=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -444987,7 +444987,7 @@ index 30d3d8549da0..44d8e10ef735 100644
 +	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445030,7 +445030,7 @@ index 25a1f066e62c..ab794eec6afe 100644
  
  	ret = drm_mode_create_tv_margin_properties(dev);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445064,7 +445064,7 @@ index 33da68341c3a..8102ad9d04ea 100644
  	ret = serial8250_register_8250_port(&data->uart);
  	if (ret < 0) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445213,7 +445213,7 @@ index 87b28a798568..799b74671d9b 100644
  	case V4L2_PIX_FMT_SGBRG14P:	descr = "14-bit Bayer GBGB/RGRG Packed"; break;
  	case V4L2_PIX_FMT_SGRBG14P:	descr = "14-bit Bayer GRGR/BGBG Packed"; break;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 10e146cd092a..20bbc3e60118 100644
+index 7b6f2ae952b5..77c9aaa33a6f 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -666,6 +666,10 @@ struct v4l2_pix_format {
@@ -445228,7 +445228,7 @@ index 10e146cd092a..20bbc3e60118 100644
  #define V4L2_PIX_FMT_SBGGR14P v4l2_fourcc('p', 'B', 'E', 'E')
  #define V4L2_PIX_FMT_SGBRG14P v4l2_fourcc('p', 'G', 'E', 'E')
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445360,7 +445360,7 @@ index 799b74671d9b..a3f8e0815f50 100644
  	case V4L2_PIX_FMT_Y16_BE:	descr = "16-bit Greyscale BE"; break;
  	case V4L2_PIX_FMT_Y10BPACK:	descr = "10-bit Greyscale (Packed)"; break;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 20bbc3e60118..a4fd05446c62 100644
+index 77c9aaa33a6f..ea3802e6d9e7 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -569,6 +569,7 @@ struct v4l2_pix_format {
@@ -445372,7 +445372,7 @@ index 20bbc3e60118..a4fd05446c62 100644
  #define V4L2_PIX_FMT_Y16_BE  v4l2_fourcc_be('Y', '1', '6', ' ') /* 16  Greyscale BE  */
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445468,7 +445468,7 @@ index 4b5e2a71dfec..3c2848e91c1b 100644
  #define MEDIA_BUS_FMT_VYUY8_1X16		0x2010
  #define MEDIA_BUS_FMT_YUYV8_1X16		0x2011
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445564,7 +445564,7 @@ index a3f8e0815f50..d530dd29c43f 100644
  	case V4L2_PIX_FMT_Y12I:		descr = "Interleaved 12-bit Greyscale"; break;
  	case V4L2_PIX_FMT_Z16:		descr = "16-bit Depth"; break;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index a4fd05446c62..cd055346095b 100644
+index ea3802e6d9e7..a9788b28a6ae 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -576,6 +576,7 @@ struct v4l2_pix_format {
@@ -445576,7 +445576,7 @@ index a4fd05446c62..cd055346095b 100644
  /* Palette formats */
  #define V4L2_PIX_FMT_PAL8    v4l2_fourcc('P', 'A', 'L', '8') /*  8  8-bit palette */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445681,7 +445681,7 @@ index d530dd29c43f..f36bbddf31a6 100644
  	case V4L2_PIX_FMT_Y12I:		descr = "Interleaved 12-bit Greyscale"; break;
  	case V4L2_PIX_FMT_Z16:		descr = "16-bit Depth"; break;
 diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index cd055346095b..8020c483ea3c 100644
+index a9788b28a6ae..1a21b6775a13 100644
 --- a/include/uapi/linux/videodev2.h
 +++ b/include/uapi/linux/videodev2.h
 @@ -577,6 +577,7 @@ struct v4l2_pix_format {
@@ -445693,7 +445693,7 @@ index cd055346095b..8020c483ea3c 100644
  /* Palette formats */
  #define V4L2_PIX_FMT_PAL8    v4l2_fourcc('P', 'A', 'L', '8') /*  8  8-bit palette */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445776,7 +445776,7 @@ index 8d904fcce388..4288d50a7e6b 100644
  #define MMAL_ENCODING_BAYER_SBGGR16    MMAL_FOURCC('B', 'G', '1', '6')
  #define MMAL_ENCODING_BAYER_SGBRG16    MMAL_FOURCC('G', 'B', '1', '6')
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445876,7 +445876,7 @@ index 4288d50a7e6b..8eb6334ee055 100644
   */
  #define MMAL_ENCODING_EGL_IMAGE        MMAL_FOURCC('E', 'G', 'L', 'I')
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445911,7 +445911,7 @@ index 815cf50cd07a..424e7e6da1d6 100644
  /* Populate node->supported_fmts with the formats supported by those ports. */
  static int bcm2835_isp_get_supported_fmts(struct bcm2835_isp_node *node)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -445946,7 +445946,7 @@ index 1c7fbba6c9c8..2391d589f170 100644
  /* Populate dev->supported_fmts with the formats supported by those ports. */
  static int bcm2835_codec_get_supported_fmts(struct bcm2835_codec_dev *dev)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446016,7 +446016,7 @@ index 2391d589f170..b9415f3cdb76 100644
  		/* Compressed formats */
  		.fourcc			= V4L2_PIX_FMT_H264,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446079,7 +446079,7 @@ index b9415f3cdb76..3fe81979aaa1 100644
  		/* 16 bit */
  		.fourcc			= V4L2_PIX_FMT_SRGGB16,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446110,7 +446110,7 @@ index f70167d271fe..104f4d0f9f05 100644
  		.code		= MEDIA_BUS_FMT_Y12_1X12,
  		.depth		= 12,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446145,7 +446145,7 @@ index 104f4d0f9f05..799bea3d4f41 100644
  	/* Embedded data format */
  	{
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446193,7 +446193,7 @@ index 799bea3d4f41..3b082587dd14 100644
  		.depth		= 14,
  		.csi_dt		= 0x2d,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446231,7 +446231,7 @@ index 44d8e10ef735..da49f14a0940 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446292,7 +446292,7 @@ index ab794eec6afe..a173ca430db4 100644
  
  	/* Limit the pixel clock based on the HDMI clock limits from the
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446372,7 +446372,7 @@ index a173ca430db4..ff726486c785 100644
  	 * we can't do the precise vblank timestamp mode.
  	 */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446417,7 +446417,7 @@ index c42fa2aa5ef2..ce3edc2cda7d 100644
  // Board specific stuff here
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446480,7 +446480,7 @@ index ff726486c785..ec5c223033c8 100644
  int fkms_max_refresh_rate = 85;
  module_param(fkms_max_refresh_rate, int, 0644);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446591,7 +446591,7 @@ index 40c1b38d5db5..be181d4aecca 100644
  
  	last_irq = irq;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446641,7 +446641,7 @@ index bd187713939e..73d4f79d54e6 100644
  			};
  		};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446674,7 +446674,7 @@ index 4dcb490f04b6..8483c4f4b2eb 100644
          };
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446752,7 +446752,7 @@ index bf65e6561589..99ed08604d56 100644
  CONFIG_HW_RANDOM=y
  CONFIG_RAW_DRIVER=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -446787,7 +446787,7 @@ index ce3edc2cda7d..d5d62245f73c 100644
  
  &uart1 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -447495,7 +447495,7 @@ index 4b98dba51e59..4f87bb4fd3d1 100644
  		};
  	};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -447555,7 +447555,7 @@ index 53346d7eb66c..9fec52489421 100644
  	size_t max_len = bcm2835_dma_max_frame_length(c);
  	size_t frames;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -447585,7 +447585,7 @@ index e8c6a0dfc9f7..4a3659d21997 100644
  		     <0x1 0x00000000  0x1 0x00000000  0x1 0x00000000>;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -447626,7 +447626,7 @@ index 9656ca9f5316..656068a1bbb8 100644
  CONFIG_TI_ST=m
  CONFIG_SCSI=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -448855,7 +448855,7 @@ index 000000000000..4a6324a3e5da
 +MODULE_DESCRIPTION("OmniVision ov9281 sensor driver");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -448921,7 +448921,7 @@ index 4a6324a3e5da..0d6759942f79 100644
  	ov9281->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
  	if (IS_ERR(ov9281->reset_gpio))
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -449024,7 +449024,7 @@ index 0d6759942f79..273aa904683c 100644
  	.set_fmt = ov9281_set_fmt,
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -449721,7 +449721,7 @@ index 273aa904683c..7b9bea476cfb 100644
  static const struct i2c_device_id ov9281_match_id[] = {
  	{ "ovti,ov9281", 0 },
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -449769,7 +449769,7 @@ index 7b9bea476cfb..bb8efc3d3cba 100644
  	}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -449937,7 +449937,7 @@ index 000000000000..4411c9d96564
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450017,7 +450017,7 @@ index 99ed08604d56..e238f963d172 100644
  CONFIG_VIDEO_MT9V011=m
  CONFIG_DRM=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450056,7 +450056,7 @@ index c6bb380806f9..bba10dd01443 100644
  			goto err_unset_hu;
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450090,7 +450090,7 @@ index bba10dd01443..86ac93d6e371 100644
  };
  MODULE_DEVICE_TABLE(of, bcm_bluetooth_of_match);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450156,7 +450156,7 @@ index 86ac93d6e371..9bb5074b6a25 100644
  };
  MODULE_DEVICE_TABLE(of, bcm_bluetooth_of_match);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450277,7 +450277,7 @@ index 9bb5074b6a25..aaee895f983f 100644
  	{ },
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450409,7 +450409,7 @@ index d204be8a84bf..3c7dd0765837 100644
  {
  	return -EOPNOTSUPP;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450489,7 +450489,7 @@ index aaee895f983f..ebb540b1f676 100644
  		err = bcm_acpi_probe(bcmdev);
  	else
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450587,7 +450587,7 @@ index ebb540b1f676..2e5b30eea856 100644
  	{ .compatible = "brcm,bcm4335a0" },
  	{ },
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450729,7 +450729,7 @@ index 4cde60a5b6f6..286a62c3ff48 100644
  	snd_rpi_hifiberry_dacplus.dev = &pdev->dev;
  	if (pdev->dev.of_node) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450759,7 +450759,7 @@ index 2ca3d886ebb7..ff19015ba656 100644
  	};
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450811,7 +450811,7 @@ index 9431c2b917ed..0aa3940c577e 100644
  			__v4l2_ctrl_modify_range(imx290->exposure,
  						 mode->vmax - mode->height,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -450973,7 +450973,7 @@ index 0aa3940c577e..5b7083b7050e 100644
  
  static const struct v4l2_subdev_ops imx290_subdev_ops = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451010,7 +451010,7 @@ index 5b7083b7050e..0057e0b98912 100644
  	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
  		format = v4l2_subdev_get_try_format(sd, cfg, fmt->pad);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451044,7 +451044,7 @@ index 3b082587dd14..6b7780ec8ec6 100644
  	/* Define the device names */
  	snprintf(vdev->name, sizeof(vdev->name), "%s-%s", UNICAM_MODULE_NAME,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451086,7 +451086,7 @@ index 6b7780ec8ec6..c2b9d89f0ae5 100644
  	if (!ret)
  		sel->r = sdsel.r;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451166,7 +451166,7 @@ index e238f963d172..c028ffce473a 100644
  CONFIG_BT_RFCOMM=m
  CONFIG_BT_RFCOMM_TTY=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451334,7 +451334,7 @@ index 000000000000..f04eafd4adf9
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451413,7 +451413,7 @@ index c028ffce473a..1d42667e3c11 100644
  CONFIG_VIDEO_OV9281=m
  CONFIG_VIDEO_IRS1125=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451545,7 +451545,7 @@ index 4d017572a5c2..a388a9265afc 100644
  
  /* When set, the CTS_PERIOD counts based on MAI bus sync pulse instead
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451672,7 +451672,7 @@ index 60f7bf99e06e..5914de41705c 100644
  
  /* General HDMI hardware state. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451734,7 +451734,7 @@ index 913dbcc7a7dd..d6961466e2eb 100644
  	.trigger = vc4_hdmi_audio_trigger,
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451765,7 +451765,7 @@ index d6961466e2eb..3108e0a1eacd 100644
  		VC4_SET_FIELD(mai_sample_rate, VC4_HDMI_MAI_FORMAT_SAMPLE_RATE) |
  		VC4_SET_FIELD(mai_audio_format, VC4_HDMI_MAI_FORMAT_AUDIO_FORMAT));
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451818,7 +451818,7 @@ index 3108e0a1eacd..19a243c9d805 100644
  	HDMI_WRITE(HDMI_MAI_CONFIG,
  		   VC4_HDMI_MAI_CONFIG_BIT_REVERSE |
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451848,7 +451848,7 @@ index 19a243c9d805..5e74a6ca0c99 100644
  
  	channel_map = vc4_hdmi->variant->channel_map(vc4_hdmi, channel_mask);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451901,7 +451901,7 @@ index e269e75f0f57..e39577e90cc1 100644
  			status = "disabled";
  		};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -451982,7 +451982,7 @@ index 52b47038ca82..c4c858b984c6 100644
 -	};
 -};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452144,7 +452144,7 @@ index c2b9d89f0ae5..57c3c5f5db56 100644
  	if (ret <= 0) {
  		dev_err(&pdev->dev, "No IRQ resource\n");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452188,7 +452188,7 @@ index 7714fb374b34..164d0377dcd2 100644
  			csi1_ep: endpoint {
  				remote-endpoint = <&tc358743_0>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452215,7 +452215,7 @@ index 41965c71c912..db43239d29c9 100644
  
  static struct snd_soc_dai_link snd_merus_amp_dai[] = {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452264,7 +452264,7 @@ index f884ada0bffc..b1ff492c7da7 100644
  Optional endpoint properties
  ----------------------------
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452660,7 +452660,7 @@ index b1ff492c7da7..3920f25a9123 100644
  - orientation: The orientation of a device (typically an image sensor or a flash
    LED) describing its mounting position relative to the usage orientation of the
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452727,7 +452727,7 @@ index 51c1d5c9eb00..c65a2b66232e 100644
     This control may be changed to a menu control in the future, if more
     options are required.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452884,7 +452884,7 @@ index c65a2b66232e..e64c1b2c01e8 100644
     This control may be changed to a menu control in the future, if more
     options are required.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -452981,7 +452981,7 @@ index 660574b1b4e7..b6173d8c38f1 100644
  
  #define V4L2_CID_FM_TX_CLASS_BASE		(V4L2_CTRL_CLASS_FM_TX | 0x900)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453127,7 +453127,7 @@ index f6a7bcd13197..7bb8da2092f6 100644
   * typedef parse_endpoint_func - Driver's callback function to be called on
   *	each V4L2 fwnode endpoint.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453249,7 +453249,7 @@ index 65575e9b5a2b..162859aa2138 100644
 +				    const struct v4l2_fwnode_device_properties *p);
  #endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453304,7 +453304,7 @@ index 6d84d2785f74..86a821a172b3 100644
  
  	/* Write out the register set over I2C on stream-on. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453361,7 +453361,7 @@ index b84fc19e9ff7..812323107f36 100644
  
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453412,7 +453412,7 @@ index e42a8633087d..3fbb173fa079 100644
  
  	/* Setup exposure and frame/line length limits. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453469,7 +453469,7 @@ index 5eba3cb9fb91..fd1e7a457f69 100644
 +	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453527,7 +453527,7 @@ index 3c2d3fac93d2..dce07b335c4e 100644
 +	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453585,7 +453585,7 @@ index 73d4f79d54e6..1a97eaaf4c82 100644
 +	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453645,7 +453645,7 @@ index ec5c223033c8..31982bda0062 100644
  	return MODE_OK;
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453892,7 +453892,7 @@ index 000000000000..4e89fb314e2c
 +MODULE_DESCRIPTION("ACT/PWR LED trigger");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -453972,7 +453972,7 @@ index 1d42667e3c11..c7e5eeacb27c 100644
  # CONFIG_RTC_HCTOSYS is not set
  CONFIG_RTC_DRV_ABX80X=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454021,7 +454021,7 @@ index c2f58e84eb32..5655eb4769ea 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454116,7 +454116,7 @@ index bb16dcbcb40f..cf8c0437f159 100644
  	__u32 corner_sampled;
  	__u32 gain_format;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454186,7 +454186,7 @@ index 652464658fef..27e1316e387d 100644
  
  	ret = devm_snd_soc_register_card(&pdev->dev, card);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454266,7 +454266,7 @@ index c7e5eeacb27c..04128417383a 100644
  CONFIG_PWM_PCA9685=m
  CONFIG_EXT4_FS=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454778,7 +454778,7 @@ index 5914de41705c..e866979a6df5 100644
  
  /* General HDMI hardware state. */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454804,7 +454804,7 @@ index 4e89fb314e2c..1a52107ceb03 100644
  	active = &trig->virt_leds[trig->next_active];
  	trig->active = active;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454846,7 +454846,7 @@ index d55f038637fc..4edfca26410e 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454877,7 +454877,7 @@ index 444a3d74e8f2..c2c63bbef338 100644
  	dma40: dma@7e007b00 {
  		compatible = "brcm,bcm2711-dma";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -454960,7 +454960,7 @@ index 9fec52489421..5a9b18edc2b7 100644
  	/* Request DMA channel mask from device tree */
  	if (of_property_read_u32(pdev->dev.of_node,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455037,7 +455037,7 @@ index 04128417383a..05459f731972 100644
  CONFIG_CRC_ITU_T=y
  CONFIG_LIBCRC32C=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455126,7 +455126,7 @@ index 05459f731972..11f3ff5d60f8 100644
  CONFIG_LIBCRC32C=y
  CONFIG_DMA_CMA=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455183,7 +455183,7 @@ index 11f3ff5d60f8..feca764ecd74 100644
  CONFIG_CPUSETS=y
  CONFIG_CGROUP_DEVICE=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455224,7 +455224,7 @@ index e3d90b4262f1..68a7e1c09db1 100644
  	status = "disabled";
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455259,7 +455259,7 @@ index 31982bda0062..7802020cc3c0 100644
  		default:
  			return false;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455325,7 +455325,7 @@ index 48e0ef6f0dcc..48b32cc354e0 100644
  	__INITDATA
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455519,7 +455519,7 @@ index ffdea106434a..730c6e8cd614 100644
  				#clock-cells = <0>;
  				clock-frequency = <14745600>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455619,7 +455619,7 @@ index 168a0dc80ad1..000000000000
 -	};
 -};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455713,7 +455713,7 @@ index 18e053e4716c..40e94eb7a7b3 100644
  	platform_set_drvdata(pdev, bl);
  	return 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -455962,7 +455962,7 @@ index 000000000000..34d5727069ec
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456045,7 +456045,7 @@ index feca764ecd74..497a14e0a6aa 100644
  CONFIG_SENSORS_SHT21=m
  CONFIG_SENSORS_SHTC1=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456091,7 +456091,7 @@ index 08bfce0edb23..d18187d7f343 100644
                  adc_ch4: channel@4 {
                      reg = <4>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456282,7 +456282,7 @@ index 5985aa15ca93..a94e7e1c86e9 100644
  #define HIF_USB_TX_FLUSH BIT(1)
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456334,7 +456334,7 @@ index 935e9469e318..3c662cea4e1f 100644
  		audio   = <0>,"!17";
  		audio1   = <0>,"!18";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456393,7 +456393,7 @@ index 085507434521..7ea2b663bdc0 100644
  CONFIG_IIO=m
  CONFIG_IIO_BUFFER_CB=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456423,7 +456423,7 @@ index 0d804cc824e0..b624ab54ad05 100644
  
  	hevc-decoder@7eb00000 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456457,7 +456457,7 @@ index 30130f09fbc6..d88bbcfc36d1 100644
  		#address-cells = <1>;
  		#size-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456682,7 +456682,7 @@ index a94e7e1c86e9..5985aa15ca93 100644
  #define HIF_USB_TX_FLUSH BIT(1)
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456793,7 +456793,7 @@ index 7802020cc3c0..bafdd1265289 100644
  
  	vc4_encoder = devm_kzalloc(dev, sizeof(*vc4_encoder), GFP_KERNEL);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456839,7 +456839,7 @@ index bafdd1265289..0063d78a1b4a 100644
  	if (!vc4_encoder)
  		return -ENOMEM;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456897,7 +456897,7 @@ index 3fe81979aaa1..b6c5a66b4b4a 100644
  	/* If both ports disabled, then disable the component */
  	if (!ctx->component->input[0].enabled &&
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -456973,7 +456973,7 @@ index b6c5a66b4b4a..427048c0ea31 100644
  		if (ret)
  			v4l2_err(&ctx->dev->v4l2_dev, "%s: Failed enabling o/p port, ret %d\n",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457017,7 +457017,7 @@ index 427048c0ea31..14c47e2ea995 100644
  
  	if (V4L2_TYPE_IS_OUTPUT(q->type))
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457045,7 +457045,7 @@ index 497a14e0a6aa..65432c855202 100644
  CONFIG_MMC_BLOCK_MINORS=32
  CONFIG_MMC_BCM2835_MMC=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457083,7 +457083,7 @@ index a5eed07d6a4b..de87432ff2be 100644
  				ti,pressure-max = /bits/ 16 <255>;
  			};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457166,7 +457166,7 @@ index 0dfaf90a31b0..6cfdef7fc4b1 100644
  
  	min_size = sizeof(struct rtl_epatch_header) + sizeof(extension_sig) + 3;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457492,7 +457492,7 @@ index 000000000000..8b6ee44665ce
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457618,7 +457618,7 @@ index 8b2446909a1b..e02ae4b1cbc2 100644
  
  	ret = rtc_add_group(rv3028->rtc, &rv3028_attr_group);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457716,7 +457716,7 @@ index e02ae4b1cbc2..99d10d7ead2f 100644
  		}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -457926,7 +457926,7 @@ index 000000000000..532a858683d6
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458006,7 +458006,7 @@ index 65432c855202..9c6ada12bebf 100644
  CONFIG_DEVTMPFS_MOUNT=y
  CONFIG_MTD=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458096,7 +458096,7 @@ index 0b7d9f75546e..957fdb9310af 100755
  				spi-max-frequency = <1600000>;
  			};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458122,7 +458122,7 @@ index 03bbd8040451..2d32eeca0153 100644
  	  Enable common clock framework support for Broadcom BCM2835
  	  SoCs.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458192,7 +458192,7 @@ index dc380c0c9536..199ba6a8201f 100644
  	state->last_lock = 0;
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458220,7 +458220,7 @@ index b624ab54ad05..0556c73e332a 100644
 +	mmc-ddr-3_3v;
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458251,7 +458251,7 @@ index db38649124b7..f3703f2a0143 100644
  
  		ret = vc_sm_cma_import_dmabuf(dmabuf,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458283,7 +458283,7 @@ index a32ff21613ed..36ec4989403f 100644
  		arm_freq;
  	};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458328,7 +458328,7 @@ index d4ea928e30ce..823aeeca393d 100644
  	status = "okay";
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458410,7 +458410,7 @@ index 9c6ada12bebf..f278668e178d 100644
  CONFIG_USB_ANNOUNCE_NEW_DEVICES=y
  CONFIG_USB_MON=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458457,7 +458457,7 @@ index 823aeeca393d..d4ea928e30ce 100644
  	status = "okay";
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458541,7 +458541,7 @@ index f278668e178d..a69ed1899039 100644
  CONFIG_HTU21=m
  CONFIG_APDS9960=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458588,7 +458588,7 @@ index 8bcfab2749a8..2bc7d9734272 100644
  		if (ret)
  			goto remove_opp;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458616,7 +458616,7 @@ index 9789478cc4d1..d681885c1d2b 100644
  # CONFIG_SUSPEND is not set
  CONFIG_PM=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458652,7 +458652,7 @@ index 53bf4579cc22..b94d5ec3f332 100644
  
  	arm-pmu {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458692,7 +458692,7 @@ index 57c3c5f5db56..6501fb205e20 100644
  		reg_write(dev, UNICAM_IBSA0, dmaaddr);
  		reg_write(dev, UNICAM_IBEA0, endaddr);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458728,7 +458728,7 @@ index ee6779a81d43..ce64c25c1511 100644
  	if (ret)
  		return ret;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -458922,7 +458922,7 @@ index bb8efc3d3cba..9610c24ceff1 100644
  	h_blank = mode->hts_def - mode->width;
  	ov9281->hblank = v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459088,7 +459088,7 @@ index ff41439a483a..df6519537c3a 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459117,7 +459117,7 @@ index a0adf476eafa..e2d90595c3c0 100644
  Load:   <Deprecated>
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459207,7 +459207,7 @@ index a69ed1899039..93c935bc9fb6 100644
  CONFIG_KEYBOARD_GPIO=m
  CONFIG_KEYBOARD_MATRIX=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459419,7 +459419,7 @@ index 93c935bc9fb6..e5696e1c86c2 100644
  CONFIG_CRYPTO_XCBC=m
  CONFIG_CRYPTO_TGR192=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459446,7 +459446,7 @@ index e2d90595c3c0..9662d297ac6f 100644
                                  legal values.
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459660,7 +459660,7 @@ index 736cd4955b73..ea4eda5bdaf3 100644
  
  /* shorthand debug levels */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459843,7 +459843,7 @@ index 000000000000..38bbe2cfc207
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459877,7 +459877,7 @@ index e833915a7854..7dc3ef47e78f 100644
  	pinctrl-names = "default";
  	pinctrl-0 = <&spi0_pins &spi0_cs_pins>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -459962,7 +459962,7 @@ index e5696e1c86c2..a32bad78a0a3 100644
  CONFIG_CRYPTO_TGR192=m
  CONFIG_CRYPTO_WP512=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460040,7 +460040,7 @@ index 6b1f9ec6c878..7c6771f84d8e 100644
  		pins_0_1   = <0>,"+1-2-3-4";
  		pins_28_29 = <0>,"-1+2-3-4";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460219,7 +460219,7 @@ index 88f7fe53b97f..f972979281f5 100644
  	pinctrl-names = "default";
  	pinctrl-0 = <&i2c1_pins>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460295,7 +460295,7 @@ index 3c662cea4e1f..f721f12d729d 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460321,7 +460321,7 @@ index 0b14981b4824..77a7bbb41e3b 100644
   */
  /dts-v1/;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460358,7 +460358,7 @@ index d88bbcfc36d1..5673f61b7951 100644
  		#address-cells = <1>;
  		#size-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460462,7 +460462,7 @@ index 38bbe2cfc207..ce2f942ba316 100644
  	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460489,7 +460489,7 @@ index 47d4de42c584..b677910e237c 100644
  		h = 4096;
  	wxh = w * h;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460575,7 +460575,7 @@ index 4fbdf161672e..1d87c599f909 100644
  		cma-192 = <&frag0>,"size:0=",<0xC000000>;
  		cma-128 = <&frag0>,"size:0=",<0x8000000>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460731,7 +460731,7 @@ index afd40f84a342..5118f477cc13 100644
  Params: ctsrts                  Enable CTS/RTS on GPIOs 14-15 (default off)
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460794,7 +460794,7 @@ index ce2f942ba316..c51f1c030a55 100644
  			};
  		};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460875,7 +460875,7 @@ index a32bad78a0a3..7f159969011e 100644
  CONFIG_SPI=y
  CONFIG_SPI_BCM2835=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -460957,7 +460957,7 @@ index b507b679f365..5f534ab8bb10 100644
  	/* Reinitialize TDMA and RDMA and SW housekeeping */
  	ret = bcmgenet_init_dma(priv);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461006,7 +461006,7 @@ index a4586ea4acf6..b8b15b886c22 100644
  	.probe = cs42xx8_i2c_probe,
  	.remove = cs42xx8_i2c_remove,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461061,7 +461061,7 @@ index 7f159969011e..c838461038e6 100644
  CONFIG_SPI=y
  CONFIG_SPI_BCM2835=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461102,7 +461102,7 @@ index 14c47e2ea995..f3dfc7fda884 100644
  			v4l2_err(&ctx->dev->v4l2_dev, "%s: Timeout waiting for buffers to be returned - %d outstanding\n",
  				 __func__,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461138,7 +461138,7 @@ index f3dfc7fda884..b1e00e65ce18 100644
  			 __func__, ctx, port->current_buffer.num, count + 1);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461175,7 +461175,7 @@ index 44d74584c727..081d3493fbea 100644
  	} else {
  		if (hsotg->op_state == OTG_STATE_A_PERIPHERAL) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461202,7 +461202,7 @@ index 2e5e20f327a3..9edd0848d555 100644
  
  				gamma = "04 1F 4 7 7 0 7 7 6 0\n0F 00 1 7 4 0 0 0 6 7";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461398,7 +461398,7 @@ index 254ac2e0a214..a102b09e3ab5 100644
  
  				init = <0x10000B0 0x80
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461480,7 +461480,7 @@ index c838461038e6..ee15660f8306 100644
  CONFIG_RTC_DRV_M41T94=m
  CONFIG_RTC_DRV_DS1302=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461546,7 +461546,7 @@ index df59d93cd759..735ca303e4fa 100644
  		addr = <&abx80x>, "reg:0",
  		       <&ds1307>, "reg:0",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461635,7 +461635,7 @@ index ee15660f8306..32fbcba06098 100644
  CONFIG_SND_SEQUENCER=m
  CONFIG_SND_SEQ_DUMMY=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461677,7 +461677,7 @@ index 081d3493fbea..44d74584c727 100644
  	} else {
  		if (hsotg->op_state == OTG_STATE_A_PERIPHERAL) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461765,7 +461765,7 @@ index 32fbcba06098..6d9c9978ccb7 100644
  CONFIG_CFS_BANDWIDTH=y
  CONFIG_CGROUP_PIDS=y
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461804,7 +461804,7 @@ index 2823dc9af63f..4503af692aef 100644
  			intr_mask.b.sofintr = 1;
  			if (fiq_enable) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461845,7 +461845,7 @@ index 6d9c9978ccb7..fceaba1e6630 100644
  CONFIG_USB_SI470X=m
  CONFIG_I2C_SI470X=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461894,7 +461894,7 @@ index fceaba1e6630..a4db16794285 100644
  CONFIG_USB_SI470X=m
  CONFIG_I2C_SI470X=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461930,7 +461930,7 @@ index b7214741fa61..da14f1fb8664 100644
  		.depth = 32,
  		.mmal_component = COMP_CAMERA,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -461963,7 +461963,7 @@ index b1e00e65ce18..eefe8e101f96 100644
  		.bytesperline_align	= 32,
  		.flags			= 0,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -462002,7 +462002,7 @@ index 0556c73e332a..0c586d9ea6f8 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463198,7 +463198,7 @@ index 000000000000..eb40cfdc71df
 +
 +#endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463278,7 +463278,7 @@ index a4db16794285..54579a745176 100644
  CONFIG_GPIO_MOCKUP=m
  CONFIG_W1=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463440,7 +463440,7 @@ index 000000000000..9e06e388e4d3
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463614,7 +463614,7 @@ index 000000000000..afc9f034b5fc
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463646,7 +463646,7 @@ index 3803135c88ff..340f169f6d54 100644
  	  Bluetooth High Speed includes support for off-loading
  	  Bluetooth connections via 802.11 (wifi) physical layer
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463698,7 +463698,7 @@ index 286a62c3ff48..2f1b1ef4191a 100644
  		card->num_aux_devs =
  				ARRAY_SIZE(hifiberry_dacplus_aux_devs);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463745,7 +463745,7 @@ index b6173d8c38f1..9afecc81b883 100644
  /* MPEG-class control IDs */
  /* The MPEG controls are applicable to all codec controls
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463787,7 +463787,7 @@ index 4411c9d96564..40b298d3dd86 100644
  			};
  		};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463824,7 +463824,7 @@ index 000000000000..8064a58155f1
 @@ -0,0 +1 @@
 +#include "../../../../arm/boot/dts/bcm2711-rpi-cm4.dts"
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463875,7 +463875,7 @@ index 1e861e2bf2e0..996e670a6018 100644
  subdir-y	+= northstar2
  subdir-y	+= stingray
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463915,7 +463915,7 @@ index a0cba3823e5e..ccda115ab9e0 100644
  		enable_hdmi0 = enable_hdmi;
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463967,7 +463967,7 @@ index d4ea928e30ce..3ff0be02cb34 100644
  
  &vc4 {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -463999,7 +463999,7 @@ index d624bb3a3fea..7324890ead86 100644
  		swap_lr = <&frag0>, "swap_lr?";
  		enable_jack = <&frag0>, "enable_jack?";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -464035,7 +464035,7 @@ index 26432a5a0b4b..325977def531 100644
  	if (lowlight)
  		rpisense_fb_param.gamma = gamma_low;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -464113,7 +464113,7 @@ index 54579a745176..a91f46b4a45c 100644
  CONFIG_SND_BCM2708_SOC_RPI_PROTO=m
  CONFIG_SND_BCM2708_SOC_JUSTBOOM_BOTH=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -464215,7 +464215,7 @@ index 000000000000..51a20e54977f
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -464557,7 +464557,7 @@ index 000000000000..dbb9dd0dbe94
 +MODULE_DESCRIPTION("ALSA ASoC Machine Driver for PiFi-40");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465314,7 +465314,7 @@ index e55ea9c74be4..76e94b4ebb43 100644
  	uint8_t temp;
  	int ndx = 0;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465342,7 +465342,7 @@ index eb8b4d58d2d0..2cab50e51315 100644
  
  	// parse the state
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465416,7 +465416,7 @@ index b677910e237c..fc3caed58187 100644
  	}
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465577,7 +465577,7 @@ index d3097ef3728c..9d49b2b33227 100644
  
  	/* Core haltes the channel for Descriptor DMA mode */
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465605,7 +465605,7 @@ index d035fa59c269..9a3d3d23c17e 100644
  			pr_err("[%s]: failed to copy-to-user\n", __func__);
  			rc = -EFAULT;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465666,7 +465666,7 @@ index db889f6da395..cc56c5166c07 100644
  	.periods_max = 128,
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465701,7 +465701,7 @@ index 62937e6f83ca..de25e3682f03 100644
  
  	__bcm2835_restart(wdt, partition);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465781,7 +465781,7 @@ index 3335c2a2993c..7e0d1f186f29 100644
  	/* Dispmanx TAGS */
  	RPI_FIRMWARE_FRAMEBUFFER_ALLOCATE =                   0x00040001,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465859,7 +465859,7 @@ index 6db2d9a6e503..bfb37218f435 100644
  #define PHY_ID_BCM5461			0x002060c0
  #define PHY_ID_BCM54612E		0x03625e60
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -465900,7 +465900,7 @@ index 0e851f2c7b25..1c5c70f99431 100644
  		err = bcm54612e_config_init(phydev);
  		if (err)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -467096,7 +467096,7 @@ index 000000000000..5ad7f16964aa
 +MODULE_AUTHOR("Sudeepkumar <sudeepkumar@cem-solutions.net>");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -467205,7 +467205,7 @@ index 000000000000..a6adfb495eb9
 +};
 +
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -467283,7 +467283,7 @@ index a91f46b4a45c..3d43b416bce4 100644
  CONFIG_SND_SOC_AD193X_SPI=m
  CONFIG_SND_SOC_AD193X_I2C=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -467924,7 +467924,7 @@ index 000000000000..90c2b5a195d4
 @@ -0,0 +1 @@
 +#include "../../../../arm/boot/dts/bcm2711-rpi-400.dts"
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -467997,7 +467997,7 @@ index 38157d2f9bf3..000000000000
 -	};
 -};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468062,7 +468062,7 @@ index 2192cdfb27aa..dd33a27178b5 100644
  
  Name:   sh1106-spi
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468192,7 +468192,7 @@ index 3ff0be02cb34..a969000c0b89 100644
  
  	aliases {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468275,7 +468275,7 @@ index 8cbe2b3522c6..03685cb5c80f 100644
  	.detach = vc_sm_import_dma_buf_detatch,
  	.begin_cpu_access = vc_sm_import_dma_buf_begin_cpu_access,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468527,7 +468527,7 @@ index e910d4a4546d..d323f24e7d9a 100644
  
  	return -EINVAL;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468563,7 +468563,7 @@ index 374c553db062..d47a35def4f7 100644
  			};
  		};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468710,7 +468710,7 @@ index d323f24e7d9a..245c3fc47736 100644
  
  			sprintf(cname, "%s %s", codec_ctl_pfx[i], codec_ctl_name[j]);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468772,7 +468772,7 @@ index 01219f2902bf..eac8f11413f0 100644
  					 u64 reg);
  int can_rx_offload_irq_offload_fifo(struct can_rx_offload *offload);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -468880,7 +468880,7 @@ index 000000000000..aa2cad14d6d7
 +        };
 +    };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -470467,7 +470467,7 @@ index 000000000000..3bc799204cb0
 +
 +#endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473418,7 +473418,7 @@ index 000000000000..eed20e132ddb
 +MODULE_DESCRIPTION("Microchip MCP25xxFD Family CAN controller driver");
 +MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473493,7 +473493,7 @@ index eed20e132ddb..fd736fc13396 100644
  	priv->spi = spi;
  	priv->rx_int = rx_int;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473561,7 +473561,7 @@ index fd736fc13396..cad6f139bcf6 100644
  		/* Re-occurring error? */
  		if (ecc->ecc_stat == ecc_stat) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473624,7 +473624,7 @@ index cad6f139bcf6..310bc93c69f8 100644
  	priv->spi_max_speed_hz_orig = spi->max_speed_hz;
  	spi->max_speed_hz = min(spi->max_speed_hz, freq / 2 / 1000 * 850);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473660,7 +473660,7 @@ index 310bc93c69f8..edcf9e287284 100644
  		priv->rx[i] = NULL;
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473701,7 +473701,7 @@ index edcf9e287284..7fb654edfc9f 100644
  		err = regmap_bulk_read(priv->map_reg, MCP25XXFD_REG_INT,
  				       &priv->regs_status,
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473766,7 +473766,7 @@ index aa2cad14d6d7..5beb00a614bf 100644
    - |
      #include <dt-bindings/gpio/gpio.h>
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473839,7 +473839,7 @@ index 5beb00a614bf..2a884c1fe0e0 100644
              clocks = <&can0_osc>;
              pinctrl-names = "default";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -473947,7 +473947,7 @@ index 3bc799204cb0..b1b5d7fd33ea 100644
  static inline u8 mcp25xxfd_first_byte_set(u32 mask)
  {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -474096,7 +474096,7 @@ index 4e17f592e22e..000000000000
 -mcp25xxfd-objs += mcp25xxfd-crc16.o
 -mcp25xxfd-objs += mcp25xxfd-regmap.o
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -474191,7 +474191,7 @@ index a1561d6e2326..147af29e6759 100644
 +MODULE_DESCRIPTION("Microchip MCP251xFD Family CAN controller driver");
  MODULE_LICENSE("GPL v2");
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479318,7 +479318,7 @@ index b1b5d7fd33ea..fa1246e39980 100644
  
  #endif
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479375,7 +479375,7 @@ index ba25902dd78c..c9ffc5ea2b25 100644
  		return err;
  	}
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479414,7 +479414,7 @@ index c9ffc5ea2b25..314f868b3465 100644
  	err = spi_sync(spi, &msg);
  	if (err)
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479483,7 +479483,7 @@ index dffa5d81a7c7..ac3025ccd9d5 100644
  
  	return "<unknown>";
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479777,7 +479777,7 @@ index 000000000000..65c861bbd340
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479867,7 +479867,7 @@ index 3d43b416bce4..3c2980cc8f35 100644
  CONFIG_BT=m
  CONFIG_BT_RFCOMM=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479953,7 +479953,7 @@ index 812323107f36..fbbee1b08a8c 100644
  		sel->r.left = IMX219_PIXEL_ARRAY_LEFT;
  		sel->r.width = IMX219_PIXEL_ARRAY_WIDTH;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -479986,7 +479986,7 @@ index 6501fb205e20..c13a0a20fd12 100644
  	clk_disable_unprepare(dev->vpu_clock);
  err_pm_put:
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480056,7 +480056,7 @@ index c13a0a20fd12..60309de02369 100644
  
  	} else if (node->pad_id == METADATA_PAD) {
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480087,7 +480087,7 @@ index 60309de02369..a8b3f5433f04 100644
  		unicam_runtime_put(dev);
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480114,7 +480114,7 @@ index a969000c0b89..fc3f062fd820 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480194,7 +480194,7 @@ index 3c2980cc8f35..599472e99d39 100644
  CONFIG_RTC_DRV_PCF8563=m
  CONFIG_RTC_DRV_PCF8583=m
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480541,7 +480541,7 @@ index 735ca303e4fa..759f532d5be1 100644
  		addr = <&abx80x>, "reg:0",
  		       <&ds1307>, "reg:0",
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480571,7 +480571,7 @@ index cc380d8049c1..b393c9651d08 100644
          pcf8523                 Select the PCF8523 device
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480657,7 +480657,7 @@ index 3fbb173fa079..f68e7718b09c 100644
  		sel->r.top = IMX477_PIXEL_ARRAY_TOP;
  		sel->r.width = IMX477_PIXEL_ARRAY_WIDTH;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480695,7 +480695,7 @@ index b62d264bd0d1..51e28d441bab 100644
  	link = phydev->link;
  	mutex_unlock(&phydev->lock);
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480739,7 +480739,7 @@ index 3109d90562ae..1b4c06535687 100644
          };
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480788,7 +480788,7 @@ index 4fc571c2db33..e44ced704ee2 100644
  				status = "okay";
  				#address-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480814,7 +480814,7 @@ Signed-off-by: Jonathan Bell <jonathan@raspberrypi.com>
  3 files changed, 12 insertions(+)
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index 1684556264bb..ab3666047dc4 100644
+index 1520f823ebc9..05a9830c0968 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
 @@ -275,6 +275,7 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
@@ -480859,7 +480859,7 @@ index 942505172ef2..db4c34e10fad 100644
  	unsigned int		num_active_eps;
  	unsigned int		limit_active_eps;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -480953,7 +480953,7 @@ index 86a821a172b3..40d0d45a2481 100644
  		sel->r.left = OV5647_PIXEL_ARRAY_LEFT;
  		sel->r.width = OV5647_PIXEL_ARRAY_WIDTH;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481180,7 +481180,7 @@ index 000000000000..e843d0b19745
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481361,7 +481361,7 @@ index 5673f61b7951..1681c3060b62 100644
  		#address-cells = <1>;
  		#size-cells = <1>;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481419,7 +481419,7 @@ similarity index 100%
 rename from arch/arm/boot/dts/overlays/seeed-can-fd-hat-overlay.dts
 rename to arch/arm/boot/dts/overlays/seeed-can-fd-hat-v2-overlay.dts
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481622,7 +481622,7 @@ index 000000000000..210d027a073e
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481762,7 +481762,7 @@ index 000000000000..289fa4dacdf1
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481814,7 +481814,7 @@ index 4501fbdc253d..bbffd7d26324 100644
 +	};
  };
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481865,7 +481865,7 @@ index 53ef924a4401..5252b1e67326 100644
  Load:   dtoverlay=seeed-can-fd-hat-v2
  Params: <None>
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -481927,7 +481927,7 @@ index cf8c0437f159..c50e3ca81565 100644
   * struct bcm2835_isp_denoise - Denoise parameters set with the
   *				V4L2_CID_USER_BCM2835_ISP_DENOISE ctrl.
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482012,7 +482012,7 @@ index 5b596b5c057f..bcc55483561d 100644
  	u32 enabled;
  	u32 constant;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482049,7 +482049,7 @@ index bdec9e50358d..1968ce27299e 100644
  	cat $(depfile).pre.tmp $(depfile).dtc.tmp > $(depfile)
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482192,7 +482192,7 @@ index 000000000000..ebdef55d6110
 +	};
 +};
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482436,7 +482436,7 @@ index 2f1b1ef4191a..66a4198a1a30 100644
  }
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482485,7 +482485,7 @@ index fc3f062fd820..49f6ba6c4792 100644
  };
  
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482547,7 +482547,7 @@ index a7fab4d951b6..f42bc0ce3f88 100644
  	return (isClk44EN && isClk48En && !isNoClk);
  }
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482659,7 +482659,7 @@ index 66a4198a1a30..c94f23313091 100644
  	}
  	return ret;
 -- 
-2.18.4
+2.31.1
 
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
@@ -482742,5 +482742,5 @@ index 599472e99d39..4076e4b1250b 100644
  CONFIG_HIDRAW=y
  CONFIG_UHID=m
 -- 
-2.18.4
+2.31.1
 
