@@ -31,20 +31,22 @@ ExclusiveArch: aarch64 armv7hl
 %endif
 %define extra_version 1
 
-%define kversion 5.15
-%define kfullversion %{kversion}.80
+%define kversion 6.1
+%define patchlevel 0
 
 Name:           raspberrypi2
-Version:        %{kfullversion}
+Version:        %{kversion}.%{patchlevel}
 Release:        %{local_version}.%{extra_version}%{?dist}
 Summary:        Specific kernel and bootcode for Raspberry Pi
 
 License:        GPLv2
 URL:            https://github.com/raspberrypi/linux
-Source0:        https://www.kernel.org/pub/linux/kernel/v5.x/linux-%{kversion}.tar.xz
+Source0:        https://www.kernel.org/pub/linux/kernel/v6.x/linux-%{kversion}.tar.xz
 Source1:        https://github.com/raspberrypi/firmware/archive/%{commit_firmware_long}.tar.gz
-Source2:        https://cdn.kernel.org/pub/linux/kernel/v5.x/patch-%{kfullversion}.xz
-Source3:        rpi-5.15.x.patch
+%if %{patchlevel} > 0
+Source2:        https://cdn.kernel.org/pub/linux/kernel/v6.x/patch-%{version}.xz
+%endif
+Source3:        rpi-6.1.x.patch
 
 BuildRequires: kmod, patch, bash, coreutils, tar
 BuildRequires: bzip2, xz, findutils, gzip, m4, perl, perl-Carp, make, diffutils, gawk
@@ -97,16 +99,6 @@ This package provides kernel headers and makefiles sufficient to build modules
 against the kernel package.
 
 
-#%package kernel-firmware
-#Group:          Development/System
-#Summary:        Firmware files used by the Linux kernel
-#Provides:       kernel-firmware = %{version}-%{release}
-
-#%description kernel-firmware
-#Kernel-firmware includes firmware files required for some devices to
-#operate.
-
-
 %package firmware
 Summary:        GPU firmware for the Raspberry Pi computer
 License:        Redistributable, with restrictions; see LICENSE.broadcom
@@ -131,8 +123,10 @@ git config user.name "Fedora Kernel Team"
 git config gc.auto 0
 git add .
 git commit -a -q -m "baseline"
+%if %{patchlevel} > 0
 xzcat %{SOURCE2} | patch -p1 -F1 -s
-git commit -a -q -m "%{kfullversion}"
+git commit -a -q -m "%{version}"
+%endif
 git am %{SOURCE3}
 
 git am %{PATCH100}
@@ -297,6 +291,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sat Dec 17 2022 Pablo Greco <pgreco@centosproject.org> - 6.1.0
+- Update to version v6.1.0
+
 * Sun Nov 27 2022 Pablo Greco <pgreco@centosproject.org> - 5.15.80
 - Update to version v5.15.80
 

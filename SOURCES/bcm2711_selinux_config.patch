@@ -4,24 +4,24 @@ Date: Fri, 7 Aug 2020 02:59:05 +0000
 Subject: [PATCH 2/2] configs 2711
 
 ---
- arch/arm/configs/bcm2711_defconfig   | 40 +++++++++++++++++++++++++--
- arch/arm64/configs/bcm2711_defconfig | 41 ++++++++++++++++++++++++++--
- 2 files changed, 77 insertions(+), 4 deletions(-)
+ arch/arm/configs/bcm2711_defconfig   | 35 +++++++++++++++++++++++++--
+ arch/arm64/configs/bcm2711_defconfig | 36 ++++++++++++++++++++++++++--
+ 2 files changed, 67 insertions(+), 4 deletions(-)
 
 diff --git a/arch/arm/configs/bcm2711_defconfig b/arch/arm/configs/bcm2711_defconfig
-index 2639d29..6ae2229 100644
+index c457d1b..fc27e88 100644
 --- a/arch/arm/configs/bcm2711_defconfig
 +++ b/arch/arm/configs/bcm2711_defconfig
-@@ -1551,8 +1551,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1549,8 +1549,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
 -CONFIG_SECURITY_APPARMOR=y
 -CONFIG_LSM=""
  CONFIG_CRYPTO_USER=m
- CONFIG_CRYPTO_CHACHA20POLY1305=m
- CONFIG_CRYPTO_ADIANTUM=m
-@@ -1585,3 +1583,36 @@ CONFIG_IRQSOFF_TRACER=y
+ CONFIG_CRYPTO_CAST5=m
+ CONFIG_CRYPTO_DES=y
+@@ -1588,3 +1586,36 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
@@ -59,19 +59,19 @@ index 2639d29..6ae2229 100644
 +CONFIG_WIREGUARD=m
 +CONFIG_FW_LOADER_COMPRESS=y
 diff --git a/arch/arm64/configs/bcm2711_defconfig b/arch/arm64/configs/bcm2711_defconfig
-index 4c06a60..c8c5836 100644
+index 5e91594..f005eff 100644
 --- a/arch/arm64/configs/bcm2711_defconfig
 +++ b/arch/arm64/configs/bcm2711_defconfig
-@@ -1568,8 +1568,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1566,8 +1566,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
 -CONFIG_SECURITY_APPARMOR=y
 -CONFIG_LSM=""
  CONFIG_CRYPTO_USER=m
- CONFIG_CRYPTO_CHACHA20POLY1305=m
- CONFIG_CRYPTO_CBC=m
-@@ -1604,3 +1602,37 @@ CONFIG_IRQSOFF_TRACER=y
+ CONFIG_CRYPTO_CRYPTD=m
+ CONFIG_CRYPTO_AES=m
+@@ -1607,3 +1605,37 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
@@ -110,5 +110,5 @@ index 4c06a60..c8c5836 100644
 +CONFIG_BLK_DEV_RBD=m
 +CONFIG_FW_LOADER_COMPRESS=y
 -- 
-2.18.4
+2.31.1
 
