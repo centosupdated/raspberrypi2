@@ -1,5 +1,5 @@
-%global commit_firmware_long 52cf38d0ae55a8b7426e55974292a920265b7927
-%global commit_linux_long 0dea520e0ef59a311869f2209156ad6c16d753c8
+%global commit_firmware_long add727346b1459c04995e2b66e2b01686eca20c9
+%global commit_linux_long 14b35093ca68bf2c81bbc90aace5007142b40b40
 
 ExclusiveArch: aarch64 armv7hl
 
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.15
-%define kfullversion %{kversion}.90
+%define kfullversion %{kversion}.106
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -162,7 +162,7 @@ source scl_source enable devtoolset-8 || :
 %endif
 export KERNEL=kernel%{armtarget}
 make bcm%{bcmmodel}_defconfig
-make %{?_smp_mflags} %{build_image} modules dtbs
+make %{?_smp_mflags} HOSTCFLAGS="%{?buildcflags}" HOSTLDFLAGS="%{?buildldflags}" %{build_image} modules dtbs
 
 %install
 %if 0%{?rhel} == 7
@@ -297,6 +297,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sun Apr 09 2023 Pablo Greco <pgreco@centosproject.org> - 5.15.106
+- Update to version v5.15.106
+
 * Sun Jan 29 2023 Pablo Greco <pgreco@centosproject.org> - 5.15.90
 - Update to version v5.15.90
 
