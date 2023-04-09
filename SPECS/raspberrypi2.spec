@@ -1,4 +1,4 @@
-%global commit_firmware_long b8a7365c70c68a85a52200cd84b94ea7332bce94
+%global commit_firmware_long 52cf38d0ae55a8b7426e55974292a920265b7927
 %global commit_linux_long ec0dcf3064b8ba99f226438214407fcea9870f76
 
 ExclusiveArch: aarch64 armv7hl
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 5.4
-%define kfullversion %{kversion}.225
+%define kfullversion %{kversion}.230
 
 Name:           raspberrypi2
 Version:        %{kfullversion}
@@ -285,6 +285,9 @@ cp $(ls -1d /usr/share/%{name}-kernel/*-*/|sort -V|tail -1)/boot/overlays/README
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sun Jan 29 2023 Pablo Greco <pgreco@centosproject.org> - 5.4.230
+- Update to version v5.4.230
+
 * Sun Nov 27 2022 Pablo Greco <pgreco@centosproject.org> - 5.4.225
 - Update to version v5.4.225
 
