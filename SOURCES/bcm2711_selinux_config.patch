@@ -9,10 +9,10 @@ Subject: [PATCH 2/2] configs 2711
  2 files changed, 67 insertions(+), 4 deletions(-)
 
 diff --git a/arch/arm/configs/bcm2711_defconfig b/arch/arm/configs/bcm2711_defconfig
-index c457d1b..fc27e88 100644
+index d31636c..28e0bbd 100644
 --- a/arch/arm/configs/bcm2711_defconfig
 +++ b/arch/arm/configs/bcm2711_defconfig
-@@ -1549,8 +1549,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1556,8 +1556,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
@@ -21,7 +21,7 @@ index c457d1b..fc27e88 100644
  CONFIG_CRYPTO_USER=m
  CONFIG_CRYPTO_CAST5=m
  CONFIG_CRYPTO_DES=y
-@@ -1588,3 +1586,36 @@ CONFIG_IRQSOFF_TRACER=y
+@@ -1595,3 +1593,38 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
@@ -58,11 +58,13 @@ index c457d1b..fc27e88 100644
 +# CONFIG_WIREGUARD_DEBUG is not set
 +CONFIG_WIREGUARD=m
 +CONFIG_FW_LOADER_COMPRESS=y
++CONFIG_FW_LOADER_COMPRESS_XZ=y
++CONFIG_FW_LOADER_COMPRESS_ZSTD=y
 diff --git a/arch/arm64/configs/bcm2711_defconfig b/arch/arm64/configs/bcm2711_defconfig
-index 5e91594..f005eff 100644
+index 55e6082..b9acdbc 100644
 --- a/arch/arm64/configs/bcm2711_defconfig
 +++ b/arch/arm64/configs/bcm2711_defconfig
-@@ -1566,8 +1566,6 @@ CONFIG_NLS_KOI8_R=m
+@@ -1573,8 +1573,6 @@ CONFIG_NLS_KOI8_R=m
  CONFIG_NLS_KOI8_U=m
  CONFIG_DLM=m
  CONFIG_SECURITY=y
@@ -71,7 +73,7 @@ index 5e91594..f005eff 100644
  CONFIG_CRYPTO_USER=m
  CONFIG_CRYPTO_CRYPTD=m
  CONFIG_CRYPTO_AES=m
-@@ -1607,3 +1605,37 @@ CONFIG_IRQSOFF_TRACER=y
+@@ -1614,3 +1612,39 @@ CONFIG_IRQSOFF_TRACER=y
  CONFIG_SCHED_TRACER=y
  CONFIG_BLK_DEV_IO_TRACE=y
  # CONFIG_UPROBE_EVENTS is not set
@@ -109,6 +111,8 @@ index 5e91594..f005eff 100644
 +CONFIG_WIREGUARD=m
 +CONFIG_BLK_DEV_RBD=m
 +CONFIG_FW_LOADER_COMPRESS=y
++CONFIG_FW_LOADER_COMPRESS_XZ=y
++CONFIG_FW_LOADER_COMPRESS_ZSTD=y
 -- 
-2.31.1
+2.39.0
 
