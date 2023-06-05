@@ -1,5 +1,5 @@
-%global commit_firmware_long add727346b1459c04995e2b66e2b01686eca20c9
-%global commit_linux_long 0afb5e98488aed7017b9bf321b575d0177feb7ed
+%global commit_firmware_long cb9500d6021e083a182ba168fe4424e3db2494cf
+%global commit_linux_long 4fc5a03ad1d2fb811d8652be67260312fa3125fc
 
 ExclusiveArch: aarch64 armv7hl
 
@@ -32,7 +32,7 @@ ExclusiveArch: aarch64 armv7hl
 %define extra_version 1
 
 %define kversion 6.1
-%define patchlevel 23
+%define patchlevel 31
 
 Name:           raspberrypi2
 Version:        %{kversion}.%{patchlevel}
@@ -291,6 +291,9 @@ cp $(ls -1 /boot/config-kernel-*-*|sort -V|tail -1) /boot/config-kernel.inc
 %doc /boot/LICENCE.broadcom
 
 %changelog
+* Sun Jun 04 2023 Pablo Greco <pgreco@centosproject.org> - 6.1.31
+- Update to version v6.1.31
+
 * Sun Apr 09 2023 Pablo Greco <pgreco@centosproject.org> - 6.1.23
 - Update to version v6.1.23
 
